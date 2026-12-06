@@ -1,0 +1,30 @@
+# Home Server Platform (`ubuntu-server`)
+
+The primary compute and storage node runs **Ubuntu 26.04.1 LTS** bare-metal on an Intel desktop platform with hardware QuickSync transcoding and multi-disk SATA storage.
+
+## Hardware & Storage
+
+| Resource | Specification |
+|---|---|
+| **CPU** | Intel Core i5-7500 (4 cores @ 3.40 GHz, Intel HD Graphics 630 QuickSync) |
+| **Memory** | 11 GiB RAM + 8 GiB Swap |
+| **OS Disk** | 1 TB NVMe (`ext4` on `/`) |
+| **Data Disks** | 4x SATA drives (`ext4`): `/mnt/data` (465 GB SSD), `/mnt/data-2` (931 GB), `/mnt/data-3` (931 GB), `/mnt/data-4` (465 GB) |
+| **LAN** | Gigabit Ethernet (`192.168.10.2/24`, SSH hardened on port `222` with key-only auth) |
+
+## Host Services (Outside Docker)
+
+| Service | Unit / Config | Role |
+|---|---|---|
+| **Docker Engine** | `docker.service` | Runs 49 active containers across the modular stacks |
+| **Cloudflare Tunnel (`Home-1`)** | [systemd/cloudflared.service.example](systemd/cloudflared.service.example) | Outbound tunnel exposing 23 services (16 behind Cloudflare Access) |
+| **WireGuard Client** | `wg0` (`10.60.0.2/32`) | Encrypted site-to-site link to Cloud Edge VPS for high-bandwidth NPM proxying |
+| **Tailscale** | `tailscaled.service` (`100.64.0.2`) | Private admin mesh for direct SSH and internal management UIs |
+| **Samba** | [samba/smb.conf.example](samba/smb.conf.example) | Local SMB file share (`[s3]`) |
+| **Beszel Agent** | `beszel-agent.service` | Host CPU, memory, disk, and temperature metrics |
+
+## Disaster Recovery Scripts
+
+- [backup/backup.sh](backup/backup.sh) — Automated modular backup (`configs`, `postgresql`, `openproject`, or `all`) with Cloudflare R2 upload, 3-generation retention pruning, and Telegram notifications.
+- [backup/restore.sh](backup/restore.sh) — Component-aware restore script supporting local `.tar.gz` archives or direct `s3://` URIs from Cloudflare R2 (including single-database PostgreSQL restores).
+- [backup/.env.example](backup/.env.example) — Required R2, PostgreSQL, and Telegram environment variables.

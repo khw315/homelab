@@ -1,0 +1,14 @@
+# Sanitized Samba share snippet (/etc/samba/smb.conf)
+
+[global]
+   workgroup = WORKGROUP
+   server string = Homelab SMB Server
+   security = user
+   map to guest = never
+   min protocol = SMB2
+
+[s3]
+   path = /srv/homelab/s3
+   browseable = yes
+   read only = no
+   valid users = homelab
