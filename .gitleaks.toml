@@ -1,0 +1,17 @@
+title = "Homelab secret scan"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Known safe placeholders and documentation patterns"
+regexes = [
+  # Environment variable placeholders throughout compose files
+  '''\$\{[A-Z0-9_]+\}''',
+  # Documentation placeholder tokens and passwords
+  '''changeme''',
+  '''<REDACTED>''',
+  '''<[A-Z0-9_]+>''',
+  # RFC 5737 documentation IP ranges
+  '''(192\.0\.2|198\.51\.100|203\.0\.113)\.\d+''',
+]

@@ -1,0 +1,30 @@
+# Secrets & rendered environment files
+.env
+.env.*
+!.env.example
+*.secret
+*.key
+*.pem
+*.crt
+*.p12
+
+# Local state & backups
+backups/
+docker-data/
+*.tar.gz
+*.sql
+*.dump
+*.db
+*.sqlite*
+
+# Logs & temporary files
+*.log
+*.tmp
+*.bak
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
