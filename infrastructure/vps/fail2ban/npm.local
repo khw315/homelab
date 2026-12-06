@@ -1,0 +1,28 @@
+[DEFAULT]
+ignoreip = 127.0.0.1/8 ::1 10.0.0.0/8 172.16.0.0/12 192.168.0.0/16
+bantime.increment = true
+bantime.factor = 2
+bantime.maxtime = 24h
+
+[npm-abuse]
+enabled = true
+filter = npm-abuse
+logpath = /srv/vps/npm/data/logs/proxy-host-*_access.log
+chain = DOCKER-USER
+banaction = iptables-multiport
+port = http,https
+maxretry = 10
+findtime = 5m
+bantime = 1h
+
+[npm-default-scan]
+enabled = true
+filter = npm-default-scan
+logpath = /srv/vps/npm/data/logs/default-host_access.log
+          /srv/vps/npm/data/logs/fallback_http_access.log
+chain = DOCKER-USER
+banaction = iptables-multiport
+port = http,https
+maxretry = 6
+findtime = 10m
+bantime = 2h

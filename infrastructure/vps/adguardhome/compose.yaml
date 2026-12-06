@@ -1,0 +1,62 @@
+services:
+  adguardhome:
+    container_name: adguardhome
+    image: adguard/adguardhome:v1.0.1
+    restart: unless-stopped
+
+    ports:
+      # Plain DNS khusus interface WireGuard (port 53 IP publik ditutup untuk cegah Open Resolver/DDoS)
+      - '10.60.0.1:53:53/udp'
+      - '10.60.0.1:53:53/tcp'
+      # DNS-over-TLS (DoT) & DNS-over-QUIC (DoQ)
+      - '0.0.0.0:853:853/tcp'
+      - '0.0.0.0:853:853/udp'
+      # Web Admin UI lokal & WireGuard (via SSH/Cloudflare Tunnel atau WireGuard)
+      - '127.0.0.1:3000:80/tcp'
+      - '10.60.0.1:3000:80/tcp'
+
+    environment:
+      TZ: "Asia/Jakarta"
+
+    security_opt:
+      - no-new-privileges:true
+    read_only: true
+    tmpfs:
+      - /tmp:noexec,nosuid,size=16m
+    cap_drop:
+      - ALL
+    cap_add:
+      - NET_BIND_SERVICE
+      - CHOWN
+      - DAC_OVERRIDE
+      - FOWNER
+
+    mem_limit: 512m
+    cpus: 0.75
+    pids_limit: 256
+
+    healthcheck:
+      test: ["CMD-SHELL", "nc -z 127.0.0.1 80 && nc -z 127.0.0.1 53"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+    volumes:
+      - ./workdir:/opt/adguardhome/work
+      - ./confdir:/opt/adguardhome/conf
+      - ./.lego/certificates:/opt/adguardhome/certs:ro
+
+    networks:
+      - proxy
+
+networks:
+  proxy:
+    external: true
+    name: proxy

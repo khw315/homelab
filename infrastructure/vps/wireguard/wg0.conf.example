@@ -1,0 +1,18 @@
+# Sanitized WireGuard hub configuration (/etc/wireguard/wg0.conf)
+# Generate keys with: wg genkey | tee privatekey | wg pubkey > publickey
+
+[Interface]
+Address = 10.60.0.1/24
+ListenPort = 51820
+PrivateKey = <VPS_WIREGUARD_PRIVATE_KEY>
+
+# Home Server (ubuntu-server)
+[Peer]
+PublicKey = <HOME_SERVER_PUBLIC_KEY>
+PresharedKey = <OPTIONAL_PSK>
+AllowedIPs = 10.60.0.2/32
+
+# Roaming / Admin Client Peers
+[Peer]
+PublicKey = <CLIENT_1_PUBLIC_KEY>
+AllowedIPs = 10.60.0.3/32
