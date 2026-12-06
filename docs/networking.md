@@ -35,8 +35,11 @@ Services are distributed across four network tiers based on bandwidth profile, C
 
 ## DNS Flow
 
-```text
-LAN Client ──► MikroTik Router (192.168.10.1:53)
-                  ├── Normal LAN clients ──► DoH (HTTPS) ──► VPS AdGuard Home (dns.example.com)
-                  └── CCTV-Devices list  ──► dst-nat UDP/TCP 53 ──► ISP DNS (isolated)
+```mermaid
+flowchart LR
+    LAN["LAN Clients (192.168.10.0/24)"] -->|"UDP/TCP 53"| MT["MikroTik Router (192.168.10.1)"]
+    CCTV["CCTV-Devices List"] -->|"dst-nat 53"| ISP["ISP DNS (203.0.113.53)"]
+    MT -->|"DoH (HTTPS)"| AGH["VPS AdGuard Home (dns.example.com)"]
+    Containers["Docker Containers"] -->|"daemon.json DNS"| CoreDNS["CoreDNS (172.22.254.53)"]
+    CoreDNS -->|"Fallback"| Upstream["1.1.1.1 / 1.0.0.1"]
 ```

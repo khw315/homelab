@@ -12,29 +12,48 @@ The homelab spans three physical/virtual nodes coordinated through Cloudflare Ed
 
 ## Topology
 
-```text
-Internet
-  ├──► Cloudflare Edge (DNS, Zero Trust Access, R2)
-  │      ├── Tunnel Home-1 (outbound) ──► Home Server (23 web apps; 16 behind Access)
-  │      └── Tunnel Home-2 (outbound) ──► Cloud Edge VPS (NPM, AdGuard, Rspamd admin UIs)
-  │
-  └──► Cloud Edge VPS (198.51.100.10)
-         ├── Nginx Proxy Manager (80/443) ── WireGuard (10.60.0.0/24) ──► Home Server
-         ├── Docker Mailserver + Unbound + MTA-STS + Roundcube (25/465/587/993)
-         ├── AdGuard Home (DoT 853, DoH via NPM, WG DNS 10.60.0.1:53)
-         └── Fail2Ban (DOCKER-USER + SSH)
+```mermaid
+flowchart TD
+    Internet["Internet / Clients"]
 
-Home Network (192.168.10.0/24)
-  ├── MikroTik Router (192.168.10.1)
-  │     ├── PPPoE WAN (zero inbound port forwards)
-  │     ├── DoH upstream ──► VPS AdGuard Home
-  │     ├── Back-to-Home WireGuard VPN (10.99.0.0/24)
-  │     └── Hardened API (8728/8729) restricted to 192.168.10.2/32
-  └── Home Server (192.168.10.2)
-        ├── Docker Engine (49 active containers on shared bridge `homelab`)
-        ├── Tailscale Mesh (private admin access)
-        ├── Samba SMB ([s3])
-        └── Automated R2 Backup & Restore Pipeline
+    subgraph CF["Cloudflare Edge"]
+        CFDNS["DNS + DNSSEC"]
+        CFZT["Zero Trust Access (19 Admin Apps)"]
+        T1["Tunnel: Home-1"]
+        T2["Tunnel: Home-2"]
+        R2["R2 Object Storage"]
+    end
+
+    subgraph VPS["Cloud Edge VPS (198.51.100.10)"]
+        NPM["Nginx Proxy Manager (80/443)"]
+        Mail["Docker Mailserver + Unbound + MTA-STS + Roundcube"]
+        AGH["AdGuard Home (DoT 853 / DoH / WG DNS)"]
+        F2B["Fail2Ban (DOCKER-USER + SSH)"]
+        WG1["WireGuard Hub (10.60.0.1/24)"]
+    end
+
+    subgraph Home["Home Network (192.168.10.0/24)"]
+        Router["MikroTik RouterOS 7 (192.168.10.1)\nPPPoE + Default-Drop FW + DoH + BTH VPN"]
+        subgraph Server["Home Server (192.168.10.2)"]
+            WG2["WireGuard Client (10.60.0.2)"]
+            TS["Tailscale (100.64.0.2)"]
+            Docker["Docker Engine (47 Active Stacks)"]
+            Backup["R2 Backup & Restore Pipeline"]
+        end
+    end
+
+    Internet -->|"HTTPS (High-BW) & SMTP/IMAPS & DoT"| VPS
+    Internet -->|"HTTPS (Low-BW & Admin)"| CFDNS
+    CFDNS --> CFZT
+    CFZT --> T1
+    CFZT --> T2
+    T2 -->|"Admin UIs (NPM, AGH, Rspamd)"| VPS
+    T1 -->|"23 Services"| Server
+    NPM -->|"WireGuard Backhaul"| WG1
+    WG1 <-->|"UDP 51820"| WG2
+    Router -->|"DoH"| AGH
+    Router --- Server
+    Backup -->|"3-Gen Archives"| R2
 ```
 
 ## Storage Layout (Home Server)

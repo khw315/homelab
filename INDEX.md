@@ -11,6 +11,7 @@ Map of every file in this repository. Active stacks and archived legacy stacks a
 | [.gitignore](.gitignore) | Ignores rendered `.env` files, keys, and local state |
 | [.gitleaks.toml](.gitleaks.toml) | Secret-scan configuration |
 | [.github/workflows/secret-scan.yml](.github/workflows/secret-scan.yml) | Automated `gitleaks` scan on push and PR |
+| [.github/workflows/validate.yml](.github/workflows/validate.yml) | Automated YAML syntax and Markdown link validation |
 | [CHANGELOG.md](CHANGELOG.md) | Release and change history (Keep a Changelog 1.1.0) |
 | [INDEX.md](INDEX.md) | This file |
 | [README.md](README.md) | Overview: architecture, networking tiers, security, service matrix, storage |
@@ -27,6 +28,7 @@ Map of every file in this repository. Active stacks and archived legacy stacks a
 | [docs/media-stack.md](docs/media-stack.md) | Jellyfin QuickSync, Navidrome, Seerr, Wizarr, Arr + P2P pipeline |
 | [docs/networking.md](docs/networking.md) | 4-tier routing model, WireGuard, Cloudflare Tunnels, Tailscale, DoH DNS |
 | [docs/productivity-services.md](docs/productivity-services.md) | Gitea, Vaultwarden, Documenso, OpenProject, Memos, BentoPDF, Syncthing |
+| [docs/runbooks.md](docs/runbooks.md) | Day-2 operational runbooks: adding services, secret rotation, DR drills, repo sync |
 | [docs/security.md](docs/security.md) | Defense-in-depth controls and deliberate trade-offs |
 | [docs/smart-home.md](docs/smart-home.md) | Home Assistant, Frigate NVR, Frigate Notify, MQTT, CCTV isolation |
 
@@ -41,6 +43,7 @@ Each folder contains a sanitized `compose.yaml`, optional `.env.example` (keys o
 | [bazarr](stacks/bazarr/) | [.env.example](stacks/bazarr/.env.example), [compose.yaml](stacks/bazarr/compose.yaml) |
 | [bentopdf](stacks/bentopdf/) | [compose.yaml](stacks/bentopdf/compose.yaml) |
 | [beszel](stacks/beszel/) | [compose.yaml](stacks/beszel/compose.yaml) |
+| [biznet-suite](stacks/biznet-suite/) | [.env.example](stacks/biznet-suite/.env.example), [compose.yaml](stacks/biznet-suite/compose.yaml) |
 | [calendarr](stacks/calendarr/) | [.env.example](stacks/calendarr/.env.example), [compose.yaml](stacks/calendarr/compose.yaml) |
 | [cleanuparr](stacks/cleanuparr/) | [.env.example](stacks/cleanuparr/.env.example), [compose.yaml](stacks/cleanuparr/compose.yaml) |
 | [coredns](stacks/coredns/) | [compose.yaml](stacks/coredns/compose.yaml), [config/Corefile](stacks/coredns/config/Corefile) |
@@ -99,18 +102,24 @@ Each folder contains a sanitized `compose.yaml`, optional `.env.example` (keys o
 | [infrastructure/mail/.env.example](infrastructure/mail/.env.example) | MAIL |
 | [infrastructure/mail/compose.yaml](infrastructure/mail/compose.yaml) | MAIL |
 | [infrastructure/mail/mailserver.env.example](infrastructure/mail/mailserver.env.example) | MAIL |
+| [infrastructure/mail/mta-sts/default.conf](infrastructure/mail/mta-sts/default.conf) | MAIL |
 | [infrastructure/mail/README.md](infrastructure/mail/README.md) | MAIL |
 | [infrastructure/mail/scripts/backup-mailserver.sh](infrastructure/mail/scripts/backup-mailserver.sh) | MAIL |
 | [infrastructure/mail/scripts/health-watchdog.sh](infrastructure/mail/scripts/health-watchdog.sh) | MAIL |
 | [infrastructure/mail/scripts/renew-mail-certs.sh](infrastructure/mail/scripts/renew-mail-certs.sh) | MAIL |
 | [infrastructure/mail/scripts/verify-mailserver-backup.sh](infrastructure/mail/scripts/verify-mailserver-backup.sh) | MAIL |
+| [infrastructure/mail/unbound/unbound.conf](infrastructure/mail/unbound/unbound.conf) | MAIL |
 | [infrastructure/mikrotik/README.md](infrastructure/mikrotik/README.md) | MIKROTIK |
 | [infrastructure/mikrotik/router-config.rsc](infrastructure/mikrotik/router-config.rsc) | MIKROTIK |
 | [infrastructure/vps/adguardhome/compose.yaml](infrastructure/vps/adguardhome/compose.yaml) | VPS |
 | [infrastructure/vps/adguardhome/renew-agh-certs.sh](infrastructure/vps/adguardhome/renew-agh-certs.sh) | VPS |
+| [infrastructure/vps/fail2ban/filter.d/npm-abuse.conf](infrastructure/vps/fail2ban/filter.d/npm-abuse.conf) | VPS |
+| [infrastructure/vps/fail2ban/filter.d/npm-abuse.local](infrastructure/vps/fail2ban/filter.d/npm-abuse.local) | VPS |
+| [infrastructure/vps/fail2ban/filter.d/npm-default-scan.conf](infrastructure/vps/fail2ban/filter.d/npm-default-scan.conf) | VPS |
 | [infrastructure/vps/fail2ban/npm.local](infrastructure/vps/fail2ban/npm.local) | VPS |
 | [infrastructure/vps/npm/compose.yaml](infrastructure/vps/npm/compose.yaml) | VPS |
 | [infrastructure/vps/README.md](infrastructure/vps/README.md) | VPS |
+| [infrastructure/vps/systemd/beszel-agent.service.example](infrastructure/vps/systemd/beszel-agent.service.example) | VPS |
 | [infrastructure/vps/wireguard/wg0.conf.example](infrastructure/vps/wireguard/wg0.conf.example) | VPS |
 
 ---
@@ -122,8 +131,22 @@ Each folder contains a sanitized `compose.yaml`, optional `.env.example` (keys o
 | [platform/home-server/backup/.env.example](platform/home-server/backup/.env.example) | home-server |
 | [platform/home-server/backup/backup.sh](platform/home-server/backup/backup.sh) | home-server |
 | [platform/home-server/backup/restore.sh](platform/home-server/backup/restore.sh) | home-server |
+| [platform/home-server/docker/daemon.json](platform/home-server/docker/daemon.json) | home-server |
 | [platform/home-server/README.md](platform/home-server/README.md) | home-server |
 | [platform/home-server/samba/smb.conf.example](platform/home-server/samba/smb.conf.example) | home-server |
+| [platform/home-server/scripts/backup-configs.sh](platform/home-server/scripts/backup-configs.sh) | home-server |
+| [platform/home-server/scripts/Check-HnR.sh](platform/home-server/scripts/Check-HnR.sh) | home-server |
+| [platform/home-server/scripts/check-updates.sh](platform/home-server/scripts/check-updates.sh) | home-server |
+| [platform/home-server/scripts/Complete-Torrent.sh](platform/home-server/scripts/Complete-Torrent.sh) | home-server |
+| [platform/home-server/scripts/qbt-lib.sh](platform/home-server/scripts/qbt-lib.sh) | home-server |
+| [platform/home-server/scripts/Toggle-Sequential.sh](platform/home-server/scripts/Toggle-Sequential.sh) | home-server |
+| [platform/home-server/scripts/torrent-added.sh](platform/home-server/scripts/torrent-added.sh) | home-server |
+| [platform/home-server/scripts/torrent-completed.sh](platform/home-server/scripts/torrent-completed.sh) | home-server |
+| [platform/home-server/scripts/vnstati-daily.sh](platform/home-server/scripts/vnstati-daily.sh) | home-server |
+| [platform/home-server/scripts/vnstati-monthly.sh](platform/home-server/scripts/vnstati-monthly.sh) | home-server |
+| [platform/home-server/scripts/vnstati-weekly.sh](platform/home-server/scripts/vnstati-weekly.sh) | home-server |
+| [platform/home-server/scripts/Webhook-Fallback.sh](platform/home-server/scripts/Webhook-Fallback.sh) | home-server |
+| [platform/home-server/systemd/beszel-agent.service.example](platform/home-server/systemd/beszel-agent.service.example) | home-server |
 | [platform/home-server/systemd/cloudflared.service.example](platform/home-server/systemd/cloudflared.service.example) | home-server |
 
 ---

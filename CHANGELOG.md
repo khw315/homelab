@@ -17,3 +17,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Home Server platform documentation, Samba template, systemd unit templates, and R2 disaster-recovery scripts (`platform/home-server/`).
 - Architecture, networking, security, data protection, media, productivity, and smart-home guides (`docs/`).
 - Automated secret scanning workflow (`.github/workflows/secret-scan.yml` + `.gitleaks.toml`).
+- Repository validation workflow (`.github/workflows/validate.yml`) checking YAML syntax and Markdown link integrity.
+- VPS Fail2Ban custom filters (`infrastructure/vps/fail2ban/filter.d/`), Mail Unbound & MTA-STS configs (`infrastructure/mail/unbound/`, `infrastructure/mail/mta-sts/`), and Beszel Agent systemd templates.
+- Home Server Docker `daemon.json`, operational helper scripts (`platform/home-server/scripts/`), and `stacks/biznet-suite/`.
+- Native Mermaid diagrams in `docs/architecture.md` and `docs/networking.md`, plus day-2 operational runbooks (`docs/runbooks.md`).

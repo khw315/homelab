@@ -1,7 +1,7 @@
 # Homelab Infrastructure
 
 [![Status](https://img.shields.io/badge/status-production-success?style=flat-square)](.)
-[![Stacks](https://img.shields.io/badge/active_stacks-46-blue?style=flat-square)](stacks/)
+[![Stacks](https://img.shields.io/badge/active_stacks-47-blue?style=flat-square)](stacks/)
 [![Containers](https://img.shields.io/badge/containers-58-blue?style=flat-square)](stacks/)
 [![OS](https://img.shields.io/badge/Ubuntu-26.04_LTS-E95420?style=flat-square&logo=ubuntu)](platform/home-server/)
 [![Edge](https://img.shields.io/badge/edge-Cloudflare_%2B_VPS_WireGuard-F38020?style=flat-square&logo=cloudflare)](infrastructure/cloudflare/)
@@ -98,7 +98,7 @@ Details: [docs/security.md](docs/security.md).
 | Arr & Acquisition | [bazarr](stacks/bazarr/), [lidarr](stacks/lidarr/), [maintainerr](stacks/maintainerr/), [cleanuparr](stacks/cleanuparr/), [profilarr](stacks/profilarr/), [cross-seed](stacks/cross-seed/), [slskd](stacks/slskd/), [soularr](stacks/soularr/), [gluetun](stacks/gluetun/), [qbt-api](stacks/qbt-api/), [vuetorrent-backend](stacks/vuetorrent-backend/), [jdownloader](stacks/jdownloader/), [javinizer](stacks/javinizer/), [r18](stacks/r18/), [utils](stacks/utils/) (FlareSolverr + Speedrr) |
 | Smart Home & NVR | [home-assistant](stacks/home-assistant/), [frigate](stacks/frigate/), [frigate-notify](stacks/frigate-notify/), [mqtt](stacks/mqtt/) |
 | Productivity & Dev | [gitea](stacks/gitea/), [vaultwarden](stacks/vaultwarden/), [documenso](stacks/documenso/), [openproject](stacks/openproject/), [memos](stacks/memos/), [bentopdf](stacks/bentopdf/), [calendarr](stacks/calendarr/), [syncthing](stacks/syncthing/), [mailer-relay](stacks/mailer-relay/) |
-| Data & Operations | [postgresql](stacks/postgresql/), [timescale](stacks/timescale/), [redis](stacks/redis/), [meilisearch](stacks/meilisearch/), [nginx](stacks/nginx/), [coredns](stacks/coredns/), [homarr](stacks/homarr/), [portainer](stacks/portainer/), [beszel](stacks/beszel/), [ntfy](stacks/ntfy/), [shoutrrr](stacks/shoutrrr/), [watchtower](stacks/watchtower/) |
+| Data & Operations | [postgresql](stacks/postgresql/), [timescale](stacks/timescale/), [redis](stacks/redis/), [meilisearch](stacks/meilisearch/), [nginx](stacks/nginx/), [coredns](stacks/coredns/), [homarr](stacks/homarr/), [portainer](stacks/portainer/), [beszel](stacks/beszel/), [ntfy](stacks/ntfy/), [shoutrrr](stacks/shoutrrr/), [watchtower](stacks/watchtower/), [biznet-suite](stacks/biznet-suite/) |
 
 ---
 
@@ -136,6 +136,7 @@ legacy/                   16 inactive / superseded stacks preserved for referenc
 | [Networking](docs/networking.md) | 4-tier routing model, WireGuard, Cloudflare Tunnels, Tailscale, and DoH DNS |
 | [Security](docs/security.md) | Defense-in-depth controls and deliberate trade-offs |
 | [Data Protection](docs/data-protection.md) | Home Server R2 backups, VPS mail backups, restore workflows, and known gaps |
+| [Operational Runbooks](docs/runbooks.md) | Adding services, secret rotation, PostgreSQL R2 DR drills, and repo sync |
 | [Cloud Edge VPS](infrastructure/vps/README.md) | NPM, AdGuard Home, Fail2Ban, WireGuard hub |
 | [Mail Infrastructure](infrastructure/mail/README.md) | Docker Mailserver, Roundcube, DANE/DKIM/DMARC/MTA-STS, operational scripts |
 | [Cloudflare Edge](infrastructure/cloudflare/README.md) | DNS, Tunnels, Zero Trust Access, R2 |
