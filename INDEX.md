@@ -1,0 +1,152 @@
+# Index
+
+Map of every file in this repository. Active stacks and archived legacy stacks are grouped by folder.
+
+---
+
+## Top level
+
+| File | Description |
+|---|---|
+| [.gitignore](.gitignore) | Ignores rendered `.env` files, keys, and local state |
+| [.gitleaks.toml](.gitleaks.toml) | Secret-scan configuration |
+| [.github/workflows/secret-scan.yml](.github/workflows/secret-scan.yml) | Automated `gitleaks` scan on push and PR |
+| [CHANGELOG.md](CHANGELOG.md) | Release and change history (Keep a Changelog 1.1.0) |
+| [INDEX.md](INDEX.md) | This file |
+| [README.md](README.md) | Overview: architecture, networking tiers, security, service matrix, storage |
+
+---
+
+## Documentation — `docs/`
+
+| File | Description |
+|---|---|
+| [docs/architecture.md](docs/architecture.md) | Nodes, hardware, storage mounts, and topology |
+| [docs/data-protection.md](docs/data-protection.md) | Home Server R2 backups, VPS mail backups, restore workflows, known gaps |
+| [docs/INDEX.md](docs/INDEX.md) | Overview of all documentation guides |
+| [docs/media-stack.md](docs/media-stack.md) | Jellyfin QuickSync, Navidrome, Seerr, Wizarr, Arr + P2P pipeline |
+| [docs/networking.md](docs/networking.md) | 4-tier routing model, WireGuard, Cloudflare Tunnels, Tailscale, DoH DNS |
+| [docs/productivity-services.md](docs/productivity-services.md) | Gitea, Vaultwarden, Documenso, OpenProject, Memos, BentoPDF, Syncthing |
+| [docs/security.md](docs/security.md) | Defense-in-depth controls and deliberate trade-offs |
+| [docs/smart-home.md](docs/smart-home.md) | Home Assistant, Frigate NVR, Frigate Notify, MQTT, CCTV isolation |
+
+---
+
+## Active Stacks — `stacks/`
+
+Each folder contains a sanitized `compose.yaml`, optional `.env.example` (keys only), and sanitized config templates.
+
+| Stack | Files |
+|---|---|
+| [bazarr](stacks/bazarr/) | [.env.example](stacks/bazarr/.env.example), [compose.yaml](stacks/bazarr/compose.yaml) |
+| [bentopdf](stacks/bentopdf/) | [compose.yaml](stacks/bentopdf/compose.yaml) |
+| [beszel](stacks/beszel/) | [compose.yaml](stacks/beszel/compose.yaml) |
+| [calendarr](stacks/calendarr/) | [.env.example](stacks/calendarr/.env.example), [compose.yaml](stacks/calendarr/compose.yaml) |
+| [cleanuparr](stacks/cleanuparr/) | [.env.example](stacks/cleanuparr/.env.example), [compose.yaml](stacks/cleanuparr/compose.yaml) |
+| [coredns](stacks/coredns/) | [compose.yaml](stacks/coredns/compose.yaml), [config/Corefile](stacks/coredns/config/Corefile) |
+| [cross-seed](stacks/cross-seed/) | [.env.example](stacks/cross-seed/.env.example), [compose.yaml](stacks/cross-seed/compose.yaml) |
+| [documenso](stacks/documenso/) | [.env.example](stacks/documenso/.env.example), [compose.yaml](stacks/documenso/compose.yaml) |
+| [frigate](stacks/frigate/) | [.env.example](stacks/frigate/.env.example), [compose.yaml](stacks/frigate/compose.yaml), [config/config.yml](stacks/frigate/config/config.yml) |
+| [frigate-notify](stacks/frigate-notify/) | [compose.yaml](stacks/frigate-notify/compose.yaml), [config/config.yml](stacks/frigate-notify/config/config.yml) |
+| [gitea](stacks/gitea/) | [.env.example](stacks/gitea/.env.example), [compose.yaml](stacks/gitea/compose.yaml) |
+| [gluetun](stacks/gluetun/) | [.env.example](stacks/gluetun/.env.example), [compose.yaml](stacks/gluetun/compose.yaml) |
+| [homarr](stacks/homarr/) | [.env.example](stacks/homarr/.env.example), [compose.yaml](stacks/homarr/compose.yaml) |
+| [home-assistant](stacks/home-assistant/) | [compose.yaml](stacks/home-assistant/compose.yaml), [config/automations.yaml](stacks/home-assistant/config/automations.yaml), [config/configuration.yaml](stacks/home-assistant/config/configuration.yaml), [config/scenes.yaml](stacks/home-assistant/config/scenes.yaml), [config/scripts.yaml](stacks/home-assistant/config/scripts.yaml) |
+| [javinizer](stacks/javinizer/) | [.env.example](stacks/javinizer/.env.example), [compose.yaml](stacks/javinizer/compose.yaml), [config/config.yaml](stacks/javinizer/config/config.yaml) |
+| [jdownloader](stacks/jdownloader/) | [.env.example](stacks/jdownloader/.env.example), [compose.yaml](stacks/jdownloader/compose.yaml) |
+| [jellyfin](stacks/jellyfin/) | [.env.example](stacks/jellyfin/.env.example), [compose.yaml](stacks/jellyfin/compose.yaml) |
+| [lidarr](stacks/lidarr/) | [.env.example](stacks/lidarr/.env.example), [compose.yaml](stacks/lidarr/compose.yaml) |
+| [mailer-relay](stacks/mailer-relay/) | [.env.example](stacks/mailer-relay/.env.example), [compose.yaml](stacks/mailer-relay/compose.yaml) |
+| [maintainerr](stacks/maintainerr/) | [.env.example](stacks/maintainerr/.env.example), [compose.yaml](stacks/maintainerr/compose.yaml) |
+| [meilisearch](stacks/meilisearch/) | [.env.example](stacks/meilisearch/.env.example), [compose.yaml](stacks/meilisearch/compose.yaml) |
+| [memos](stacks/memos/) | [.env.example](stacks/memos/.env.example), [compose.yaml](stacks/memos/compose.yaml) |
+| [mikrotik-telegram-bot](stacks/mikrotik-telegram-bot/) | [.env.example](stacks/mikrotik-telegram-bot/.env.example), [compose.yaml](stacks/mikrotik-telegram-bot/compose.yaml) |
+| [mqtt](stacks/mqtt/) | [compose.yaml](stacks/mqtt/compose.yaml), [config/config/mosquitto.conf](stacks/mqtt/config/config/mosquitto.conf) |
+| [navidrome](stacks/navidrome/) | [compose.yaml](stacks/navidrome/compose.yaml) |
+| [nginx](stacks/nginx/) | [.env.example](stacks/nginx/.env.example), [compose.yaml](stacks/nginx/compose.yaml), [config/nginx.conf](stacks/nginx/config/nginx.conf) |
+| [ntfy](stacks/ntfy/) | [.env.example](stacks/ntfy/.env.example), [compose.yaml](stacks/ntfy/compose.yaml), [config/server.yml](stacks/ntfy/config/server.yml) |
+| [openproject](stacks/openproject/) | [.env.example](stacks/openproject/.env.example), [compose.yaml](stacks/openproject/compose.yaml) |
+| [portainer](stacks/portainer/) | [compose.yaml](stacks/portainer/compose.yaml) |
+| [postgresql](stacks/postgresql/) | [.env.example](stacks/postgresql/.env.example), [compose.yaml](stacks/postgresql/compose.yaml) |
+| [profilarr](stacks/profilarr/) | [.env.example](stacks/profilarr/.env.example), [compose.yaml](stacks/profilarr/compose.yaml) |
+| [qbt-api](stacks/qbt-api/) | [.env.example](stacks/qbt-api/.env.example), [compose.yaml](stacks/qbt-api/compose.yaml) |
+| [r18](stacks/r18/) | [.env.example](stacks/r18/.env.example), [compose.yaml](stacks/r18/compose.yaml) |
+| [redis](stacks/redis/) | [compose.yaml](stacks/redis/compose.yaml) |
+| [seerr](stacks/seerr/) | [.env.example](stacks/seerr/.env.example), [compose.yaml](stacks/seerr/compose.yaml) |
+| [shoutrrr](stacks/shoutrrr/) | [compose.yaml](stacks/shoutrrr/compose.yaml) |
+| [slskd](stacks/slskd/) | [.env.example](stacks/slskd/.env.example), [compose.yaml](stacks/slskd/compose.yaml) |
+| [soularr](stacks/soularr/) | [.env.example](stacks/soularr/.env.example), [compose.yaml](stacks/soularr/compose.yaml), [config/config.ini](stacks/soularr/config/config.ini) |
+| [syncthing](stacks/syncthing/) | [compose.yaml](stacks/syncthing/compose.yaml) |
+| [timescale](stacks/timescale/) | [.env.example](stacks/timescale/.env.example), [compose.yaml](stacks/timescale/compose.yaml) |
+| [tracearr](stacks/tracearr/) | [.env.example](stacks/tracearr/.env.example), [compose.yaml](stacks/tracearr/compose.yaml) |
+| [utils](stacks/utils/) | [.env.example](stacks/utils/.env.example), [compose.yaml](stacks/utils/compose.yaml), [config/config.yml](stacks/utils/config/config.yml) |
+| [vaultwarden](stacks/vaultwarden/) | [compose.yaml](stacks/vaultwarden/compose.yaml) |
+| [vuetorrent-backend](stacks/vuetorrent-backend/) | [compose.yaml](stacks/vuetorrent-backend/compose.yaml) |
+| [watchtower](stacks/watchtower/) | [.env.example](stacks/watchtower/.env.example), [compose.yaml](stacks/watchtower/compose.yaml) |
+| [wizarr](stacks/wizarr/) | [compose.yaml](stacks/wizarr/compose.yaml) |
+
+---
+
+## Infrastructure — `infrastructure/`
+
+| File | Area |
+|---|---|
+| [infrastructure/cloudflare/dns-records.md](infrastructure/cloudflare/dns-records.md) | CLOUDFLARE |
+| [infrastructure/cloudflare/r2-storage.md](infrastructure/cloudflare/r2-storage.md) | CLOUDFLARE |
+| [infrastructure/cloudflare/README.md](infrastructure/cloudflare/README.md) | CLOUDFLARE |
+| [infrastructure/cloudflare/tunnels.md](infrastructure/cloudflare/tunnels.md) | CLOUDFLARE |
+| [infrastructure/cloudflare/zero-trust-access.md](infrastructure/cloudflare/zero-trust-access.md) | CLOUDFLARE |
+| [infrastructure/mail/.env.example](infrastructure/mail/.env.example) | MAIL |
+| [infrastructure/mail/compose.yaml](infrastructure/mail/compose.yaml) | MAIL |
+| [infrastructure/mail/mailserver.env.example](infrastructure/mail/mailserver.env.example) | MAIL |
+| [infrastructure/mail/README.md](infrastructure/mail/README.md) | MAIL |
+| [infrastructure/mail/scripts/backup-mailserver.sh](infrastructure/mail/scripts/backup-mailserver.sh) | MAIL |
+| [infrastructure/mail/scripts/health-watchdog.sh](infrastructure/mail/scripts/health-watchdog.sh) | MAIL |
+| [infrastructure/mail/scripts/renew-mail-certs.sh](infrastructure/mail/scripts/renew-mail-certs.sh) | MAIL |
+| [infrastructure/mail/scripts/verify-mailserver-backup.sh](infrastructure/mail/scripts/verify-mailserver-backup.sh) | MAIL |
+| [infrastructure/mikrotik/README.md](infrastructure/mikrotik/README.md) | MIKROTIK |
+| [infrastructure/mikrotik/router-config.rsc](infrastructure/mikrotik/router-config.rsc) | MIKROTIK |
+| [infrastructure/vps/adguardhome/compose.yaml](infrastructure/vps/adguardhome/compose.yaml) | VPS |
+| [infrastructure/vps/adguardhome/renew-agh-certs.sh](infrastructure/vps/adguardhome/renew-agh-certs.sh) | VPS |
+| [infrastructure/vps/fail2ban/npm.local](infrastructure/vps/fail2ban/npm.local) | VPS |
+| [infrastructure/vps/npm/compose.yaml](infrastructure/vps/npm/compose.yaml) | VPS |
+| [infrastructure/vps/README.md](infrastructure/vps/README.md) | VPS |
+| [infrastructure/vps/wireguard/wg0.conf.example](infrastructure/vps/wireguard/wg0.conf.example) | VPS |
+
+---
+
+## Platform — `platform/`
+
+| File | Area |
+|---|---|
+| [platform/home-server/backup/.env.example](platform/home-server/backup/.env.example) | home-server |
+| [platform/home-server/backup/backup.sh](platform/home-server/backup/backup.sh) | home-server |
+| [platform/home-server/backup/restore.sh](platform/home-server/backup/restore.sh) | home-server |
+| [platform/home-server/README.md](platform/home-server/README.md) | home-server |
+| [platform/home-server/samba/smb.conf.example](platform/home-server/samba/smb.conf.example) | home-server |
+| [platform/home-server/systemd/cloudflared.service.example](platform/home-server/systemd/cloudflared.service.example) | home-server |
+
+---
+
+## Legacy — `legacy/`
+
+Inactive or superseded stacks preserved for reference. See [legacy/README.md](legacy/README.md).
+
+| Stack | Files |
+|---|---|
+| [ariang](legacy/stacks/ariang/) | [.env.example](legacy/stacks/ariang/.env.example), [compose.yaml](legacy/stacks/ariang/compose.yaml) |
+| [arr](legacy/stacks/arr/) | [compose.yaml](legacy/stacks/arr/compose.yaml) |
+| [dockhand](legacy/stacks/dockhand/) | [.env.example](legacy/stacks/dockhand/.env.example), [compose.yaml](legacy/stacks/dockhand/compose.yaml) |
+| [docuseal](legacy/stacks/docuseal/) | [.env.example](legacy/stacks/docuseal/.env.example), [compose.yaml](legacy/stacks/docuseal/compose.yaml) |
+| [elegantfin-updater](legacy/stacks/elegantfin-updater/) | [.env.example](legacy/stacks/elegantfin-updater/.env.example), [compose.yaml](legacy/stacks/elegantfin-updater/compose.yaml) |
+| [fladder](legacy/stacks/fladder/) | [compose.yaml](legacy/stacks/fladder/compose.yaml) |
+| [immich](legacy/stacks/immich/) | [.env.example](legacy/stacks/immich/.env.example), [compose.yaml](legacy/stacks/immich/compose.yaml) |
+| [jellystat](legacy/stacks/jellystat/) | [.env.example](legacy/stacks/jellystat/.env.example), [compose.yaml](legacy/stacks/jellystat/compose.yaml) |
+| [lingarr](legacy/stacks/lingarr/) | [.env.example](legacy/stacks/lingarr/.env.example), [compose.yaml](legacy/stacks/lingarr/compose.yaml) |
+| [linkwarden](legacy/stacks/linkwarden/) | [.env.example](legacy/stacks/linkwarden/.env.example), [compose.yaml](legacy/stacks/linkwarden/compose.yaml) |
+| [monitoring](legacy/stacks/monitoring/) | [.env.example](legacy/stacks/monitoring/.env.example), [compose.yaml](legacy/stacks/monitoring/compose.yaml), [config/prometheus.yml](legacy/stacks/monitoring/config/prometheus.yml) |
+| [nextcloud](legacy/stacks/nextcloud/) | [compose.yaml](legacy/stacks/nextcloud/compose.yaml) |
+| [qbittorrent](legacy/stacks/qbittorrent/) | [compose.yaml](legacy/stacks/qbittorrent/compose.yaml) |
+| [recyclarr](legacy/stacks/recyclarr/) | [compose.yaml](legacy/stacks/recyclarr/compose.yaml) |
+| [speedtest](legacy/stacks/speedtest/) | [.env.example](legacy/stacks/speedtest/.env.example), [compose.yaml](legacy/stacks/speedtest/compose.yaml) |
+| [wud](legacy/stacks/wud/) | [.env.example](legacy/stacks/wud/.env.example), [compose.yaml](legacy/stacks/wud/compose.yaml) |
