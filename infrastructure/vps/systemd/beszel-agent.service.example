@@ -1,0 +1,22 @@
+# Sanitized systemd unit template (/etc/systemd/system/beszel-agent.service) on Cloud Edge VPS
+# Replace KEY and TOKEN with values from your Beszel Hub instance.
+
+[Unit]
+Description=Beszel Agent Service
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Environment="PORT=45876"
+Environment="KEY=<BESZEL_SSH_PUBLIC_KEY>"
+Environment="TOKEN=<BESZEL_AGENT_TOKEN>"
+Environment="HUB_URL=https://monitoring.example.com/"
+ExecStart=/opt/beszel-agent/beszel-agent
+User=beszel
+SupplementaryGroups=systemd-journal
+Restart=on-failure
+RestartSec=5
+StateDirectory=beszel-agent
+
+[Install]
+WantedBy=multi-user.target
