@@ -1,0 +1,35 @@
+name: server-stack-vuetorrent-backend
+
+services:
+  vuetorrent-backend:
+    image: ghcr.io/vuetorrent/vuetorrent-backend:latest
+    container_name: vuetorrent-backend
+    restart: unless-stopped
+    mem_limit: 50m
+    mem_reservation: 50m
+    cpus: 0.2
+    ports:
+      - "8083:8081"
+    environment:
+      - PORT=8081
+      - QBIT_BASE=http://172.17.0.1:8888
+      - RELEASE_TYPE=stable
+    volumes:
+      - vuetorrent-backend-config:/config
+    memswap_limit: 100m
+    pids_limit: 256
+    logging:
+      driver: local
+      options:
+        max-size: 10m
+        max-file: '3'
+
+volumes:
+  vuetorrent-backend-config:
+    name: vuetorrent-backend-config
+    external: true
+
+networks:
+  default:
+    name: homelab
+    external: true

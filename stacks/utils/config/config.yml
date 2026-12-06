@@ -1,0 +1,117 @@
+# Speedrr Configuration File
+# https://github.com/itschasa/speedrr
+
+logs_path: ./logs/
+
+# Units to be used for all speed values
+units: Mbit
+
+# --- SPEED SETTINGS (100 Mbps) ---
+
+# MINIMUM: 20 Mbps
+# Low floor to ensure streaming can take priority if needed.
+min_upload: 20
+min_download: 20
+
+# MAXIMUM: 100 Mbps
+# This is your speed when NO schedule is active (Night time).
+max_upload: 100
+max_download: 100
+
+manual_speed_algorithm_share: false
+
+clients:
+  - type: qbittorrent
+    url: http://172.17.0.1:8888
+    username: fallinginfall
+    password: changeme
+    download_shares: 1
+    upload_shares: 1
+    https_verify: false
+
+modules:
+  media_servers:
+    - type: jellyfin
+      url: http://172.17.0.1:8096
+      api_key: changeme
+      https_verify: false
+
+      # Safety Buffer: 5x
+      # Example: A 20 Mbps stream will reserve 100 Mbps (20 x 5)
+      bandwidth_multiplier: 5
+
+      update_interval: 5
+      ignore_streams:
+        # Ignores streams on LAN (192.168.x.x)
+        local: true
+        ip_networks: [192.168.10.0/24, 127.0.0.1]
+        paused_after: 300
+
+      stream_based_speeds:
+        enabled: true
+
+        # Define upload speeds for different stream counts
+        speeds:
+          0: unlimited    # No streams = unlimited upload
+          1: 50           # 1 stream = 50 Mbit/s upload
+          2: 40           # 2 streams = 40 Mbit/s upload
+          3: 30           # 3 streams = 30 Mbit/s upload
+          4: 25           # 4 streams = 25 Mbit/s upload
+          5: 20           # 5 streams = 20 Mbit/s upload
+          6: 15           # 6 streams = 15 Mbit/s upload
+          7: 10           # 7 streams = 10 Mbit/s upload
+          8: 5            # 8+ streams = 5 Mbit/s upload
+
+        # Optional: Default speed for stream counts not explicitly defined
+        default: 10
+
+  schedule:
+    # ==================== WEEKDAYS (Mon - Fri) ====================
+    # SCHEDULE 1: Work Hours (Heavy Restriction)
+    # Target: Download 15 Mbps (100 - 15%), Upload 15 Mbps (100 - 15%)
+    - start: "07:00"
+      end: "17:00"
+      days: [mon, tue, wed, thu, fri]
+      upload: 85%
+      download: 85%
+
+    # SCHEDULE 1.1: Post-Work Hours (Moderate Restriction)
+    # Target: 50 Mbps (100 - 50%)
+    - start: "17:00"
+      end: "21:00"
+      days: [mon, tue, wed, thu, fri]
+      upload: 50%
+      download: 50%
+
+    # SCHEDULE 2: Evening (Light Restriction)
+    # Target: 75 Mbps (100 - 25%)
+    - start: "21:00"
+      end: "22:00"
+      days: [mon, tue, wed, thu, fri]
+      upload: 75%
+      download: 75%
+
+    # SCHEDULE 3: Midnight / Night (No Restriction)
+    # Target: 100 Mbps (No Limits)
+    - start: "22:00"
+      end: "07:00"
+      days: [mon, tue, wed, thu, fri]
+      upload: unlimited
+      download: unlimited
+
+    # ==================== WEEKENDS (Sat - Sun) ====================
+    # WEEKEND DAYTIME: Casual restriction during waking hours
+    # Target: 50 Mbps (100 - 50%)
+    - start: "08:00"
+      end: "22:00"
+      days: [sat, sun]
+      upload: 50%
+      download: 50%
+
+    # WEEKEND NIGHT: Night time full speed
+    # Target: 100 Mbps (No Limits)
+    - start: "22:00"
+      end: "08:00"
+      days: [sat, sun]
+      upload: unlimited
+      download: unlimited

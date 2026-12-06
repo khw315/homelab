@@ -1,0 +1,14 @@
+name: server-stack-shoutrrr
+
+services:
+  shoutrrr:
+    image: ghcr.io/nicholas-fedor/shoutrrr:latest
+    container_name: shoutrrr
+    restart: "no"
+    profiles:
+      - tools
+
+networks:
+  default:
+    name: homelab
+    external: true

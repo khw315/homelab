@@ -1,0 +1,46 @@
+name: server-stack-jdownloader
+
+services:
+  jdownloader2:
+    image: ghcr.io/jlesage/jdownloader-2:latest
+    container_name: jdownloader2
+    restart: unless-stopped
+    
+    # Port mappings as defined in the official docs
+    ports:
+      - "5800:5800"  # Web UI (VNC over HTTP)
+      - "3129:3129"  # MyJDownloader Direct Connection (Optional)
+      - "9666:9666"  # Click'n'Load feature support (Optional)
+      - "5900:5900"  # VNC Remote Desktop
+
+    # Core environment parameters configuration 
+    environment:
+       PUID: 1000
+       PGID: 1000
+       TZ: Asia/Jakarta
+
+       KEEP_APP_RUNNING: 1
+       WEB_AUDIO: 1
+      
+      # Security & Access configuration
+       SECURE_CONNECTION: 0  # Set to 1 if enabling selfsigned HTTPS directly on port 5800
+
+      # MyJDownloader Configuration
+       MYJDOWNLOADER_EMAIL: admin@example.org
+       MYJDOWNLOADER_PASSWORD: ${MYJDOWNLOADER_PASSWORD}
+       MYJDOWNLOADER_DEVICE_NAME: "home-router on Docker"
+
+    # Data volume parameters
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - jdownloader-config:/config:rw
+      - /srv/homelab/jdownloader:/output:rw
+
+volumes:
+  jdownloader-config:
+    external: true
+
+networks:
+  default:
+    name: homelab
+    external: true

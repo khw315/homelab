@@ -1,0 +1,65 @@
+name: server-stack-git
+
+services:
+  gitea:
+    image: ghcr.io/go-gitea/gitea:latest-rootless
+    container_name: gitea
+    restart: always
+    volumes:
+      - gitea-data:/var/lib/gitea
+      - gitea-config:/etc/gitea
+      - /etc/timezone:/etc/timezone:ro
+      - /etc/localtime:/etc/localtime:ro
+    ports:
+      - 85:3000
+      - 22:2222
+    cpus: '1'
+    cpuset: '0'
+    mem_limit: 1g
+    memswap_limit: 1g
+    mem_reservation: 512m
+    environment:
+      - TZ=${TZ}
+      - GITEA__service__REQUIRE_SIGNIN_VIEW=false
+      - GITEA__service.explore__REQUIRE_SIGNIN_VIEW=false
+      - GITEA__service.explore__DISABLE_USERS_PAGE=true
+      - GITEA__service.explore__DISABLE_ORGS_PAGE=true
+      - GITEA__server__DOMAIN=git.example.com
+      - GITEA__server__ROOT_URL=https://git.example.com/
+      - GITEA__server__PROTOCOL=http
+      - GITEA__server__HTTP_PORT=3000
+      - GITEA__server__SSH_DOMAIN=git.example.com
+      - GITEA__server__SSH_PORT=22
+      - GITEA__openid__ENABLE=false
+      - GITEA__database__DB_TYPE=postgres
+      - GITEA__database__HOST=postgresql:${POSTGRES_PORT}
+      - GITEA__database__NAME=${GITEA__database__NAME}
+      - GITEA__database__USER=${GITEA__database__USER}
+      - GITEA__database__PASSWD=${GITEA__database__PASSWD}
+      - GITEA__mailer__ENABLED=true
+      - GITEA__mailer__FROM=Gitea <git@example.com>
+      - GITEA__mailer__PROTOCOL=smtp
+      - GITEA__mailer__SMTP_ADDR=mailer-relay
+      - GITEA__mailer__SMTP_PORT=25
+      - GITEA__picture__AVATAR_MAX_FILE_SIZE=20971520
+      - GITEA__picture__AVATAR_MAX_WIDTH=4096
+      - GITEA__picture__AVATAR_MAX_HEIGHT=4096
+      - GITEA__attachment__MAX_SIZE=25
+      - GITEA__attachment__MAX_FILES=10
+      - GITEA__repository.upload__FILE_MAX_SIZE=25
+      - GITEA__repository.upload__MAX_FILES=10
+      - GITEA__security__SECRET_KEY=${GITEA__security__SECRET_KEY}
+      - GITEA__security__INTERNAL_TOKEN=${GITEA__security__INTERNAL_TOKEN}
+    depends_on:
+      - postgresql
+
+volumes:
+  gitea-data:
+    external: true
+  gitea-config:
+    external: true
+
+networks:
+  default:
+    name: homelab
+    external: true

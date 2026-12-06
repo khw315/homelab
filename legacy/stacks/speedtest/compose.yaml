@@ -1,0 +1,36 @@
+name: server-stack-speedtest
+
+services:
+  speedtest-tracker:
+    image: ghcr.io/linuxserver/speedtest-tracker:latest
+    restart: unless-stopped
+    container_name: speedtest-tracker
+    ports:
+      - 8085:80
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - APP_TIMEZONE=${TZ}
+      - DISPLAY_TIMEZONE=${TZ}
+      - DATETIME_FORMAT=d/m/Y, H:i
+      - CHART_DATETIME_FORMAT=d/m/Y, H:i
+      - APP_KEY=base64:Qk3vP8k7Zb1Zc6X6gX2b0Xx8kTqg3l1mH9sYp2Jv8eE=
+      - APP_URL=https://speedtest-tracker.example.com
+      - ASSET_URL=https://speedtest-tracker.example.com
+      - DB_CONNECTION=sqlite
+      - ADMIN_EMAIL=homelab@proton.me
+      - ADMIN_PASSWORD=${ADMIN_PASSWORD}
+      - SPEEDTEST_SCHEDULE=0 * * * *
+      - SPEEDTEST_SERVERS=68702,62179,38778,66474,67639
+    volumes:
+      - speedtest-config:/config
+      - speedtest-keys:/config/keys
+
+volumes:
+  speedtest-config:
+  speedtest-keys:
+
+networks:
+  default:
+    name: homelab
+    external: true

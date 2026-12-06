@@ -1,0 +1,45 @@
+name: server-stack-frigate
+
+services:
+  frigate:
+    container_name: frigate
+    restart: unless-stopped
+    stop_grace_period: 30s
+    image: ghcr.io/blakeblackshear/frigate:stable
+
+    shm_size: "756mb" # enough for 2x 1080p
+
+    devices:
+      - /dev/dri/renderD128:/dev/dri/renderD128 # Intel iGPU (VAAPI)
+
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - ./config:/config
+      - /mnt/data/CCTV:/media/frigate
+      - type: tmpfs
+        target: /tmp/cache
+        tmpfs:
+          size: 1000000000 # 1GB
+
+    ports:
+      - "8971:8971"
+      - "1984:1984"
+      - "8554:8554"
+      - "8555:8555/tcp"
+      - "8555:8555/udp"
+      - "5000:5000"
+
+    environment:
+      FRIGATE_RTSP_PASSWORD: ${FRIGATE_RTSP_PASSWORD}
+      FRIGATE_JWT_SECRET: "changeme"
+
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+networks:
+  default:
+    name: homelab
+    external: true

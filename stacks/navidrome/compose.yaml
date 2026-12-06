@@ -1,0 +1,47 @@
+name: server-stack-music
+services:
+  navidrome:
+    container_name: navidrome
+    image: ghcr.io/navidrome/navidrome:latest
+    ports:
+      - "4533:4533"
+    restart: unless-stopped
+    environment:
+      ND_BASEURL: https://music.example.com
+
+      # --- UI & Experience Customizations ---
+      ND_DEFAULTTHEME: "Dark"                  # Options include: Dark, Light, Nord, Spotify, etc.
+      ND_ENABLESHARING: "true"                 # Allows you to generate public links to share songs/albums with friends
+      ND_ENABLEDOWNLOADS: "true"               # Adds a download button in the UI for offline saving
+      ND_AUTOIMPORTPLAYLISTS: "true"           # Auto-imports any .m3u playlists found in your music folders
+      ND_DEFAULTSHAREEXPIRATION: "24h"         # Link share expiration time (24h = 1 day)
+      ND_DEFAULTDOWNLOADABLESHARE: "false"     # Default to non-downloadable shared links
+
+# --- Performance & Scanning Optimization ---
+      ND_SCANNER_SCHEDULE: "@every 6h"         # How often to look for new music (Default is quick, but this keeps it consistent)
+      ND_TRANSCODINGCACHESIZE: "150MiB"        # Caches on-the-fly transcoded audio to save CPU next time you stream the same song
+      ND_IMAGECACHESIZE: "100MB"               # Keeps album art loading instantly
+      ND_ENABLEARTWORKPRECACHE: "true"         # Automatically caches artwork during library scans so browsing is snappy
+      ND_TRANSCODING_ENABLECANCELLATION: "true" # Instantly kills transcoding processes if you skip a song (saves CPU)
+      
+      # --- Automated Security Backups ---
+      ND_BACKUP_PATH: "/data/backups"          # Where to save DB backups (stores inside your persistent volume)
+      ND_BACKUP_SCHEDULE: "0 2 * * *"          # Runs a backup every night at 2:00 AM (Cron syntax)
+      ND_BACKUP_COUNT: "7"                     # Keeps the last 7 days of backups
+      ND_ENABLEGRAVATAR: "true"
+
+      ND_LASTFM_APIKEY: changeme
+      ND_LASTFM_SECRET: changeme
+      
+    volumes:
+      - navidrome-data:/data
+      - /srv/homelab/Music:/music:ro
+
+volumes:
+  navidrome-data:
+    external: true
+
+networks:
+  default:
+    name: homelab
+    external: true

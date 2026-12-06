@@ -1,0 +1,111 @@
+name: server-stack-arr
+
+services:
+  prowlarr:
+    image: ghcr.io/linuxserver/prowlarr:latest
+    container_name: prowlarr
+    environment:
+      - TZ=Asia/Jakarta
+    volumes:
+      - prowlarr-data:/config
+    ports:
+      - "9696:9696"
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:9696/ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+  sonarr:
+    image: ghcr.io/linuxserver/sonarr:latest
+    container_name: sonarr
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Asia/Jakarta
+      - PROWLARR_URL=http://prowlarr:9696
+    volumes:
+      - sonarr-data:/config
+      
+      # Disk 1
+      - /mnt/data/downloads:/data/mnt-1/downloads
+      - /mnt/data/KR:/data/mnt-1/tv/KR
+
+      # Disk 2
+      - /mnt/data-2/downloads:/data/mnt-2/downloads
+      - /mnt/data-2/KR:/data/mnt-2/tv/KR
+
+      # Disk 3
+      - /mnt/data-3/downloads:/data/mnt-3/downloads
+      - /mnt/data-3/KR:/data/mnt-3/tv/KR
+
+      # Disk 4
+      - /mnt/data-4/downloads:/data/mnt-4/downloads
+      - /mnt/data-4/KR:/data/mnt-4/tv/KR
+    ports:
+      - "8989:8989"
+    restart: unless-stopped
+
+  radarr:
+    image: ghcr.io/linuxserver/radarr:latest
+    container_name: radarr
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Asia/Jakarta
+      - PROWLARR_URL=http://prowlarr:9696
+    volumes:
+      - radarr-data:/config
+      
+      # Disk 1
+      - /mnt/data/downloads:/data/mnt-1/downloads
+      - /mnt/data/Movies/Korean:/data/mnt-1/movies/Korean
+      - /mnt/data/Movies/Indonesian:/data/mnt-1/movies/Indonesian
+      - /mnt/data/Movies/Japanese:/data/mnt-1/movies/Japanese
+      - /mnt/data/Movies/Western:/data/mnt-1/movies/Western
+
+      # Disk 2
+      - /mnt/data-2/downloads:/data/mnt-2/downloads
+      - /mnt/data-2/Movies/Korean:/data/mnt-2/movies/Korean
+      - /mnt/data-2/Movies/Indonesian:/data/mnt-2/movies/Indonesian
+      - /mnt/data-2/Movies/Japanese:/data/mnt-2/movies/Japanese
+      - /mnt/data-2/Movies/Western:/data/mnt-2/movies/Western
+
+      # Disk 3
+      - /mnt/data-3/downloads:/data/mnt-3/downloads
+      - /mnt/data-3/Movies/Korean:/data/mnt-3/movies/Korean
+      - /mnt/data-3/Movies/Indonesian:/data/mnt-3/movies/Indonesian
+      - /mnt/data-3/Movies/Japanese:/data/mnt-3/movies/Japanese
+      - /mnt/data-3/Movies/Western:/data/mnt-3/movies/Western
+
+      # Disk 4
+      - /mnt/data-4/downloads:/data/mnt-4/downloads
+      - /mnt/data-4/Movies/Korean:/data/mnt-4/movies/Korean
+      - /mnt/data-4/Movies/Indonesian:/data/mnt-4/movies/Indonesian
+      - /mnt/data-4/Movies/Japanese:/data/mnt-4/movies/Japanese
+      - /mnt/data-4/Movies/Western:/data/mnt-4/movies/Western
+    ports:
+      - "7878:7878"
+    depends_on:
+      prowlarr:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:7878/ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+volumes:
+  prowlarr-data:
+    external: true
+  sonarr-data:
+    external: true
+  radarr-data:
+    external: true
+
+networks:
+  default:
+    name: homelab
+    external: true

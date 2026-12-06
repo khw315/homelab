@@ -1,0 +1,24 @@
+name: server-stack-qbt_api
+
+services:
+  qbt_api:
+    image: ghcr.io/homelab/qbt-api:latest
+    container_name: qbt_api
+    restart: unless-stopped
+    ports:
+      - "8001:8000"
+    environment:
+      # Ntfy config defaults applied. They can be overwritten here.
+      - NTFY_BASE_URL=http://ntfy:2586
+      # R18 API config, pointing to the container URL format provided by User
+      - R18_API_URL=${R18_API_URL:-http://r18_api:8000}
+      # Change these if you want qbt host to be external IP or internal Docker IP
+      - QBT_HOST=172.17.0.1
+      - QBT_PORT=8888
+      - QBT_API_KEY=${QBT_API_KEY:-qbt_aB9GP5fJXhFcFeLqgWRQEW6k4jLx}
+      - TZ=Asia/Jakarta
+
+networks:
+  default:
+    name: homelab
+    external: true

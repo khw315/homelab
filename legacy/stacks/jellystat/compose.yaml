@@ -1,0 +1,45 @@
+name: server-stack-jellystat
+
+services:
+  jellystat:
+    image: ghcr.io/cyfershepard/jellystat:latest
+    container_name: jellystat
+    mem_limit: 220m
+    mem_reservation: 110m
+    memswap_limit: 220m
+    cpus: 0.3
+    pids_limit: 256
+    restart: unless-stopped
+    environment:
+      NODE_OPTIONS: --max-old-space-size=192
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_IP: postgresql
+      POSTGRES_PORT: ${POSTGRES_PORT}
+      POSTGRES_DB: jfstat
+      JWT_SECRET: ${JWT_SECRET}
+      TZ: ${TZ}
+      MINIMUM_SECONDS_TO_INCLUDE_PLAYBACK: 120
+      IS_EMBY_API: false
+      JS_GEOLITE_ACCOUNT_ID: ${JS_GEOLITE_ACCOUNT_ID}
+      JS_GEOLITE_LICENSE_KEY: ${JS_GEOLITE_LICENSE_KEY}
+    volumes:
+      - jellystat-backup-data:/app/backend/backup-data
+    ports:
+      - 3050:3000
+    depends_on:
+      - postgresql
+    logging:
+      driver: local
+      options:
+        max-file: '3'
+        max-size: 10m
+
+volumes:
+  jellystat-backup-data:
+    external: true
+
+networks:
+  default:
+    name: homelab
+    external: true

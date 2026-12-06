@@ -1,0 +1,30 @@
+services:
+  beszel:
+    image: ghcr.io/henrygd/beszel/beszel:latest
+    container_name: beszel
+    restart: unless-stopped
+    environment:
+      APP_URL: https://monitoring.example.com/
+    ports:
+      - 8090:8090
+    volumes:
+      - beszel_data:/beszel_data
+      - beszel_socket:/beszel_socket
+    healthcheck:
+      test: ['CMD', '/beszel', 'health', '--url', 'http://localhost:8090']
+      interval: 120s
+      start_period: 10s
+      timeout: 5s
+
+volumes:
+  beszel_data:
+    name: beszel_data
+    external: true
+  beszel_socket:
+    name: beszel_socket
+    external: true
+
+networks:
+  default:
+    name: homelab
+    external: true

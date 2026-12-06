@@ -1,0 +1,247 @@
+auth:
+  enabled: true
+  session_length: 604800
+
+  cookie_secure: true
+tls:
+  enabled: true
+
+go2rtc:
+  streams:
+    outdoor_1_raw:
+      - rtsp://${CAMERA_USER}:${CAMERA_PASS}@192.168.10.3:554/stream1
+      - tapo://admin:F754BE4E04CD47AC800F1E82CD794CD849573F1FBDED46F8406684B85E54A55F@192.168.10.3?subtype=0
+    outdoor_1:
+      - ffmpeg:outdoor_1_raw#video=copy#audio=opus
+      - tapo://admin:F754BE4E04CD47AC800F1E82CD794CD849573F1FBDED46F8406684B85E54A55F@192.168.10.3?subtype=1
+    outdoor_1_sub:
+      - rtsp://${CAMERA_USER}:${CAMERA_PASS}@192.168.10.3:554/stream2
+    outdoor_2_raw:
+      - rtsp://${CAMERA_USER}:${CAMERA_PASS}@192.168.10.4:554/stream1
+      - tapo://admin:F754BE4E04CD47AC800F1E82CD794CD849573F1FBDED46F8406684B85E54A55F@192.168.10.4?subtype=0
+    outdoor_2:
+      - ffmpeg:outdoor_2_raw#video=copy#audio=opus
+      - tapo://admin:F754BE4E04CD47AC800F1E82CD794CD849573F1FBDED46F8406684B85E54A55F@192.168.10.4?subtype=1
+    outdoor_2_sub:
+      - rtsp://${CAMERA_USER}:${CAMERA_PASS}@192.168.10.4:554/stream2
+  webrtc:
+    candidates:
+      - 192.168.10.2:8555
+      - 100.118.212.8:8555
+      - 10.237.138.1:8555
+      - stun:8555
+
+mqtt:
+  enabled: true
+  host: mqtt
+  port: 1883
+  topic_prefix: frigate
+  client_id: frigate
+
+detectors:
+  ov:
+    type: openvino
+    device: AUTO
+
+model:
+  width: 300
+  height: 300
+  input_tensor: nhwc
+  input_pixel_format: bgr
+  path: /openvino-model/ssdlite_mobilenet_v2.xml
+  labelmap_path: /openvino-model/coco_91cl_bkgr.txt
+
+ffmpeg:
+  hwaccel_args: preset-intel-qsv-h264
+  output_args:
+    record: preset-record-generic-audio-aac
+
+cameras:
+  outdoor_1:
+    ffmpeg:
+      inputs:
+        - path: rtsp://127.0.0.1:8554/outdoor_1_raw
+          input_args: preset-rtsp-restream
+          roles:
+            - record
+
+        - path: rtsp://127.0.0.1:8554/outdoor_1_sub
+          input_args: preset-rtsp-restream
+          roles:
+            - detect
+
+    detect:
+      width: 640
+      height: 360
+      fps: 5
+
+    live:
+      streams:
+        Main Stream: outdoor_1
+        Sub Stream: outdoor_1_sub
+
+    zones:
+      kursi_depan:
+        coordinates: 0,0.411,0.342,0.23,0.447,0.248,0.446,0.705,0.253,1,0,1
+        inertia: 5
+        loitering_time: 30
+        objects: person
+        friendly_name: Kursi Depan
+        enabled: true
+      gerbang:
+        coordinates: 
+          0.45,0.24,0.683,0.288,0.657,0.772,0.635,0.757,0.536,1,0.262,1,0.443,0.721
+        inertia: 5
+        loitering_time: 15
+        objects: person
+        friendly_name: Gerbang
+        enabled: true
+    onvif:
+      host: 192.168.10.3
+      port: 2020
+      user: vps-edge
+      password: changeme
+      autotracking:
+        enabled: false
+        calibrate_on_startup: false
+        track:
+          - person
+        required_zones:
+          - gerbang
+          - kursi_depan
+          - dapur
+        return_preset: teras
+
+        timeout: 5
+    objects:
+      track:
+        - person
+    review:
+      alerts:
+        required_zones:
+          - gerbang
+          - kursi_depan
+    notifications:
+      enabled: false
+    motion:
+      mask:
+        motion_mask_1:
+          friendly_name: Motion Mask 1
+          enabled: true
+          coordinates: 0,0.046,0.361,0.048,0.359,-0.002,-0.001,0
+        motion_mask_2:
+          friendly_name: Motion Mask 2
+          enabled: true
+          coordinates: 
+            0.854,0.399,1,0.425,1,1,0.738,1,0.544,1,0.632,0.77,0.658,0.776,0.686,0.302
+  outdoor_2:
+    ffmpeg:
+      inputs:
+        - path: rtsp://127.0.0.1:8554/outdoor_2_raw
+          input_args: preset-rtsp-restream
+          roles:
+            - record
+
+        - path: rtsp://127.0.0.1:8554/outdoor_2_sub
+          input_args: preset-rtsp-restream
+          roles:
+            - detect
+
+    detect:
+      width: 640
+      height: 360
+      fps: 5
+
+    live:
+      streams:
+        Main Stream: outdoor_2
+        Sub Stream: outdoor_2_sub
+
+    zones:
+      depan_rumah:
+        coordinates: 0.382,0.566,0.319,1,0.592,1,0.583,0.555
+        inertia: 5
+        loitering_time: 10
+        objects: person
+        enabled: true
+    onvif:
+      host: 192.168.10.4
+      port: 2020
+      user: vps-edge
+      password: changeme
+      autotracking:
+        enabled: false
+        calibrate_on_startup: false
+        track:
+          - person
+        required_zones:
+          - depan_rumah
+        return_preset: barat
+
+        timeout: 5
+    objects:
+      track:
+        - person
+    review:
+      alerts:
+        required_zones:
+          - depan_rumah
+    notifications:
+      enabled: false
+    motion:
+      mask:
+        motion_mask_1:
+          friendly_name: Motion Mask 1
+          enabled: true
+          coordinates: 0,0.052,0.357,0.048,0.356,0,0,0
+        motion_mask_2:
+          friendly_name: Motion Mask 2
+          enabled: true
+          coordinates: 
+            0.323,0,0.33,0.204,0.383,0.194,0.403,0.433,0.378,0.563,0.592,0.551,0.592,0.505,0.656,0.503,0.653,0
+        motion_mask_3:
+          friendly_name: Motion Mask 3
+          enabled: true
+          coordinates: 0.003,0.347,0.199,0.285,0.308,0.339,0.017,1,0,1
+notifications:
+  enabled: false
+  email: admin@example.org
+version: 0.18-0
+ui:
+  time_format: 24hour
+face_recognition:
+  enabled: false
+telemetry:
+  stats:
+    network_bandwidth: true
+detect:
+  enabled: true
+record:
+  enabled: true
+  continuous:
+    days: 7
+  motion:
+    days: 14
+  alerts:
+    retain:
+      days: 30
+      mode: motion
+  detections:
+    retain:
+      days: 14
+      mode: motion
+
+snapshots:
+  enabled: true
+  timestamp: true
+  bounding_box: true
+  retain:
+    default: 30
+
+objects:
+  track:
+    - person
+  filters:
+    person:
+      min_score: 0.55
+      threshold: 0.72

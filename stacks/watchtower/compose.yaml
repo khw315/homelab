@@ -1,0 +1,79 @@
+services:
+  watchtower:
+    image: ghcr.io/nicholas-fedor/watchtower:latest
+    container_name: watchtower
+    restart: unless-stopped
+    environment:
+      # --- Registry & Authentication ---
+      REPO_USER: homelab
+      REPO_PASS: ${REPO_PASS}
+
+      # --- General Options ---
+      WATCHTOWER_NO_COLOR: "false"
+      NO_COLOR: "false"
+      WATCHTOWER_UPDATE_ON_START: "true"
+
+      # --- Scheduling & Polling ---
+      WATCHTOWER_SCHEDULE: "0 0 0 * * *"
+
+      # --- Container Management ---
+      # https://watchtower.nickfedor.com/v1.14.2/configuration/arguments/#container_management
+      WATCHTOWER_DISABLE_CONTAINERS: "frigate,openproject-web-1,openproject-worker-1,openproject-cron-1,openproject-seeder-1,openproject-db-1,openproject-cache-1,openproject-proxy-1,openproject-hocuspocus-1,openproject-postfix,openproject-mailer-go,openproject_web_1,openproject_worker_1,openproject_cron_1,openproject_seeder_1,openproject_db_1,openproject_cache_1,openproject_proxy_1,openproject_hocuspocus_1"
+      WATCHTOWER_CLEANUP: "true"
+      WATCHTOWER_ROLLING_RESTART: "false"
+
+      # --- Notifications ---
+      WATCHTOWER_NOTIFICATION_URL: >
+        ntfy://fallinginfall:xzx5gtg.ayj6UZJ1nzc@ntfy:2586/gaeul?cache=Yes&disabletls=Yes&skiptlsverify=Yes&firebase=No&markdown=Yes&priority=High
+      WATCHTOWER_NOTIFICATION_REPORT: "true"
+      WATCHTOWER_NOTIFICATION_TEMPLATE: |
+        {{- if .Report -}}
+          {{- with .Report -}}
+        **📊 Watchtower Update Summary**
+        Scanned: **{{len .Scanned}}** | Updated: **{{len .Updated}}** | Fresh: **{{len .Fresh}}** | Restarted: **{{len .Restarted}}** | Skipped: **{{len .Skipped}}** | Failed: **{{len .Failed}}**
+        {{- if .Updated}}
+
+        **🔄 Updated ({{len .Updated}})**
+          {{- range .Updated}}
+        - **{{.Name}}** (`{{.ImageName}}`): `{{.CurrentImageID.ShortID}}` → `{{.LatestImageID.ShortID}}`
+          {{- end}}
+        {{- end}}
+        {{- if .Restarted}}
+
+        **🔁 Restarted ({{len .Restarted}})**
+          {{- range .Restarted}}
+        - **{{.Name}}** (`{{.ImageName}}`): {{.State}}
+          {{- end}}
+        {{- end}}
+        {{- if .Skipped}}
+
+        **⏭️ Skipped ({{len .Skipped}})**
+          {{- range .Skipped}}
+        - **{{.Name}}** (`{{.ImageName}}`): {{.State}}{{if .Error}} — {{.Error}}{{end}}
+          {{- end}}
+        {{- end}}
+        {{- if .Failed}}
+
+        **❌ Failed ({{len .Failed}})**
+          {{- range .Failed}}
+        - **{{.Name}}** (`{{.ImageName}}`): {{.State}} — ⚠️ {{.Error}}
+          {{- end}}
+        {{- end}}
+        {{- if and (not .Updated) (not .Restarted) (not .Failed) (not .Skipped)}}
+
+        ✅ All **{{len .Fresh}}** scanned containers are up-to-date.
+        {{- end}}
+          {{- end -}}
+        {{- else -}}
+          {{- range .Entries}}{{.Message}}{{"\n"}}{{end -}}
+        {{- end -}}
+
+    volumes:
+      - /srv/homelab/.docker/config.json:/config.json:ro
+      - /var/run/docker.sock:/var/run/docker.sock
+      - /etc/localtime:/etc/localtime:ro
+
+networks:
+  default:
+    name: homelab
+    external: true

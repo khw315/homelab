@@ -1,0 +1,33 @@
+name: server-stack-coredns
+
+services:
+  coredns:
+    image: coredns/coredns:latest
+    container_name: coredns
+    restart: unless-stopped
+    command: -conf /Corefile
+    dns:
+      - 1.1.1.1
+      - 8.8.8.8
+      - 1.0.0.1
+      - 8.8.4.4
+    mem_limit: 64m
+    mem_reservation: 32m
+    memswap_limit: 64m
+    pids_limit: 128
+    cpus: 0.25
+    volumes:
+      - ./config/Corefile:/Corefile:ro
+    networks:
+      default:
+        ipv4_address: 172.22.254.53
+    logging:
+      driver: local
+      options:
+        max-size: 10m
+        max-file: '3'
+
+networks:
+  default:
+    name: homelab
+    external: true

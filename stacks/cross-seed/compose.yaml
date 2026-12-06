@@ -1,0 +1,50 @@
+name: server-stack-cross-seed
+
+services:
+  cross-seed:
+    image: ghcr.io/cross-seed/cross-seed:latest
+    container_name: cross-seed
+    user: "${PUID:-1000}:1004"
+    command: daemon
+    restart: unless-stopped
+    ports:
+      - "2468:2468"
+    environment:
+      - TZ=${TZ}
+    volumes:
+      - cross-seed-config:/config
+
+      # Downloads (Disk 2 & Disk 3)
+      - /mnt/data-2/downloads:/mnt/data-2/downloads
+      - /mnt/data-3/downloads:/mnt/data-3/downloads
+
+      # Media Libraries (Disk 2 & Disk 3)
+      - /mnt/data-2/Movies/Chinese:/mnt/data-2/Movies/Chinese
+      - /mnt/data-2/Movies/Indonesian:/mnt/data-2/Movies/Indonesian
+      - /mnt/data-2/Movies/Japanese:/mnt/data-2/Movies/Japanese
+      - /mnt/data-2/Movies/Korean:/mnt/data-2/Movies/Korean
+      - /mnt/data-2/Movies/Western:/mnt/data-2/Movies/Western
+      - /mnt/data-2/CN:/mnt/data-2/CN
+      - /mnt/data-2/KR:/mnt/data-2/KR
+      - /mnt/data-3/Movies/Korean:/mnt/data-3/Movies/Korean
+      - /mnt/data-3/Movies/Western:/mnt/data-3/Movies/Western
+      - /mnt/data-3/KR:/mnt/data-3/KR
+    mem_limit: 512m
+    mem_reservation: 128m
+    memswap_limit: 512m
+    cpus: 0.5
+    pids_limit: 256
+    logging:
+      driver: local
+      options:
+        max-size: 10m
+        max-file: '3'
+
+volumes:
+  cross-seed-config:
+    external: true
+
+networks:
+  default:
+    name: homelab
+    external: true

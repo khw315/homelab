@@ -1,0 +1,45 @@
+name: server-stack-slskd
+
+services:
+  slskd:
+    image: slskd/slskd:latest
+    container_name: slskd
+    user: "${PUID:-1000}:1004"
+    restart: unless-stopped
+    ports:
+      - "5030:5030"
+      - "50300:50300/tcp"
+      - "50300:50300/udp"
+    environment:
+      - TZ=${TZ}
+      - SLSKD_REMOTE_CONFIGURATION=true
+      - SLSKD_UMASK=002
+      - SLSKD_SLSK_USERNAME=${SLSKD_SLSK_USERNAME}
+      - SLSKD_SLSK_PASSWORD=${SLSKD_SLSK_PASSWORD}
+      - SLSKD_API_KEY=${SLSKD_API_KEY}
+      - SLSKD_DOWNLOAD_DIR=/downloads
+      - SLSKD_INCOMPLETE_DIR=/downloads/incomplete
+      - SLSKD_SHARED_DIR=/music
+    volumes:
+      - slskd-config:/app
+      - /mnt/data-2/downloads/slskd:/downloads
+      - /srv/homelab/Music:/music:ro
+    mem_limit: 512m
+    mem_reservation: 128m
+    memswap_limit: 512m
+    cpus: 0.5
+    pids_limit: 256
+    logging:
+      driver: local
+      options:
+        max-size: 10m
+        max-file: '3'
+
+volumes:
+  slskd-config:
+    external: true
+
+networks:
+  default:
+    name: homelab
+    external: true

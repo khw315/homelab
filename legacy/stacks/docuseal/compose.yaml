@@ -1,0 +1,22 @@
+services:
+  docuseal:
+    container_name: docuseal
+    depends_on:
+      postgresql:
+        condition: service_healthy
+    image: docuseal/docuseal:latest
+    ports:
+      - 3003:3000
+    volumes:
+      - docuseal_data:/data/docuseal
+    environment:
+      - DATABASE_URL=postgresql://${DB_USER}:${DB_PASS}@postgresql:5432/docuseal
+
+volumes:
+  docuseal_data:
+    external: true
+
+networks:
+  default:
+    name: homelab
+    external: true

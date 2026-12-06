@@ -1,0 +1,35 @@
+name: server-stack-calendarr
+
+services:
+  calendarr:
+    image: ghcr.io/homelab/calendarr:latest
+    restart: unless-stopped
+    container_name: calendarr
+    mem_limit: 150m
+    mem_reservation: 75m
+    memswap_limit: 150m
+    pids_limit: 256
+    cpus: 0.5
+    ports:
+      - "5001:5000" # Web UI - Access at http://localhost:5001
+    environment:
+      - TZ=${TZ}
+    volumes:
+      - calendarr-config:/app/config:rw
+      - calendarr-logs:/app/logs:rw
+    logging:
+      driver: local
+      options:
+        max-size: 10m
+        max-file: '3'
+
+volumes:
+  calendarr-logs:
+    external: true
+  calendarr-config:
+    external: true
+
+networks:
+  default:
+    name: homelab
+    external: true

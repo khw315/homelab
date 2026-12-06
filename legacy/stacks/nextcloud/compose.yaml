@@ -1,0 +1,32 @@
+name: server-stack-nextcloud
+
+services:
+  nextcloud-aio-mastercontainer:
+    image: ghcr.io/nextcloud-releases/all-in-one:latest # This is the container image used.
+    init: true # This setting makes sure that signals from main process inside the container are correctly forwarded to children.
+    restart: always # This makes sure that the container starts always together with the host OS.
+    container_name: nextcloud-aio-mastercontainer # This line is not allowed to be changed as otherwise AIO will not work correctly
+    volumes:
+      - nextcloud_aio_mastercontainer:/mnt/docker-aio-config # This line is not allowed to be changed as otherwise the built-in backup solution will not work
+      - /var/run/docker.sock:/var/run/docker.sock:ro # Access to docker socket is needed to spawn other containers
+      - /dev/dri/renderD128:/dev/dri/renderD128:ro # Uncomment to enable hardware acceleration.
+    network_mode: bridge
+    ports:
+      - "80:80" # Redirects to Nextcloud (used for ACME http-challenge)
+      - "8080:8080" # Mastercontainer Interface with self-signed certificate
+      - "8443:8443" # Mastercontainer Interface with valid certificate
+    # environment:
+    #   # Configurations for running behind a reverse proxy (like Cloudflare Tunnel)
+    #   - APACHE_PORT=11000 # Needed when running behind a web server or reverse proxy
+    #   - APACHE_IP_BINDING=0.0.0.0 # Binds Apache port to all interfaces to allow access from the reverse proxy network
+    #   - APACHE_ADDITIONAL_NETWORK=cloud.example.com # Connects the Apache container to the external docker network so Cloudflare Tunnel can reach it
+
+volumes:
+  nextcloud_aio_mastercontainer:
+    name: nextcloud_aio_mastercontainer # This line is not allowed to be changed as otherwise the built-in backup solution will not work
+    external: true
+
+networks:
+  default:
+    name: homelab
+    external: true

@@ -1,0 +1,41 @@
+name: server-stack-management
+
+services:
+  wizarr:
+    container_name: wizarr
+    image: ghcr.io/wizarrrr/wizarr
+    ports:
+      - 8056:5690
+    volumes:
+      - wizarr-data:/data
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - DISABLE_BUILTIN_AUTH=false
+      - TZ=Asia/Jakarta
+      - TRUST_PROXY_HEADERS=true
+      - PROXY_FIX_X_FOR=1
+      - PROXY_FIX_X_PROTO=1
+      - PROXY_FIX_X_HOST=1
+      - PROXY_FIX_X_PORT=1
+      - PROXY_FIX_X_PREFIX=1
+    restart: unless-stopped
+    mem_limit: 250m
+    mem_reservation: 125m
+    cpus: 0.5
+    memswap_limit: 250m
+    pids_limit: 256
+    logging:
+      driver: local
+      options:
+        max-size: 5m
+        max-file: '3'
+
+volumes:
+  wizarr-data:
+    external: true
+
+networks:
+  default:
+    name: homelab
+    external: true

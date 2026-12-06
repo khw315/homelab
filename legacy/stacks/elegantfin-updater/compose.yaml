@@ -1,0 +1,33 @@
+name: server-stack-elegantfin-updater
+
+services:
+  elegantfin-updater:
+    image: ghcr.io/homelab/elegantfin-downloader:latest
+    container_name: elegantfin-updater
+    volumes:
+      - elegantfin-data:/data
+    environment:
+      - GITHUB_TOKEN=${GITHUB_TOKEN}
+      - NTFY_URL=${NTFY_URL}
+      - NTFY_TOKEN=${NTFY_TOKEN}
+      - TZ=${TZ}
+    depends_on:
+      - ntfy
+    restart: unless-stopped
+    mem_limit: 6m
+    cpus: 0.1
+    pids_limit: 64
+    logging:
+      driver: local
+      options:
+        max-size: 5m
+        max-file: "2"
+
+volumes:
+  elegantfin-data:
+    external: true
+
+networks:
+  default:
+    name: homelab
+    external: true

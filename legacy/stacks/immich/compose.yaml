@@ -1,0 +1,81 @@
+name: server-stack-immich
+
+services:
+  immich-server:
+    container_name: immich_server
+    image: ghcr.io/immich-app/immich-server:${IMMICH_VERSION:-release}
+    volumes:
+      - ${UPLOAD_LOCATION}:/data
+      - /etc/localtime:/etc/localtime:ro
+    environment:
+      - DB_HOSTNAME=immich-postgres
+      - DB_USERNAME=postgres
+      - DB_PASSWORD=${IMMICH_DB_PASSWORD:-postgres}
+      - DB_DATABASE_NAME=immich
+      - REDIS_HOSTNAME=immich-redis
+      - TZ=${TZ:-Asia/Jakarta}
+    ports:
+      - '2283:2283'
+    devices:
+      - /dev/dri/renderD128:/dev/dri/renderD128
+    depends_on:
+      - immich-redis
+      - immich-postgres
+    restart: always
+    cpus: 4.0
+    healthcheck:
+      disable: false
+      interval: 60s
+      timeout: 5s
+      retries: 3
+
+  immich-redis:
+    container_name: immich_redis
+    image: ghcr.io/valkey-io/valkey:9
+    healthcheck:
+      test: redis-cli ping || exit 1
+    restart: always
+    mem_limit: 128m
+    cpus: 0.5
+    # Trim memory + turn off persistence (cache only)
+    command:
+      [
+        "valkey-server",
+        "--save", "",
+        "--appendonly", "no",
+        "--maxmemory", "120mb",
+        "--maxmemory-policy", "allkeys-lru",
+        "--tcp-keepalive", "0"
+      ]
+
+  immich-postgres:
+    container_name: immich_postgres
+    image: ghcr.io/immich-app/postgres:14-vectorchord0.4.3-pgvectors0.2.0@sha256:bcf63357191b76a916ae5eb93464d65c07511da41e3bf7a8416db519b40b1c23
+    environment:
+      POSTGRES_PASSWORD: ${IMMICH_DB_PASSWORD:-postgres}
+      POSTGRES_USER: postgres
+      POSTGRES_DB: immich
+      POSTGRES_INITDB_ARGS: '--data-checksums'
+      POSTGRES_SHARED_BUFFERS: 256MB
+      POSTGRES_WORK_MEM: 16MB
+      POSTGRES_MAINTENANCE_WORK_MEM: 128MB
+      POSTGRES_EFFECTIVE_CACHE_SIZE: 768MB
+    volumes:
+      - immich_pgdata:/var/lib/postgresql/data
+    shm_size: 128mb
+    cpus: 1.0
+    restart: always
+    healthcheck:
+      disable: false
+      interval: 60s
+      timeout: 5s
+      retries: 3
+
+volumes:
+  immich_pgdata:
+    external: true
+
+networks:
+  default:
+    name: homelab
+    external: true

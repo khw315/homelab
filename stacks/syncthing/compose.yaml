@@ -1,0 +1,24 @@
+services:
+  syncthing:
+    image: ghcr.io/syncthing/syncthing:latest
+    container_name: syncthing
+    hostname: syncthing
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Asia/Jakarta
+      - STGUIADDRESS=0.0.0.0:8384
+    volumes:
+      - /srv/homelab/Syncthing:/var/syncthing
+    network_mode: host
+    restart: unless-stopped
+    healthcheck:
+      test: curl -fkLsS -m 2 127.0.0.1:8384/rest/noauth/health | grep -o --color=never OK || exit 1
+      interval: 1m
+      timeout: 10s
+      retries: 3
+
+networks:
+  default:
+    name: homelab
+    external: true

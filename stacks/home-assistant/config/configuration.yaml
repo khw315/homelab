@@ -1,0 +1,32 @@
+# Home Assistant Core Configuration
+homeassistant:
+  name: Home
+  time_zone: Asia/Jakarta
+  unit_system: metric
+  elevation: 520
+
+# Loads default set of integrations. Do not remove.
+default_config:
+
+# Enable API support
+api:
+
+# Split configurations for better organization (commented out as files are deleted)
+automation: !include automations.yaml
+script: !include scripts.yaml
+scene: !include scenes.yaml
+
+# Custom Logging Configurations (optional, uncomment to enable)
+# logger:
+#   default: info
+#   logs:
+#     homeassistant.helpers.frame: error
+
+# HTTP Integration for Reverse Proxy
+http:
+  use_x_forwarded_for: true
+  trusted_proxies:
+    - 10.60.0.1
+    - 10.60.0.0/24
+    - 127.0.0.1
+    - ::1

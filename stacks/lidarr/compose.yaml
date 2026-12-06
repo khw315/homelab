@@ -1,0 +1,39 @@
+name: server-stack-lidarr
+
+services:
+  lidarr:
+    image: ghcr.io/linuxserver/lidarr:latest
+    container_name: lidarr
+    restart: unless-stopped
+    ports:
+      - "8686:8686"
+    environment:
+      - PUID=${PUID:-1000}
+      - PGID=1004
+      - UMASK=002
+      - TZ=${TZ}
+    volumes:
+      - lidarr-config:/config
+      - /srv/homelab/Music:/music
+      - /mnt/data-2/downloads:/mnt/data-2/downloads
+      - /mnt/data-2/downloads/slskd:/downloads/slskd
+      - /mnt/data-3/downloads:/mnt/data-3/downloads
+    mem_limit: 512m
+    mem_reservation: 128m
+    memswap_limit: 512m
+    cpus: 0.5
+    pids_limit: 256
+    logging:
+      driver: local
+      options:
+        max-size: 10m
+        max-file: '3'
+
+volumes:
+  lidarr-config:
+    external: true
+
+networks:
+  default:
+    name: homelab
+    external: true

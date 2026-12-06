@@ -1,0 +1,27 @@
+name: server-stack-meilisearch
+
+services:
+  meilisearch:
+    image: getmeili/meilisearch:v1.53.1
+    container_name: meilisearch
+    ports:
+      - "7700:7700"
+    environment:
+      MEILI_ENV: development
+      MEILI_MASTER_KEY: ${MEILI_MASTER_KEY}
+      MEILI_LOG_LEVEL: ERROR
+      MEILI_NO_ANALYTICS: true
+    volumes:
+      - meili_data:/meili_data
+    restart: unless-stopped
+    mem_limit: 512m
+    mem_reservation: 256m
+
+volumes:
+  meili_data:
+    external: true
+
+networks:
+  default:
+    name: homelab
+    external: true

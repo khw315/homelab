@@ -1,0 +1,42 @@
+name: server-stack-gluetun
+
+services:
+  gluetun:
+    image: ghcr.io/qdm12/gluetun:latest
+    container_name: gluetun
+    cap_add:
+      - NET_ADMIN
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    environment:
+      - TZ=${TZ}
+      - VPN_SERVICE_PROVIDER=custom
+      - VPN_TYPE=wireguard
+      - WIREGUARD_PRIVATE_KEY=${WIREGUARD_PRIVATE_KEY}
+      - WIREGUARD_PUBLIC_KEY=${WIREGUARD_PUBLIC_KEY}
+      - WIREGUARD_PRESHARED_KEY=${WIREGUARD_PRESHARED_KEY}
+      - WIREGUARD_ADDRESSES=${WIREGUARD_ADDRESSES}
+      - WIREGUARD_ENDPOINT_IP=${WIREGUARD_ENDPOINT_IP}
+      - WIREGUARD_ENDPOINT_PORT=${WIREGUARD_ENDPOINT_PORT}
+      - VPN_PORT_FORWARDING=off
+      - FIREWALL_VPN_INPUT_PORTS=49893,8082
+      - HTTP_CONTROL_SERVER_ADDRESS=:8123
+      - 'HTTP_CONTROL_SERVER_AUTH_DEFAULT_ROLE={"auth":"apikey","apikey":"${GLUETUN_API_KEY}"}'
+    volumes:
+      - ./vpn:/gluetun
+    ports:
+      # - 8123:8123/tcp
+      - 8081:8081
+      - 49893:49893
+      - 49893:49893/udp
+      - 8082:8080
+    networks:
+      default:
+        aliases:
+          - gluetun
+    restart: unless-stopped
+
+networks:
+  default:
+    name: homelab
+    external: true

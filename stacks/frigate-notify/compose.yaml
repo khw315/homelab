@@ -1,0 +1,19 @@
+name: server-stack-frigate-notify
+
+services:
+  frigate-notify:
+    container_name: frigate-notify
+    image: ghcr.io/0x2142/frigate-notify:latest
+    # Uncomment below if REST API server is enabled
+    ports:
+      - "5002:8000"
+    environment:
+      - TZ=Asia/Jakarta
+    volumes:
+      - ./config/config.yml:/app/config.yml
+    restart: unless-stopped
+
+networks:
+  default:
+    name: homelab
+    external: true

@@ -1,0 +1,41 @@
+name: server-stack-ntfy
+
+services:
+  ntfy:
+    image: binwiederhier/ntfy
+    container_name: ntfy
+    command:
+      - serve
+    environment:
+      - TZ=${TZ}
+      - NTFY_AUTH_FILE=/var/lib/ntfy/user.db
+      - NTFY_AUTH_DEFAULT_ACCESS=${NTFY_AUTH_DEFAULT_ACCESS}
+      - NTFY_ENABLE_LOGIN=${NTFY_ENABLE_LOGIN}
+    volumes:
+      - ntfy-cache:/var/cache/ntfy
+      - ntfy-data:/var/lib/ntfy
+      - ./config/server.yml:/etc/ntfy/server.yml:ro
+    expose:
+      - '2586'
+    restart: unless-stopped
+    mem_limit: 80m
+    mem_reservation: 40m
+    cpus: 0.1
+    memswap_limit: 80m
+    pids_limit: 256
+    logging:
+      driver: local
+      options:
+        max-size: 10m
+        max-file: '3'
+
+volumes:
+  ntfy-cache:
+    external: true
+  ntfy-data:
+    external: true
+
+networks:
+  default:
+    name: homelab
+    external: true

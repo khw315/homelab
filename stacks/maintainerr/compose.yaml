@@ -1,0 +1,48 @@
+name: server-stack-maintainerr
+
+services:
+  maintainerr:
+    image: ghcr.io/maintainerr/maintainerr:latest
+    container_name: maintainerr
+    user: "${PUID:-1000}:${PGID:-1000}"
+    group_add:
+      - "1004"
+    restart: unless-stopped
+    ports:
+      - "6246:6246"
+    environment:
+      - TZ=${TZ}
+    volumes:
+      - maintainerr-data:/opt/data
+
+      # Disk 2 (/mnt/data-2)
+      - /mnt/data-2/Movies/Chinese:/mnt/data-2/Movies/Chinese
+      - /mnt/data-2/Movies/Indonesian:/mnt/data-2/Movies/Indonesian
+      - /mnt/data-2/Movies/Korean:/mnt/data-2/Movies/Korean
+      - /mnt/data-2/Movies/Western:/mnt/data-2/Movies/Western
+      - /mnt/data-2/CN:/mnt/data-2/CN
+      - /mnt/data-2/KR:/mnt/data-2/KR
+
+      # Disk 3 (/mnt/data-3)
+      - /mnt/data-3/Movies/Korean:/mnt/data-3/Movies/Korean
+      - /mnt/data-3/Movies/Western:/mnt/data-3/Movies/Western
+      - /mnt/data-3/KR:/mnt/data-3/KR
+    mem_limit: 512m
+    mem_reservation: 128m
+    memswap_limit: 512m
+    cpus: 0.5
+    pids_limit: 256
+    logging:
+      driver: local
+      options:
+        max-size: 10m
+        max-file: '3'
+
+volumes:
+  maintainerr-data:
+    external: true
+
+networks:
+  default:
+    name: homelab
+    external: true

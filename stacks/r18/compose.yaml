@@ -1,0 +1,127 @@
+name: server-stack-r18
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: r18_postgres
+    command:
+      - postgres
+      - -c
+      - shared_buffers=128MB
+      - -c
+      - effective_cache_size=384MB
+      - -c
+      - max_wal_size=1GB
+      - -c
+      - min_wal_size=256MB
+      - -c
+      - wal_buffers=8MB
+      - -c
+      - wal_compression=lz4
+      - -c
+      - max_parallel_maintenance_workers=2
+      - -c
+      - random_page_cost=1.1
+      - -c
+      - checkpoint_completion_target=0.9
+      - -c
+      - log_min_duration_statement=500
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-r18}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-r18pass}
+      POSTGRES_DB: ${POSTGRES_DB:-r18}
+      TZ: Asia/Jakarta
+    volumes:
+      - r18_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-r18} -d ${POSTGRES_DB:-r18}" ]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+    restart: unless-stopped
+    shm_size: 512mb
+    deploy:
+      resources:
+        limits:
+          cpus: '0.75'
+          memory: 512MB
+        reservations:
+          cpus: '0.25'
+          memory: 256MB
+
+  app:
+    image: ghcr.io/homelab/r18-api:latest
+    container_name: r18_app
+    ports:
+      - "${FE_PORT:-3005}:8000"
+    environment:
+      PORT: 8000
+      API_ONLY: ${API_ONLY:-false}
+      DUMP_URL: ${DUMP_URL:-}
+      AUTO_UPDATE_ENABLED: ${AUTO_UPDATE_ENABLED:-true}
+      IMPORT_WORKERS: ${IMPORT_WORKERS:-2}
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_USER: ${POSTGRES_USER:-r18}
+      DB_PASSWORD: ${POSTGRES_PASSWORD:-r18pass}
+      DB_NAME: ${POSTGRES_DB:-r18}
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      ADMIN_USERNAME: ${ADMIN_USERNAME:-admin}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?ADMIN_PASSWORD must be set in your .env file}
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:?JWT_SECRET_KEY must be set in your .env file}
+      ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-http://localhost:3005}
+      TZ: Asia/Jakarta
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    restart: unless-stopped
+    healthcheck:
+      test: [ "CMD", "curl", "-f", "http://localhost:8000/api/v1/health" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    deploy:
+      resources:
+        limits:
+          cpus: '1.0'
+          memory: 640MB
+        reservations:
+          cpus: '0.25'
+          memory: 256MB
+
+  redis:
+    image: redis:8-alpine
+    container_name: r18_redis
+    command:
+      - redis-server
+      - --maxmemory
+      - 200mb
+      - --maxmemory-policy
+      - allkeys-lru
+      - --save
+      - ""
+      - --appendonly
+      - "no"
+    environment:
+      TZ: Asia/Jakarta
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          cpus: '0.25'
+          memory: 256MB
+        reservations:
+          cpus: '0.10'
+          memory: 128MB
+
+volumes:
+  r18_pgdata:
+
+networks:
+  default:
+    name: homelab
+    external: true

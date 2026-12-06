@@ -1,0 +1,49 @@
+name: server-stack-bazarr
+
+services:
+  bazarr:
+    image: ghcr.io/linuxserver/bazarr:latest
+    container_name: bazarr
+    environment:
+      - PUID=${PUID:-1000}
+      - PGID=1004
+      - UMASK=002
+      - TZ=${TZ}
+    ports:
+      - "6767:6767"
+    volumes:
+      - bazarr-config:/config
+
+      # Disk 2 (/mnt/data-2)
+      - /mnt/data-2/Movies/Chinese:/mnt/data-2/Movies/Chinese
+      - /mnt/data-2/Movies/Indonesian:/mnt/data-2/Movies/Indonesian
+      - /mnt/data-2/Movies/Japanese:/mnt/data-2/Movies/Japanese
+      - /mnt/data-2/Movies/Korean:/mnt/data-2/Movies/Korean
+      - /mnt/data-2/Movies/Western:/mnt/data-2/Movies/Western
+      - /mnt/data-2/CN:/mnt/data-2/CN
+      - /mnt/data-2/KR:/mnt/data-2/KR
+
+      # Disk 3 (/mnt/data-3)
+      - /mnt/data-3/Movies/Korean:/mnt/data-3/Movies/Korean
+      - /mnt/data-3/Movies/Western:/mnt/data-3/Movies/Western
+      - /mnt/data-3/KR:/mnt/data-3/KR
+    restart: unless-stopped
+    mem_limit: 1g
+    mem_reservation: 256m
+    memswap_limit: 1g
+    cpus: 1.0
+    pids_limit: 256
+    logging:
+      driver: local
+      options:
+        max-size: 10m
+        max-file: '3'
+
+volumes:
+  bazarr-config:
+    external: true
+
+networks:
+  default:
+    name: homelab
+    external: true

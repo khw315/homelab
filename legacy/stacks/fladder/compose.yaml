@@ -1,0 +1,18 @@
+name: server-stack-fladder
+
+services:
+  fladder:
+    #Use "fladder-rootless" for rootless docker setups, otherwise use "fladder"
+    image: ghcr.io/donutware/fladder:latest
+    ports:
+      - 89:80
+    environment:
+      - BASE_URL=https://jellyfin.example.com/
+      - SEERR_BASE_URL=https://request.example.com/
+      - SEERR_HEADER={"key":"value"} #OPTIONAL: JSON object string of Seerr headers
+      - FLADDER_WEBPATH=/
+
+networks:
+  default:
+    name: homelab
+    external: true

@@ -1,0 +1,20 @@
+.:53 {
+    log
+    errors
+    health :8080
+    loop
+    reload
+
+    cache 300 {
+        success 9984 300 60
+        denial 9984 60 15
+        serve_stale 1h verify
+    }
+
+    forward . 1.1.1.1 8.8.8.8 1.0.0.1 8.8.4.4 {
+        max_fails 3
+        expire 10s
+        health_check 5s
+        policy sequential
+    }
+}

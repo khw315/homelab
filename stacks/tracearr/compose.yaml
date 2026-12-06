@@ -1,0 +1,41 @@
+name: server-stack-analytics
+
+services:
+  tracearr:
+    image: ghcr.io/connorgallopo/tracearr:latest
+    container_name: tracearr
+    ports:
+      - 4000:3000
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - HOST=0.0.0.0
+      - TZ=${TZ}
+      - DATABASE_URL=postgres://${DB_USER}:${DB_PASS}@timescale:5432/tracearr
+      - REDIS_URL=redis://redis:6379
+      - JWT_SECRET=changeme
+      - COOKIE_SECRET=changeme
+      - SESSION_SECRET=changeme
+      - CORS_ORIGIN=*
+      - LOG_LEVEL=info
+      # - DATABASE_POOL_MAX=50  # Database connection pool size (default: 50)
+    depends_on:
+      timescale:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    volumes:
+      - tracearr_backups:/data/backup
+      - tracearr_images:/data/tracearr/image-cache
+    restart: unless-stopped
+
+volumes:
+  tracearr_backups:
+    external: true
+  tracearr_images:
+    external: true
+
+networks:
+  default:
+    name: homelab
+    external: true

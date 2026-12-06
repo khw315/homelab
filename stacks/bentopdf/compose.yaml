@@ -1,0 +1,14 @@
+name: server-stack-pdf
+
+services:
+  bentopdf:
+    image: ghcr.io/alam00000/bentopdf-simple:latest
+    container_name: bentopdf
+    restart: unless-stopped
+    ports:
+      - '9090:8080'
+
+networks:
+  default:
+    name: homelab
+    external: true

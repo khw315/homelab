@@ -1,0 +1,597 @@
+networks:
+  frontend:
+  backend:
+
+volumes:
+  pgdata:
+  opdata:
+  mailer-spool:
+
+x-op-restart-policy: &restart_policy
+  restart: unless-stopped
+x-op-image: &image
+  image: openproject/openproject:${TAG:-17-slim}
+x-op-app: &app
+  <<: [ *image, *restart_policy ]
+  labels:
+    com.centurylinklabs.watchtower.enable: "false"
+  environment:
+    # =========================================================================
+    # 1. CORE WEB SERVER, WORKERS & RUNTIME
+    # =========================================================================
+    OPENPROJECT_EDITION: "${OPENPROJECT_EDITION:-standard}"
+    SECRET_KEY_BASE: "${SECRET_KEY_BASE:-OVERWRITE_ME}"
+    DATABASE_URL: "${DATABASE_URL:-postgres://${DB_USER}:${DB_PASS}@db/openproject?pool=50&encoding=unicode&reconnect=true}"
+    WEB_CONCURRENCY: "${WEB_CONCURRENCY:-2}"
+    OPENPROJECT_WEB_WORKERS: "${OPENPROJECT_WEB_WORKERS:-2}"
+    OPENPROJECT_RAILS_MIN_THREADS: "${RAILS_MIN_THREADS:-4}"
+    OPENPROJECT_RAILS_MAX_THREADS: "${RAILS_MAX_THREADS:-8}"
+    RAILS_MIN_THREADS: "${RAILS_MIN_THREADS:-4}"
+    RAILS_MAX_THREADS: "${RAILS_MAX_THREADS:-8}"
+    # OPENPROJECT_WEB: '{"workers": 2, "timeout": 120, "wait_timeout": 30, "min_threads": 4, "max_threads": 16, "term_on_timeout": 1}'
+    # OPENPROJECT_INSTALLATION__TYPE: "manual"
+    # OPENPROJECT_INSTALLATION__UUID: ""
+
+    # =========================================================================
+    # 2. HOST, HTTPS & NETWORKING
+    # =========================================================================
+    OPENPROJECT_HOST__NAME: "${OPENPROJECT_HOST__NAME:-localhost:8080}"
+    OPENPROJECT_ADDITIONAL__HOST__NAMES: "${OPENPROJECT_ADDITIONAL__HOST__NAMES:-web}" # to allow access from hocuspocus directly
+    OPENPROJECT_HTTPS: "${OPENPROJECT_HTTPS:-true}"
+    OPENPROJECT_HSTS: "${OPENPROJECT_HSTS:-true}"
+    OPENPROJECT_RAILS__RELATIVE__URL__ROOT: "${OPENPROJECT_RAILS__RELATIVE__URL__ROOT:-}"
+    # OPENPROJECT_RAILS__ASSET__HOST: ""
+    # OPENPROJECT_ENABLE__INTERNAL__ASSETS__SERVER: "false"
+    OPENPROJECT_SSRF__PROTECTION__IP__ALLOWLIST: "${OPENPROJECT_SSRF_PROTECTION_IP_ALLOWLIST:-172.26.0.0/16,172.24.0.0/16}"
+
+    # =========================================================================
+    # 3. CACHE & PERFORMANCE
+    # =========================================================================
+    OPENPROJECT_RAILS__CACHE__STORE: "${OPENPROJECT_RAILS__CACHE__STORE:-memcache}"
+    OPENPROJECT_CACHE__MEMCACHE__SERVER: "${OPENPROJECT_CACHE__MEMCACHE__SERVER:-cache:11211}"
+    # OPENPROJECT_CACHE__REDIS__URL: ""
+    # OPENPROJECT_CACHE__NAMESPACE: ""
+    # OPENPROJECT_CACHE__EXPIRES__IN__SECONDS: ""
+    OPENPROJECT_CACHE__FORMATTED__TEXT: "${OPENPROJECT_CACHE__FORMATTED__TEXT:-true}"
+    OPENPROJECT_COST__REPORTING__CACHE__FILTER__CLASSES: "${OPENPROJECT_COST__REPORTING__CACHE__FILTER__CLASSES:-true}"
+    OPENPROJECT_SQL__SLOW__QUERY__THRESHOLD: "${OPENPROJECT_SQL__SLOW__QUERY__THRESHOLD:-2000}"
+    # OPENPROJECT_HTTPX__CONNECT__TIMEOUT: "3.0"
+    # OPENPROJECT_HTTPX__KEEP__ALIVE__TIMEOUT: "20.0"
+    # OPENPROJECT_HTTPX__OPERATION__TIMEOUT: "10.0"
+    # OPENPROJECT_HTTPX__READ__TIMEOUT: "3.0"
+    # OPENPROJECT_HTTPX__REQUEST__TIMEOUT: "10.0"
+    # OPENPROJECT_HTTPX__WRITE__TIMEOUT: "3.0"
+
+    # =========================================================================
+    # 4. ATTACHMENTS & FILE STORAGE / FOG (CLOUDFLARE R2 / S3)
+    # Docs: https://www.openproject.org/docs/installation-and-operations/configuration/#attachments-storage
+    # =========================================================================
+    # Option A: Local File Storage (Active default)
+    OPENPROJECT_ATTACHMENTS__STORAGE: "${OPENPROJECT_ATTACHMENTS__STORAGE:-file}"
+    OPENPROJECT_ATTACHMENTS__STORAGE__PATH: "${OPENPROJECT_ATTACHMENTS__STORAGE__PATH:-/var/openproject/assets/files}"
+    OPENPROJECT_ATTACHMENT__MAX__SIZE: "${OPENPROJECT_ATTACHMENT__MAX__SIZE:-5120}"
+    # OPENPROJECT_ATTACHMENT__WHITELIST: "[]"
+    OPENPROJECT_ATTACHMENTS__GRACE__PERIOD: "${OPENPROJECT_ATTACHMENTS__GRACE__PERIOD:-180}"
+    OPENPROJECT_FILE__MAX__SIZE__DISPLAYED: "${OPENPROJECT_FILE__MAX__SIZE__DISPLAYED:-512}"
+
+    # Option B: Fog Object Storage (Cloudflare R2 / S3 Compatible)
+    # OPENPROJECT_ATTACHMENTS__STORAGE: "fog"
+    OPENPROJECT_FOG_DIRECTORY: "jira"
+    OPENPROJECT_FOG_CREDENTIALS_PROVIDER: ${OPENPROJECT_FOG_CREDENTIALS_PROVIDER}
+    OPENPROJECT_FOG_CREDENTIALS_AWS__ACCESS__KEY__ID: ${OPENPROJECT_FOG_CREDENTIALS_AWS__ACCESS__KEY__ID}
+    OPENPROJECT_FOG_CREDENTIALS_AWS__SECRET__ACCESS__KEY: "changeme"
+    OPENPROJECT_FOG_CREDENTIALS_ENDPOINT: ${OPENPROJECT_FOG_CREDENTIALS_ENDPOINT}
+    OPENPROJECT_FOG_CREDENTIALS_HOST: ${OPENPROJECT_FOG_CREDENTIALS_HOST}
+    OPENPROJECT_FOG_CREDENTIALS_REGION: ${OPENPROJECT_FOG_CREDENTIALS_REGION}
+    OPENPROJECT_FOG_CREDENTIALS_PATH__STYLE: "true"
+    OPENPROJECT_FOG_CREDENTIALS_ENABLE__SIGNATURE__V4__STREAMING: "false"
+    # OPENPROJECT_FOG__DOWNLOAD__URL__EXPIRES__IN: "21600"
+    # OPENPROJECT_FOG: "{}"
+
+    # Direct / Remote Uploads Settings
+    OPENPROJECT_DIRECT__UPLOADS: "false"
+    OPENPROJECT_ATTACHMENTS__STORAGE__DIRECT__UPLOADS: "false"
+    OPENPROJECT_REMOTE__STORAGE__UPLOAD__HOST: "https://<CF_ACCOUNT_ID>.r2.cloudflarestorage.com"
+    OPENPROJECT_REMOTE__STORAGE__DOWNLOAD__HOST: "https://<CF_ACCOUNT_ID>.r2.cloudflarestorage.com"
+
+    # =========================================================================
+    # 5. COLLABORATIVE EDITING (HOCUSPOCUS)
+    # =========================================================================
+    OPENPROJECT_COLLABORATIVE__EDITING__HOCUSPOCUS__URL: "${COLLABORATIVE_SERVER_URL:-wss://${OPENPROJECT_HOST__NAME}/hocuspocus}"
+    OPENPROJECT_COLLABORATIVE__EDITING__HOCUSPOCUS__SECRET: "${COLLABORATIVE_SERVER_SECRET:-OVERRIDE_ME_PLEASE}"
+
+    # =========================================================================
+    # 6. AUTHENTICATION, 2FA, SESSIONS & SECURITY
+    # =========================================================================
+    OPENPROJECT_LOGIN__REQUIRED: "${OPENPROJECT_LOGIN__REQUIRED:-true}"
+    OPENPROJECT_RATE_LIMITING_LOGIN: "${OPENPROJECT_RATE_LIMITING_LOGIN:-false}"
+    # OPENPROJECT_RATE__LIMITING: "{}"
+    # OPENPROJECT_2FA: '{"active_strategies": [], "enforced": false, "allow_remember_for_days": 0}'
+    # OPENPROJECT_AUTH__SOURCE__SSO: ""
+    # OPENPROJECT_AUTHENTICATION: ""
+    # OPENPROJECT_AUTOLOGIN: "0"
+    # OPENPROJECT_AUTOLOGIN__COOKIE__NAME: "autologin"
+    # OPENPROJECT_AUTOLOGIN__COOKIE__PATH: "/"
+    OPENPROJECT_BRUTE__FORCE__BLOCK__AFTER__FAILED__LOGINS: "${OPENPROJECT_BRUTE__FORCE__BLOCK__AFTER__FAILED__LOGINS:-20}"
+    OPENPROJECT_BRUTE__FORCE__BLOCK__MINUTES: "${OPENPROJECT_BRUTE__FORCE__BLOCK__MINUTES:-30}"
+    OPENPROJECT_SESSION__COOKIE__NAME: "${OPENPROJECT_SESSION__COOKIE__NAME:-_open_project_session}"
+    OPENPROJECT_SESSION__TTL: "${OPENPROJECT_SESSION__TTL:-120}"
+    OPENPROJECT_SESSION__TTL__ENABLED: "${OPENPROJECT_SESSION__TTL__ENABLED:-false}"
+    OPENPROJECT_DROP__OLD__SESSIONS__ON__LOGIN: "${OPENPROJECT_DROP__OLD__SESSIONS__ON__LOGIN:-false}"
+    OPENPROJECT_DROP__OLD__SESSIONS__ON__LOGOUT: "${OPENPROJECT_DROP__OLD__SESSIONS__ON__LOGOUT:-true}"
+    OPENPROJECT_INTERNAL__PASSWORD__CONFIRMATION: "${OPENPROJECT_INTERNAL__PASSWORD__CONFIRMATION:-true}"
+    OPENPROJECT_DISABLE__PASSWORD__LOGIN: "${OPENPROJECT_DISABLE__PASSWORD__LOGIN:-false}"
+    OPENPROJECT_DISABLE__PASSWORD__CHOICE: "${OPENPROJECT_DISABLE__PASSWORD__CHOICE:-false}"
+    # OPENPROJECT_PASSWORD__ACTIVE__RULES: '["lowercase", "uppercase", "numeric", "special"]'
+    # OPENPROJECT_PASSWORD__MIN__LENGTH: "10"
+    # OPENPROJECT_PASSWORD__MIN__ADHERED__RULES: "0"
+    # OPENPROJECT_PASSWORD__DAYS__VALID: "0"
+    # OPENPROJECT_PASSWORD__COUNT__FORMER__BANNED: "0"
+    # OPENPROJECT_OVERRIDE__BCRYPT__COST__FACTOR: ""
+    # OPENPROJECT_DATABASE__CIPHER__KEY: ""
+    OPENPROJECT_DISABLE__BROWSER__CACHE: "${OPENPROJECT_DISABLE__BROWSER__CACHE:-true}"
+    # OPENPROJECT_CSP__IMG__SRC: '["*", "data:", "blob:"]'
+    # OPENPROJECT_ALLOWED__LINK__PROTOCOLS: "[]"
+    OPENPROJECT_SECURITY__BADGE__DISPLAYED: "${OPENPROJECT_SECURITY__BADGE__DISPLAYED:-true}"
+    OPENPROJECT_SECURITY__BADGE__URL: "${OPENPROJECT_SECURITY__BADGE__URL:-https://releases.openproject.com/v1/check.svg}"
+    # OPENPROJECT_RECAPTCHA__VIA__HCAPTCHA: "false"
+    # OPENPROJECT_PLUGIN__OPENPROJECT__RECAPTCHA: '{"recaptcha_type": "disabled", "response_limit": 5000}'
+
+    # =========================================================================
+    # 7. EMAIL / SMTP & INBOUND HANDLING
+    # =========================================================================
+    # OPENPROJECT_EMAIL__DELIVERY__METHOD: ""
+    OPENPROJECT_EMAIL__DELIVERY__CONFIGURATION: "${OPENPROJECT_EMAIL__DELIVERY__CONFIGURATION:-inapp}"
+    OPENPROJECT_EMAIL__LOGIN: "${OPENPROJECT_EMAIL__LOGIN:-false}"
+    OPENPROJECT_MAIL__FROM: "${OPENPROJECT_MAIL__FROM:-openproject@example.net}"
+    OPENPROJECT_PLAIN__TEXT__MAIL: "${OPENPROJECT_PLAIN__TEXT__MAIL:-false}"
+    OPENPROJECT_BCC__RECIPIENTS: "${OPENPROJECT_BCC__RECIPIENTS:-true}"
+    # OPENPROJECT_EMAILS__HEADER: '{"en": ""}'
+    # OPENPROJECT_EMAILS__FOOTER: '{"en": ""}'
+    # OPENPROJECT_EMAILS__SALUTATION: "firstname"
+    # OPENPROJECT_SMTP__ADDRESS: ""
+    # OPENPROJECT_SMTP__PORT: "587"
+    # OPENPROJECT_SMTP__DOMAIN: "your.domain.com"
+    # OPENPROJECT_SMTP__AUTHENTICATION: "plain"
+    # OPENPROJECT_SMTP__USER__NAME: ""
+    # OPENPROJECT_SMTP__PASSWORD: ""
+    # OPENPROJECT_SMTP__ENABLE__STARTTLS__AUTO: "false"
+    # OPENPROJECT_SMTP__SSL: "false"
+    # OPENPROJECT_SMTP__OPENSSL__VERIFY__MODE: "peer"
+    # OPENPROJECT_SMTP__TIMEOUT: "5"
+    # OPENPROJECT_SENDMAIL__LOCATION: "/usr/sbin/sendmail"
+    # OPENPROJECT_SENDMAIL__ARGUMENTS: "-i"
+    OPENPROJECT_REPORT__INCOMING__EMAIL__ERRORS: "${OPENPROJECT_REPORT__INCOMING__EMAIL__ERRORS:-true}"
+    # OPENPROJECT_MAIL__HANDLER__API__KEY: ""
+    # OPENPROJECT_MAIL__HANDLER__BODY__DELIMITER__REGEX: ""
+    # OPENPROJECT_MAIL__HANDLER__BODY__DELIMITERS: ""
+    # OPENPROJECT_MAIL__HANDLER__IGNORE__FILENAMES: "signature.asc"
+    # OPENPROJECT_MAIL__SUFFIX__SEPARATORS: "+"
+    IMAP_ENABLED: "${IMAP_ENABLED:-false}"
+
+    # =========================================================================
+    # 8. API V3, REST & SCIM
+    # =========================================================================
+    OPENPROJECT_REST__API__ENABLED: "${OPENPROJECT_REST__API__ENABLED:-true}"
+    OPENPROJECT_APIV3__DOCS__ENABLED: "${OPENPROJECT_APIV3__DOCS__ENABLED:-false}"
+    OPENPROJECT_APIV3__ENABLE__BASIC__AUTH: "${OPENPROJECT_APIV3__ENABLE__BASIC__AUTH:-true}"
+    OPENPROJECT_APIV3__CORS__ENABLED: "${OPENPROJECT_APIV3__CORS__ENABLED:-false}"
+    # OPENPROJECT_APIV3__CORS__ORIGINS: "[]"
+    OPENPROJECT_APIV3__MAX__PAGE__SIZE: "${OPENPROJECT_APIV3__MAX__PAGE__SIZE:-1000}"
+    OPENPROJECT_APIV3__WRITE__READONLY__ATTRIBUTES: "${OPENPROJECT_APIV3__WRITE__READONLY__ATTRIBUTES:-false}"
+    OPENPROJECT_FEATURE__SCIM__API__ACTIVE: "${OPENPROJECT_FEATURE__SCIM__API__ACTIVE:-true}"
+    OPENPROJECT_SYS__API__ENABLED: "${OPENPROJECT_SYS__API__ENABLED:-false}"
+    # OPENPROJECT_SYS__API__KEY: ""
+
+    # =========================================================================
+    # 9. BACKUPS & GOODJOB / BACKGROUND TASKS
+    # =========================================================================
+    OPENPROJECT_BACKUP__ENABLED: "${OPENPROJECT_BACKUP__ENABLED:-true}"
+    OPENPROJECT_BACKUP__DAILY__LIMIT: "${OPENPROJECT_BACKUP__DAILY__LIMIT:-3}"
+    OPENPROJECT_BACKUP__ATTACHMENT__SIZE__MAX__SUM__MB: "${OPENPROJECT_BACKUP__ATTACHMENT__SIZE__MAX__SUM__MB:-1024}"
+    OPENPROJECT_BACKUP__INCLUDE__ATTACHMENTS: "${OPENPROJECT_BACKUP__INCLUDE__ATTACHMENTS:-true}"
+    OPENPROJECT_BACKUP__INITIAL__WAITING__PERIOD: "${OPENPROJECT_BACKUP__INITIAL__WAITING__PERIOD:-86400}"
+    OPENPROJECT_GOOD__JOB__ENABLE__CRON: "${OPENPROJECT_GOOD__JOB__ENABLE__CRON:-true}"
+    OPENPROJECT_GOOD__JOB__MAX__THREADS: "${OPENPROJECT_GOOD__JOB__MAX__THREADS:-20}"
+    OPENPROJECT_GOOD__JOB__MAX__CACHE: "${OPENPROJECT_GOOD__JOB__MAX__CACHE:-10000}"
+    OPENPROJECT_GOOD__JOB__QUEUES: "${OPENPROJECT_GOOD__JOB__QUEUES:-*}"
+    OPENPROJECT_GOOD__JOB__CLEANUP__PRESERVED__JOBS__BEFORE__SECONDS__AGO: "${OPENPROJECT_GOOD__JOB__CLEANUP__PRESERVED__JOBS__BEFORE__SECONDS__AGO:-604800}"
+
+    # =========================================================================
+    # 10. BRANDING, UI, NAVIGATION & SYSTEM INFORMATION
+    # =========================================================================
+    OPENPROJECT_APP__TITLE: "${OPENPROJECT_APP__TITLE:-OpenProject}"
+    OPENPROJECT_SOFTWARE__NAME: "${OPENPROJECT_SOFTWARE__NAME:-OpenProject}"
+    OPENPROJECT_SOFTWARE__URL: "${OPENPROJECT_SOFTWARE__URL:-https://www.openproject.org/}"
+    # OPENPROJECT_HOME__URL: ""
+    OPENPROJECT_WELCOME__ON__HOMESCREEN: "${OPENPROJECT_WELCOME__ON__HOMESCREEN:-false}"
+    # OPENPROJECT_WELCOME__TITLE: ""
+    # OPENPROJECT_WELCOME__TEXT: ""
+    # OPENPROJECT_FORCE__HELP__LINK: ""
+    # OPENPROJECT_FORCE__FORMATTING__HELP__LINK: ""
+    # OPENPROJECT_IMPRESSUM__LINK: ""
+    OPENPROJECT_YOUTUBE__CHANNEL: "${OPENPROJECT_YOUTUBE__CHANNEL:-https://www.youtube.com/c/OpenProjectCommunity}"
+    # OPENPROJECT_HIDDEN__MENU__ITEMS: "{}"
+    OPENPROJECT_SHOW__COMMUNITY__LINKS: "${OPENPROJECT_SHOW__COMMUNITY__LINKS:-true}"
+    OPENPROJECT_SHOW__PRODUCT__VERSION: "${OPENPROJECT_SHOW__PRODUCT__VERSION:-true}"
+    OPENPROJECT_SHOW__WARNING__BARS: "${OPENPROJECT_SHOW__WARNING__BARS:-true}"
+    OPENPROJECT_SHOW__PENDING__MIGRATIONS__WARNING: "${OPENPROJECT_SHOW__PENDING__MIGRATIONS__WARNING:-true}"
+    OPENPROJECT_SHOW__SETTING__MISMATCH__WARNING: "${OPENPROJECT_SHOW__SETTING__MISMATCH__WARNING:-true}"
+    OPENPROJECT_SHOW__STORAGE__INFORMATION: "${OPENPROJECT_SHOW__STORAGE__INFORMATION:-true}"
+    OPENPROJECT_DEVELOPMENT__HIGHLIGHT__ENABLED: "${OPENPROJECT_DEVELOPMENT__HIGHLIGHT__ENABLED:-false}"
+    OPENPROJECT_LOOKBOOK__ENABLED: "${OPENPROJECT_LOOKBOOK__ENABLED:-false}"
+
+    # =========================================================================
+    # 11. LOCALIZATION & FORMATTING
+    # =========================================================================
+    OPENPROJECT_DEFAULT__LANGUAGE: "${OPENPROJECT_DEFAULT__LANGUAGE:-en}"
+    OPENPROJECT_MAIN__CONTENT__LANGUAGE: "${OPENPROJECT_MAIN__CONTENT__LANGUAGE:-english}"
+    # OPENPROJECT_AVAILABLE__LANGUAGES: '["ca", "cs", "de", "el", "en", "es", "fr", "hu", "id", "it", "ja", "ko", "lt", "nl", "no", "pl", "pt-BR", "pt-PT", "ro", "ru", "sk", "sl", "sv", "tr", "uk", "vi", "zh-CN", "zh-TW"]'
+    # OPENPROJECT_DATE__FORMAT: ""
+    # OPENPROJECT_TIME__FORMAT: ""
+    # OPENPROJECT_START__OF__WEEK: ""
+    # OPENPROJECT_FIRST__WEEK__OF__YEAR: ""
+    # OPENPROJECT_WORKING__DAYS: "[1, 2, 3, 4, 5]"
+    OPENPROJECT_HOURS__PER__DAY: "${OPENPROJECT_HOURS__PER__DAY:-8}"
+    OPENPROJECT_DAYS__PER__MONTH: "${OPENPROJECT_DAYS__PER__MONTH:-20}"
+    OPENPROJECT_DURATION__FORMAT: "${OPENPROJECT_DURATION__FORMAT:-hours_only}"
+    OPENPROJECT_COSTS__CURRENCY: "${OPENPROJECT_COSTS__CURRENCY:-EUR}"
+    OPENPROJECT_COSTS__CURRENCY__FORMAT: "${OPENPROJECT_COSTS__CURRENCY__FORMAT:-%n %u}"
+    # OPENPROJECT_USER__DEFAULT__TIMEZONE: ""
+    OPENPROJECT_USER__DEFAULT__THEME: "${OPENPROJECT_USER__DEFAULT__THEME:-light}"
+    # OPENPROJECT_USER__FORMAT: "firstname_lastname"
+
+    # =========================================================================
+    # 12. PROJECTS, WORK PACKAGES & ACTIVITIES
+    # =========================================================================
+    # OPENPROJECT_DEFAULT__PROJECTS__MODULES: '["calendar", "board_view", "work_package_tracking", "gantt", "news", "costs", "wiki"]'
+    OPENPROJECT_DEFAULT__PROJECTS__PUBLIC: "${OPENPROJECT_DEFAULT__PROJECTS__PUBLIC:-false}"
+    # OPENPROJECT_ENABLED__PROJECTS__COLUMNS: '["favorited", "name", "project_status", "public", "created_at", "latest_activity_at", "required_disk_space"]'
+    OPENPROJECT_DISPLAY__SUBPROJECTS__WORK__PACKAGES: "${OPENPROJECT_DISPLAY__SUBPROJECTS__WORK__PACKAGES:-true}"
+    OPENPROJECT_CROSS__PROJECT__WORK__PACKAGE__RELATIONS: "${OPENPROJECT_CROSS__PROJECT__WORK__PACKAGE__RELATIONS:-true}"
+    OPENPROJECT_WORK__PACKAGE__DONE__RATIO: "${OPENPROJECT_WORK__PACKAGE__DONE__RATIO:-field}"
+    OPENPROJECT_TOTAL__PERCENT__COMPLETE__MODE: "${OPENPROJECT_TOTAL__PERCENT__COMPLETE__MODE:-work_weighted_average}"
+    OPENPROJECT_PERCENT__COMPLETE__ON__STATUS__CLOSED: "${OPENPROJECT_PERCENT__COMPLETE__ON__STATUS__CLOSED:-no_change}"
+    # OPENPROJECT_WORK__PACKAGE__LIST__DEFAULT__COLUMNS: '["id", "subject", "type", "status", "assigned_to", "priority"]'
+    # OPENPROJECT_WORK__PACKAGE__LIST__DEFAULT__HIGHLIGHTED__ATTRIBUTES: '["status", "priority", "due_date"]'
+    OPENPROJECT_WORK__PACKAGE__LIST__DEFAULT__HIGHLIGHTING__MODE: "${OPENPROJECT_WORK__PACKAGE__LIST__DEFAULT__HIGHLIGHTING__MODE:-inline}"
+    OPENPROJECT_WORK__PACKAGE__STARTDATE__IS__ADDDATE: "${OPENPROJECT_WORK__PACKAGE__STARTDATE__IS__ADDDATE:-false}"
+    OPENPROJECT_SHOW__WORK__PACKAGE__ATTACHMENTS: "${OPENPROJECT_SHOW__WORK__PACKAGE__ATTACHMENTS:-true}"
+    OPENPROJECT_ACTIVITY__DAYS__DEFAULT: "${OPENPROJECT_ACTIVITY__DAYS__DEFAULT:-30}"
+    OPENPROJECT_DEFAULT__COMMENT__SORT__ORDER: "${OPENPROJECT_DEFAULT__COMMENT__SORT__ORDER:-asc}"
+    OPENPROJECT_JOURNAL__AGGREGATION__TIME__MINUTES: "${OPENPROJECT_JOURNAL__AGGREGATION__TIME__MINUTES:-5}"
+    OPENPROJECT_ALLOW__TRACKING__START__AND__END__TIMES: "${OPENPROJECT_ALLOW__TRACKING__START__AND__END__TIMES:-false}"
+    OPENPROJECT_ENFORCE__TRACKING__START__AND__END__TIMES: "${OPENPROJECT_ENFORCE__TRACKING__START__AND__END__TIMES:-false}"
+    # OPENPROJECT_PROJECT__GANTT__QUERY: ""
+    OPENPROJECT_FORCED__SINGLE__PAGE__SIZE: "${OPENPROJECT_FORCED__SINGLE__PAGE__SIZE:-250}"
+    OPENPROJECT_PER__PAGE__OPTIONS: "${OPENPROJECT_PER__PAGE__OPTIONS:-20, 100}"
+    OPENPROJECT_WORK__PACKAGES__BULK__REQUEST__LIMIT: "${OPENPROJECT_WORK__PACKAGES__BULK__REQUEST__LIMIT:-10}"
+    OPENPROJECT_WORK__PACKAGES__PROJECTS__EXPORT__LIMIT: "${OPENPROJECT_WORK__PACKAGES__PROJECTS__EXPORT__LIMIT:-500}"
+    OPENPROJECT_FEEDS__ENABLED: "${OPENPROJECT_FEEDS__ENABLED:-true}"
+    OPENPROJECT_FEEDS__LIMIT: "${OPENPROJECT_FEEDS__LIMIT:-15}"
+    OPENPROJECT_DIFF__MAX__LINES__DISPLAYED: "${OPENPROJECT_DIFF__MAX__LINES__DISPLAYED:-1500}"
+    OPENPROJECT_LARGE__INSTANCE__WP__ALLOWED__TO__SQL: "${OPENPROJECT_LARGE__INSTANCE__WP__ALLOWED__TO__SQL:-false}"
+    # OPENPROJECT_NEW__PROJECT__USER__ROLE__ID: ""
+    # OPENPROJECT_DISABLED__MODULES: "[]"
+    # OPENPROJECT_BLACKLISTED__ROUTES: "[]"
+
+    # =========================================================================
+    # 13. USER MANAGEMENT & REGISTRATION
+    # =========================================================================
+    OPENPROJECT_SELF__REGISTRATION: "${OPENPROJECT_SELF__REGISTRATION:-2}"
+    # OPENPROJECT_REGISTRATION__FOOTER: '{"en": ""}'
+    OPENPROJECT_ONBOARDING__ENABLED: "${OPENPROJECT_ONBOARDING__ENABLED:-true}"
+    OPENPROJECT_INVITATION__EXPIRATION__DAYS: "${OPENPROJECT_INVITATION__EXPIRATION__DAYS:-7}"
+    OPENPROJECT_LOST__PASSWORD: "${OPENPROJECT_LOST__PASSWORD:-true}"
+    OPENPROJECT_USER__CAN__CHANGE__EMAIL: "${OPENPROJECT_USER__CAN__CHANGE__EMAIL:-true}"
+    OPENPROJECT_USERS__DELETABLE__BY__ADMINS: "${OPENPROJECT_USERS__DELETABLE__BY__ADMINS:-false}"
+    OPENPROJECT_USERS__DELETABLE__BY__SELF: "${OPENPROJECT_USERS__DELETABLE__BY__SELF:-false}"
+    # OPENPROJECT_BLOCKED__EMAIL__DOMAINS: "[]"
+    # OPENPROJECT_AFTER__LOGIN__DEFAULT__REDIRECT__URL: ""
+    # OPENPROJECT_AFTER__FIRST__LOGIN__REDIRECT__URL: ""
+    OPENPROJECT_DEFAULT__AUTO__HIDE__POPUPS: "${OPENPROJECT_DEFAULT__AUTO__HIDE__POPUPS:-true}"
+    OPENPROJECT_DISABLE__KEYBOARD__SHORTCUTS: "${OPENPROJECT_DISABLE__KEYBOARD__SHORTCUTS:-false}"
+    OPENPROJECT_NOTIFICATIONS__HIDDEN: "${OPENPROJECT_NOTIFICATIONS__HIDDEN:-false}"
+    OPENPROJECT_NOTIFICATIONS__POLLING__INTERVAL: "${OPENPROJECT_NOTIFICATIONS__POLLING__INTERVAL:-60000}"
+    OPENPROJECT_CONSENT__REQUIRED: "${OPENPROJECT_CONSENT__REQUIRED:-false}"
+    # OPENPROJECT_CONSENT__INFO: '{"en": "## Consent\n\nYou need to agree to the [privacy and security policy](https://www.openproject.org/data-privacy-and-security/) of this OpenProject instance."}'
+    # OPENPROJECT_CONSENT__DECLINE__MAIL: ""
+    # OPENPROJECT_CONSENT__TIME: ""
+
+    # =========================================================================
+    # 14. FEATURE FLAGS & PLUGIN CONFIGURATIONS
+    # =========================================================================
+    OPENPROJECT_FEATURE__BLOCK__NOTE__EDITOR__ACTIVE: "${OPENPROJECT_FEATURE__BLOCK__NOTE__EDITOR__ACTIVE:-false}"
+    OPENPROJECT_FEATURE__BUILT__IN__OAUTH__APPLICATIONS__ACTIVE: "${OPENPROJECT_FEATURE__BUILT__IN__OAUTH__APPLICATIONS__ACTIVE:-false}"
+    OPENPROJECT_FEATURE__CALCULATED__VALUE__PROJECT__ATTRIBUTE__ACTIVE: "${OPENPROJECT_FEATURE__CALCULATED__VALUE__PROJECT__ATTRIBUTE__ACTIVE:-true}"
+    OPENPROJECT_FEATURE__DEPLOY__TARGETS__ACTIVE: "${OPENPROJECT_FEATURE__DEPLOY__TARGETS__ACTIVE:-false}"
+    OPENPROJECT_FEATURE__MEETING__ICAL__SUBSCRIPTION__ACTIVE: "${OPENPROJECT_FEATURE__MEETING__ICAL__SUBSCRIPTION__ACTIVE:-false}"
+    OPENPROJECT_FEATURE__MINUTES__STYLING__MEETING__PDF__ACTIVE: "${OPENPROJECT_FEATURE__MINUTES__STYLING__MEETING__PDF__ACTIVE:-false}"
+    OPENPROJECT_FEATURE__NEW__PROJECT__OVERVIEW__ACTIVE: "${OPENPROJECT_FEATURE__NEW__PROJECT__OVERVIEW__ACTIVE:-false}"
+    OPENPROJECT_FEATURE__OIDC__GROUP__SYNC__ACTIVE: "${OPENPROJECT_FEATURE__OIDC__GROUP__SYNC__ACTIVE:-true}"
+    OPENPROJECT_FEATURE__PORTFOLIO__MODELS__ACTIVE: "${OPENPROJECT_FEATURE__PORTFOLIO__MODELS__ACTIVE:-false}"
+    OPENPROJECT_FEATURE__PROJECT__INITIATION__ACTIVE: "${OPENPROJECT_FEATURE__PROJECT__INITIATION__ACTIVE:-false}"
+    OPENPROJECT_FEATURE__SHAREPOINT__STORAGE__ACTIVE: "${OPENPROJECT_FEATURE__SHAREPOINT__STORAGE__ACTIVE:-false}"
+    OPENPROJECT_FEATURE__STORAGE__FILE__PICKING__SELECT__ALL__ACTIVE: "${OPENPROJECT_FEATURE__STORAGE__FILE__PICKING__SELECT__ALL__ACTIVE:-false}"
+    OPENPROJECT_FEATURE__WP__ACTIVITY__TAB__LAZY__PAGINATION__ACTIVE: "${OPENPROJECT_FEATURE__WP__ACTIVITY__TAB__LAZY__PAGINATION__ACTIVE:-false}"
+    OPENPROJECT_ICAL__ENABLED: "${OPENPROJECT_ICAL__ENABLED:-true}"
+    # OPENPROJECT_PLUGIN__COSTS: ""
+    # OPENPROJECT_PLUGIN__OPENPROJECT__AUTH__SAML: '{"providers": null}'
+    # OPENPROJECT_PLUGIN__OPENPROJECT__AVATARS: '{"enable_gravatars": true, "enable_local_avatars": true}'
+    # OPENPROJECT_PLUGIN__OPENPROJECT__BACKLOGS: '{"story_types": null, "task_type": null, "points_burn_direction": "up", "wiki_template": ""}'
+    # OPENPROJECT_PLUGIN__OPENPROJECT__BIM: "{}"
+    # OPENPROJECT_PLUGIN__OPENPROJECT__BOARDS: ""
+    # OPENPROJECT_PLUGIN__OPENPROJECT__CALENDAR: ""
+    # OPENPROJECT_PLUGIN__OPENPROJECT__GANTT: ""
+    # OPENPROJECT_PLUGIN__OPENPROJECT__GITHUB__INTEGRATION: '{"github_user_id": null}'
+    # OPENPROJECT_PLUGIN__OPENPROJECT__LDAP__GROUPS: "{}"
+    # OPENPROJECT_PLUGIN__OPENPROJECT__OPENID__CONNECT: ""
+    # OPENPROJECT_PLUGIN__OPENPROJECT__STORAGES: ""
+    # OPENPROJECT_PLUGIN__OPENPROJECT__TEAM__PLANNER: ""
+    OPENPROJECT_AVATAR__LINK__EXPIRATION__SECONDS: "${OPENPROJECT_AVATAR__LINK__EXPIRATION__SECONDS:-86400}"
+    OPENPROJECT_GRAVATAR__FALLBACK__IMAGE: "${OPENPROJECT_GRAVATAR__FALLBACK__IMAGE:-404}"
+
+    # =========================================================================
+    # 15. REPOSITORIES & SCM
+    # =========================================================================
+    # OPENPROJECT_ENABLED__SCM: '["subversion", "git"]'
+    # OPENPROJECT_SCM: "{}"
+    # OPENPROJECT_SCM__GIT__COMMAND: ""
+    # OPENPROJECT_SCM__SUBVERSION__COMMAND: ""
+    OPENPROJECT_SCM__LOCAL__CHECKOUT__PATH: "${OPENPROJECT_SCM__LOCAL__CHECKOUT__PATH:-repositories}"
+    OPENPROJECT_AUTOFETCH__CHANGESETS: "${OPENPROJECT_AUTOFETCH__CHANGESETS:-true}"
+    # OPENPROJECT_REPOSITORIES__AUTOMATIC__MANAGED__VENDOR: ""
+    # OPENPROJECT_REPOSITORIES__ENCODINGS: ""
+    # OPENPROJECT_REPOSITORY__CHECKOUT__DATA: '{"git": {"enabled": 0}, "subversion": {"enabled": 0}}'
+    OPENPROJECT_REPOSITORY__LOG__DISPLAY__LIMIT: "${OPENPROJECT_REPOSITORY__LOG__DISPLAY__LIMIT:-100}"
+    OPENPROJECT_REPOSITORY__STORAGE__CACHE__MINUTES: "${OPENPROJECT_REPOSITORY__STORAGE__CACHE__MINUTES:-720}"
+    OPENPROJECT_REPOSITORY__TRUNCATE__AT: "${OPENPROJECT_REPOSITORY__TRUNCATE__AT:-500}"
+    OPENPROJECT_COMMIT__FIX__KEYWORDS: "${OPENPROJECT_COMMIT__FIX__KEYWORDS:-fixes,closes}"
+    # OPENPROJECT_COMMIT__FIX__STATUS__ID: ""
+    OPENPROJECT_COMMIT__LOGS__ENCODING: "${OPENPROJECT_COMMIT__LOGS__ENCODING:-UTF-8}"
+    # OPENPROJECT_COMMIT__LOGTIME__ACTIVITY__ID: ""
+    OPENPROJECT_COMMIT__LOGTIME__ENABLED: "${OPENPROJECT_COMMIT__LOGTIME__ENABLED:-false}"
+    OPENPROJECT_COMMIT__REF__KEYWORDS: "${OPENPROJECT_COMMIT__REF__KEYWORDS:-refs,references,IssueID}"
+
+    # =========================================================================
+    # 16. ENTERPRISE EDITION & TRIAL
+    # =========================================================================
+    OPENPROJECT_EE__MANAGER__VISIBLE: "${OPENPROJECT_EE__MANAGER__VISIBLE:-true}"
+    OPENPROJECT_EE__HIDE__BANNERS: "${OPENPROJECT_EE__HIDE__BANNERS:-false}"
+    OPENPROJECT_ENTERPRISE__PLAN: "${OPENPROJECT_ENTERPRISE__PLAN:-enterprise-on-premises---basic---euro---1-year}"
+    OPENPROJECT_ENTERPRISE__CHARGEBEE__SITE: "${OPENPROJECT_ENTERPRISE__CHARGEBEE__SITE:-openproject-enterprise}"
+    OPENPROJECT_ENTERPRISE__TRIAL__CREATION__HOST: "${OPENPROJECT_ENTERPRISE__TRIAL__CREATION__HOST:-https://start.openproject.com}"
+    # OPENPROJECT_SEED__ENTERPRISE__TOKEN: ""
+    # OPENPROJECT_SEED__DESIGN: ""
+
+    # =========================================================================
+    # 17. SEEDING & INITIAL CONFIGURATION
+    # =========================================================================
+    OPENPROJECT_SEED__ADMIN__USER__NAME: "${OPENPROJECT_SEED__ADMIN__USER__NAME:-OpenProject Admin}"
+    OPENPROJECT_SEED__ADMIN__USER__MAIL: "${OPENPROJECT_SEED__ADMIN__USER__MAIL:-admin@example.net}"
+    OPENPROJECT_SEED__ADMIN__USER__PASSWORD: "${OPENPROJECT_SEED__ADMIN__USER__PASSWORD:-admin}"
+    OPENPROJECT_SEED__ADMIN__USER__PASSWORD__RESET: "${OPENPROJECT_SEED__ADMIN__USER__PASSWORD__RESET:-true}"
+    OPENPROJECT_SEED__ADMIN__USER__LOCKED: "${OPENPROJECT_SEED__ADMIN__USER__LOCKED:-false}"
+    # OPENPROJECT_SEED__LDAP: ""
+    OPENPROJECT_DEMO__PROJECTS__AVAILABLE: "${OPENPROJECT_DEMO__PROJECTS__AVAILABLE:-false}"
+    OPENPROJECT_BOARDS__DEMO__DATA__AVAILABLE: "${OPENPROJECT_BOARDS__DEMO__DATA__AVAILABLE:-false}"
+    OPENPROJECT_DEMO__VIEW__OF__TYPE__GANTT__SEEDED: "${OPENPROJECT_DEMO__VIEW__OF__TYPE__GANTT__SEEDED:-false}"
+    OPENPROJECT_DEMO__VIEW__OF__TYPE__TEAM__PLANNER__SEEDED: "${OPENPROJECT_DEMO__VIEW__OF__TYPE__TEAM__PLANNER__SEEDED:-false}"
+    OPENPROJECT_DEMO__VIEW__OF__TYPE__WORK__PACKAGES__TABLE__SEEDED: "${OPENPROJECT_DEMO__VIEW__OF__TYPE__WORK__PACKAGES__TABLE__SEEDED:-false}"
+
+    # =========================================================================
+    # 18. IDENTITY PROVIDERS (LDAP, SAML, OIDC, OAUTH)
+    # =========================================================================
+    # OPENPROJECT_LDAP__FORCE__NO__PAGE: ""
+    OPENPROJECT_LDAP__GROUPS__DISABLE__SYNC__JOB: "${OPENPROJECT_LDAP__GROUPS__DISABLE__SYNC__JOB:-false}"
+    OPENPROJECT_LDAP__USERS__DISABLE__SYNC__JOB: "${OPENPROJECT_LDAP__USERS__DISABLE__SYNC__JOB:-false}"
+    OPENPROJECT_LDAP__USERS__SYNC__STATUS: "${OPENPROJECT_LDAP__USERS__SYNC__STATUS:-false}"
+    # OPENPROJECT_SAML: "{}"
+    # OPENPROJECT_OPENID__CONNECT: "{}"
+    OPENPROJECT_OAUTH__ALLOW__REMAPPING__OF__EXISTING__USERS: "${OPENPROJECT_OAUTH__ALLOW__REMAPPING__OF__EXISTING__USERS:-true}"
+    # OPENPROJECT_OMNIAUTH__DIRECT__LOGIN__PROVIDER: ""
+
+    # =========================================================================
+    # 19. LOGGING, METRICS, TRACING & HEALTH CHECKS
+    # =========================================================================
+    OPENPROJECT_LOG__LEVEL: "${OPENPROJECT_LOG__LEVEL:-info}"
+    OPENPROJECT_LOG__REQUESTING__USER: "${OPENPROJECT_LOG__REQUESTING__USER:-false}"
+    OPENPROJECT_LOGRAGE__ENABLED: "${OPENPROJECT_LOGRAGE__ENABLED:-true}"
+    OPENPROJECT_LOGRAGE__FORMATTER: "${OPENPROJECT_LOGRAGE__FORMATTER:-key_value}"
+    # OPENPROJECT_METRICS: '{"enabled": false, "port": 9394}'
+    # OPENPROJECT_STATSD: '{"host": null, "port": 8125}'
+    OPENPROJECT_OPENTELEMETRY__ENABLED: "${OPENPROJECT_OPENTELEMETRY__ENABLED:-false}"
+    # OPENPROJECT_APPSIGNAL__FRONTEND__KEY: ""
+    # OPENPROJECT_HEALTH__CHECKS__AUTHENTICATION__PASSWORD: ""
+    OPENPROJECT_HEALTH__CHECKS__BACKLOG__THRESHOLD: "${OPENPROJECT_HEALTH__CHECKS__BACKLOG__THRESHOLD:-20}"
+    OPENPROJECT_HEALTH__CHECKS__JOBS__NEVER__RAN__MINUTES__AGO: "${OPENPROJECT_HEALTH__CHECKS__JOBS__NEVER__RAN__MINUTES__AGO:-5}"
+    OPENPROJECT_MIGRATION__CHECK__ON__EXCEPTIONS: "${OPENPROJECT_MIGRATION__CHECK__ON__EXCEPTIONS:-true}"
+
+    # =========================================================================
+    # 20. ANTIVIRUS SCANNING
+    # =========================================================================
+    OPENPROJECT_ANTIVIRUS__SCAN__AVAILABLE: "${OPENPROJECT_ANTIVIRUS__SCAN__AVAILABLE:-true}"
+    OPENPROJECT_ANTIVIRUS__SCAN__MODE: "${OPENPROJECT_ANTIVIRUS__SCAN__MODE:-disabled}"
+    OPENPROJECT_ANTIVIRUS__SCAN__ACTION: "${OPENPROJECT_ANTIVIRUS__SCAN__ACTION:-quarantine}"
+    # OPENPROJECT_ANTIVIRUS__SCAN__TARGET: ""
+
+  volumes:
+    - "${OPDATA:-opdata}:/var/openproject/assets"
+
+services:
+  db:
+    # The default here should really be 17 but is still 13 as to not break existing setups.
+    # New installations using the provided .env.example will use 17 to begin with.
+    # The default here will change to 17 as well with the next major update (18).
+    #
+    # Refer to the docs on how to upgrade to postgres 17 before then:
+    #   https://www.openproject.org/docs/installation-and-operations/misc/migration-to-postgresql17/
+    image: postgres:${POSTGRES_VERSION:-13}
+    <<: *restart_policy
+    stop_grace_period: "3s"
+    shm_size: 512m
+    command:
+      - postgres
+      - -c
+      - shared_buffers=2048MB
+      - -c
+      - work_mem=32MB
+      - -c
+      - maintenance_work_mem=128MB
+      - -c
+      - effective_cache_size=3GB
+      - -c
+      - random_page_cost=1.1
+      - -c
+      - checkpoint_completion_target=0.9
+      - -c
+      - max_worker_processes=4
+      - -c
+      - max_parallel_workers_per_gather=2
+    volumes:
+      - "${PGDATA:-pgdata}:/var/lib/postgresql/data"
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-p4ssw0rd}
+      POSTGRES_DB: openproject
+    networks:
+      - backend
+
+  cache:
+    image: memcached
+    <<: *restart_policy
+    command: [ "-m", "512" ]
+    networks:
+      - backend
+
+  proxy:
+    build:
+      context: ./proxy
+      args:
+        APP_HOST: web
+    image: openproject/proxy
+    <<: *restart_policy
+    ports:
+      - "${PORT:-8080}:80"
+    depends_on:
+      - web
+    networks:
+      - frontend
+
+  web:
+    <<: *app
+    command: "./docker/prod/web"
+    hostname: "${OPENPROJECT_HOST__NAME:-localhost:8080}"
+    networks:
+      - frontend
+      - backend
+    depends_on:
+      - db
+      - cache
+      - seeder
+    labels:
+      - autoheal=true
+      - com.centurylinklabs.watchtower.enable=false
+    healthcheck:
+      test: [ "CMD", "curl", "-f", "http://localhost:8080${OPENPROJECT_RAILS__RELATIVE__URL__ROOT:-}/health_checks/default" ]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+      start_period: 30s
+
+  autoheal:
+    image: willfarrell/autoheal:1.2.0
+    volumes:
+      - "/var/run/docker.sock:/var/run/docker.sock"
+    environment:
+      AUTOHEAL_CONTAINER_LABEL: autoheal
+      AUTOHEAL_START_PERIOD: 600
+      AUTOHEAL_INTERVAL: 30
+
+  worker:
+    <<: *app
+    command: "./docker/prod/worker"
+    networks:
+      - backend
+    depends_on:
+      - db
+      - cache
+      - seeder
+
+  cron:
+    <<: *app
+    command: "./docker/prod/cron"
+    networks:
+      - backend
+    depends_on:
+      - db
+      - cache
+      - seeder
+
+  seeder:
+    <<: *app
+    command: "./docker/prod/seeder"
+    restart: on-failure
+    networks:
+      - backend
+
+  hocuspocus:
+    image: openproject/hocuspocus:17.6.0
+    environment:
+      SECRET: ${COLLABORATIVE_SERVER_SECRET:-OVERRIDE_ME_PLEASE}
+      OPENPROJECT_URL: "${OPENPROJECT_URL:-http://web:8080}"
+      OPENPROJECT_HTTPS: "${OPENPROJECT_HTTPS:-true}"
+    networks:
+      - backend
+      - frontend
+    <<: *restart_policy
+
+  openproject-mailer-go:
+    image: ghcr.io/homelab/mailer-go:latest
+    container_name: openproject-mailer-go
+    environment:
+      SERVER_LISTEN_ADDR: ":25"
+      SERVER_HOSTNAME: postfix-openproject.example.org
+      ALLOWED_NETWORKS: 127.0.0.0/8,10.0.0.0/8,172.16.0.0/12,192.168.10.0/16
+      RELAY_HOST: mail.example.org
+      RELAY_PORT: 465
+      RELAY_USER: openproject@example.org
+      RELAY_PASS: ${RELAY_PASS}
+      RELAY_TLS_TYPE: AUTO
+      REPLY_TO: admin@example.org
+      QUEUE_ENABLED: "true"
+      QUEUE_SPOOL_DIR: /var/spool/mailer-go
+      HTTP_ENABLED: "true"
+      HTTP_LISTEN_ADDR: ":8080"
+      LOG_LEVEL: info
+      TZ: Asia/Jakarta
+    expose:
+      - '25'
+      - '8080'
+    restart: unless-stopped
+    mem_limit: 64m
+    mem_reservation: 32m
+    networks:
+      - backend
+      - frontend
+    volumes:
+      - mailer-spool:/var/spool/mailer-go
+
+  openproject-webhook:
+    image: ghcr.io/homelab/openproject-webhook:latest
+    container_name: openproject-webhook
+    restart: unless-stopped
+    expose:
+      - '8080'
+    networks:
+      - frontend
+      - backend
+    env_file:
+      - .env
+    environment:
+      - PORT=8080
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:8080/health"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 5s

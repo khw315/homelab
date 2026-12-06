@@ -1,0 +1,23 @@
+name: server-stack-recyclarr
+
+services:
+  recyclarr:
+    image: ghcr.io/recyclarr/recyclarr:8
+    container_name: recyclarr
+    user: 1000:1000
+    restart: unless-stopped
+    environment:
+      - TZ=America/New_York
+      - CRON_SCHEDULE=0 0 * * *
+    volumes:
+      - recyclarr-config:/config
+
+volumes:
+  recyclarr-config:
+    name: recyclarr-config
+    external: true
+
+networks:
+  default:
+    name: homelab
+    external: true

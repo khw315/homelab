@@ -1,0 +1,30 @@
+name: server-stack-ariang
+
+services:
+  ariang:
+    container_name: ariang
+    image: hurlenko/aria2-ariang
+    ports:
+      - 5656:8080
+    volumes:
+      - ./srv/homelab/Aria-Downloads:/aria2/data
+      - aria-config:/aria2/conf
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - RPC_SECRET=changeme
+      - EMBED_RPC_SECRET=true
+      - ARIA2RPCPORT=5656
+      - BASIC_AUTH_USERNAME=${BASIC_AUTH_USERNAME}
+      - BASIC_AUTH_PASSWORD=${BASIC_AUTH_PASSWORD}
+      - TZ=${TZ}
+    restart: unless-stopped
+
+volumes:
+  aria-config:
+    external: true
+
+networks:
+  default:
+    name: homelab
+    external: true

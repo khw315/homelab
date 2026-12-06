@@ -1,0 +1,80 @@
+# /etc/ntfy/server.yml
+# Public URL (must match exactly for attachments & Web Push)
+base-url: "https://ntfy.example.com"
+
+# Listen on all interfaces, port 2586 (HTTP)
+listen-http: "0.0.0.0:2586"
+
+# Reverse proxy awareness + correct client IPs even with multiple proxies
+behind-proxy: true
+proxy-forwarded-header: "X-Forwarded-For"
+
+# Message cache (for catch-up on mobile/clients)
+cache-file: "/var/cache/ntfy/cache.db"
+cache-duration: "72h"
+cache-batch-size: 25
+cache-batch-timeout: "1s"
+cache-startup-queries: |
+  pragma journal_mode = WAL;
+  pragma synchronous = normal;
+  pragma temp_store = memory;
+  pragma busy_timeout = 15000;
+  vacuum;
+
+# Attachments
+attachment-cache-dir: "/var/cache/ntfy/attachments"
+attachment-total-size-limit: "2G"
+attachment-file-size-limit: "150M"
+attachment-expiry-duration: "72h"
+
+# Per-visitor abuse guards (tune to taste)
+visitor-attachment-total-size-limit: "1G"
+visitor-attachment-daily-bandwidth-limit: "2G"
+
+# Optional: exempt your own hosts from request rate limits
+visitor-request-limit-exempt-hosts: "127.0.0.1,::1,172.16.0.0/12,192.168.10.0/16"
+
+# Auth: make instance private by default; expose one read-only topic
+auth-file: "/var/lib/ntfy/user.db"
+auth-default-access: "deny-all"
+auth-access:
+  - "everyone:announcement:read-only"
+auth-access-cache: true
+auth-startup-queries: |
+  pragma journal_mode = WAL;
+  pragma synchronous = normal;
+  pragma temp_store = memory;
+  pragma busy_timeout = 15000;
+  vacuum;
+
+# Optional (web login allowed, but no public signups)
+enable-login: true
+enable-signup: false
+
+# Web Push (VAPID)
+web-push-public-key: <VAPID_PUBLIC_KEY>
+web-push-private-key: <VAPID_PRIVATE_KEY>
+web-push-file: /var/cache/ntfy/webpush.db # or similar
+web-push-email-address: admin@example.org
+web-push-startup-queries: |
+  pragma journal_mode = WAL;
+  pragma synchronous = normal;
+  pragma temp_store = memory;
+  pragma busy_timeout = 15000;
+  vacuum;
+
+# UnifiedPush
+visitor-subscriber-rate-limiting: true
+
+# Upstream configuration for iOS instant push notifications proxying
+upstream-base-url: "https://ntfy.sh"
+
+# Prometheus metrics
+enable-metrics: true
+
+# Logging (Nice-to-have)
+# log-level: "info"        # or "warn"
+# log-format: "json"       # structured logs
+
+smtp-sender-addr: "mailer-relay:25"
+smtp-sender-from: "ntfy@example.org"

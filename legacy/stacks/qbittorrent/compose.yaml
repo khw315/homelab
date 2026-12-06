@@ -1,0 +1,32 @@
+name: server-stack-qbittorrent
+
+services:
+  qbittorrent:
+    image: ghcr.io/linuxserver/qbittorrent:latest
+    container_name: qbittorrent
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Asia/Jakarta
+      - WEBUI_PORT=8080
+      - TORRENTING_PORT=49893
+      - DOCKER_MODS=ghcr.io/vuetorrent/vuetorrent-lsio-mod:latest
+    volumes:
+      - qbittorrent-config:/config
+      # Matching hardcoded paths for download subdirectories across disks
+      - /mnt/data/downloads:/data/mnt-1/downloads
+      - /mnt/data-2/downloads:/data/mnt-2/downloads
+      - /mnt/data-3/downloads:/data/mnt-3/downloads
+      - /mnt/data-4/downloads:/data/mnt-4/downloads
+    network_mode: "service:gluetun"
+    restart: unless-stopped
+
+volumes:
+  qbittorrent-config:
+    name: qbittorrent-config
+    external: true
+
+networks:
+  default:
+    name: homelab
+    external: true

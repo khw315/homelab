@@ -1,0 +1,69 @@
+app:
+  mode: reviews
+  api:
+    enabled: true
+    port: 8000
+
+frigate:
+  server: http://frigate:5000
+  ignoressl: true
+  public_url: https://cctv.example.com
+  username: frigatenotify
+  password: changeme
+  startup_check:
+    attempts: 5
+    interval: 30
+  webapi:
+    enabled: false
+    interval: 10
+  mqtt:
+    enabled: true
+    server: mqtt
+    port: 1883
+    clientid: frigate-notify
+    topic_prefix: frigate
+
+alerts:
+  general:
+    title: '{{ if .Zones }}🚨 Alert: Person in {{ if eq (index .Zones 0) "gerbang" }}Gerbang{{ else if eq (index .Zones 0) "kursi_depan" }}Kursi Depan{{ else if eq (index .Zones 0) "depan_rumah" }}Depan Rumah{{ else }}{{ index .Zones 0 }}{{ end }} ({{ if eq .Camera "outdoor_1" }}Teras Rumah{{ else if eq .Camera "outdoor_2" }}Gang Depan{{ else }}{{ .Camera }}{{ end }}){{ else }}👀 Detection: Person spotted ({{ if eq .Camera "outdoor_1" }}Teras Rumah{{ else if eq .Camera "outdoor_2" }}Gang Depan{{ else }}{{ .Camera }}{{ end }}){{ end }}'
+    timeformat: "15:04:05"
+    nosnap: drop
+    snap_hires: false
+    snap_bbox: true
+    snap_timestamp: false
+    notify_once: false        # allow escalation after initial alert
+    notify_detections: true   # enable instant alerts
+    max_snap_retry: 10
+
+  labels:
+    min_score: 0.75
+    allow:
+      - person
+
+  zones:
+    unzoned: drop
+    allow:
+      - gerbang
+      - kursi_depan
+      - depan_rumah
+
+  ntfy:
+    enabled: true
+    server: http://ntfy:2586
+    topic: cctv
+    ignoressl: true
+
+    headers:
+      - Authorization: changeme
+      # 🔥 Priority escalation logic
+      - Priority: '{{ if and .Zones (eq (index .Zones 0) "gerbang") }}5{{ else if .Zones }}4{{ else }}3{{ end }}'
+      - Tags: '{{ if and .Zones (eq (index .Zones 0) "gerbang") }}warning,person,security{{ else }}person,activity{{ end }}'
+      - Click: "{{ .Extra.ReviewLink }}"
+
+    template: |
+      🎥 Camera  : {{ if eq .Camera "outdoor_1" }}Teras Rumah{{ else if eq .Camera "outdoor_2" }}Gang Depan{{ else }}{{ .Camera }}{{ end }}
+      🏷️ Object  : {{ .Label }} ({{ .Extra.TopScorePercent }})
+      {{- if .Zones }}
+      📍 Location: {{ range $i, $z := .Zones }}{{ if $i }}, {{ end }}{{ if eq $z "gerbang" }}Gerbang{{ else if eq $z "kursi_depan" }}Kursi Depan{{ else if eq $z "depan_rumah" }}Depan Rumah{{ else }}{{ $z }}{{ end }}{{ end }}
+      {{- end }}
+      🕒 Time    : {{ .Extra.FormattedTime }}

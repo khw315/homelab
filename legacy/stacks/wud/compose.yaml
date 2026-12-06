@@ -1,0 +1,32 @@
+name: server-stack-wud
+
+services:
+  wud:
+    image: ghcr.io/getwud/wud:latest
+    container_name: wud
+    environment:
+      - WUD_REGISTRY_GHCR_PRIVATE_USERNAME=homelab
+      - WUD_REGISTRY_GHCR_PRIVATE_TOKEN=${WUD_REGISTRY_GHCR_PRIVATE_TOKEN}
+      - WUD_TRIGGER_NTFY_PRIVATE_URL=http://ntfy:2586
+      - WUD_TRIGGER_NTFY_PRIVATE_TOPIC=gaeul
+      - WUD_TRIGGER_NTFY_PRIVATE_AUTH_USER=${WUD_TRIGGER_NTFY_PRIVATE_AUTH_USER}
+      - WUD_TRIGGER_NTFY_PRIVATE_AUTH_TOKEN=${WUD_TRIGGER_NTFY_PRIVATE_AUTH_TOKEN}
+
+      - WUD_TRIGGER_NTFY_PUBLIC_URL=http://ntfy:2586
+      - WUD_TRIGGER_NTFY_PUBLIC_TOPIC=gaeul
+      - WUD_TRIGGER_NTFY_PUBLIC_AUTH_USER=${WUD_TRIGGER_NTFY_PUBLIC_AUTH_USER}
+      - WUD_TRIGGER_NTFY_PUBLIC_AUTH_TOKEN=${WUD_TRIGGER_NTFY_PUBLIC_AUTH_TOKEN}
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - /var/run/docker.sock:/var/run/docker.sock
+      - wud_data:/store
+    ports:
+      - 3333:3000
+volumes:
+  wud_data:
+    external: true
+
+networks:
+  default:
+    name: homelab
+    external: true

@@ -1,0 +1,24 @@
+name: server-stack-redis
+
+services:
+  redis:
+    image: redis:8-alpine
+    container_name: redis
+    command: redis-server --appendonly yes
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+volumes:
+  redis_data:
+    external: true
+
+networks:
+  default:
+    name: homelab
+    external: true

@@ -1,0 +1,40 @@
+name: server-stack-postgresql
+
+services:
+  postgresql:
+    image: postgres:16.14
+    container_name: postgresql
+    restart: unless-stopped
+    mem_limit: 512m
+    mem_reservation: 256m
+    memswap_limit: 512m
+    cpus: 0.5
+    pids_limit: 256
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      PGDATA: /var/lib/postgresql/data/pgdata
+      TZ: ${TZ}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    logging:
+      driver: "json-file"
+      options:
+        max-file: "5"
+        max-size: "10m"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres_data:
+    external: true
+
+networks:
+  default:
+    name: homelab
+    external: true

@@ -1,0 +1,51 @@
+name: server-stack-lingarr
+
+services:
+  lingarr:
+    image: lingarr/lingarr:latest
+    container_name: lingarr
+    restart: unless-stopped
+    ports:
+      - "9876:9876"
+    environment:
+      - PUID=${PUID:-1000}
+      - PGID=1004
+      - UMASK=002
+      - TZ=${TZ}
+      - DB_CONNECTION=sqlite
+      - ASPNETCORE_URLS=http://+:9876
+    volumes:
+      - lingarr-config:/app/config
+
+      # Disk 2 (/mnt/data-2)
+      - /mnt/data-2/Movies/Chinese:/mnt/data-2/Movies/Chinese
+      - /mnt/data-2/Movies/Indonesian:/mnt/data-2/Movies/Indonesian
+      - /mnt/data-2/Movies/Japanese:/mnt/data-2/Movies/Japanese
+      - /mnt/data-2/Movies/Korean:/mnt/data-2/Movies/Korean
+      - /mnt/data-2/Movies/Western:/mnt/data-2/Movies/Western
+      - /mnt/data-2/CN:/mnt/data-2/CN
+      - /mnt/data-2/KR:/mnt/data-2/KR
+
+      # Disk 3 (/mnt/data-3)
+      - /mnt/data-3/Movies/Korean:/mnt/data-3/Movies/Korean
+      - /mnt/data-3/Movies/Western:/mnt/data-3/Movies/Western
+      - /mnt/data-3/KR:/mnt/data-3/KR
+    mem_limit: 512m
+    mem_reservation: 128m
+    memswap_limit: 512m
+    cpus: 0.5
+    pids_limit: 256
+    logging:
+      driver: local
+      options:
+        max-size: 10m
+        max-file: '3'
+
+volumes:
+  lingarr-config:
+    external: true
+
+networks:
+  default:
+    name: homelab
+    external: true

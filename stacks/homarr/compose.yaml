@@ -1,0 +1,19 @@
+name: server-stack-homarr
+
+services:
+  homarr:
+    image: ghcr.io/homarr-labs/homarr:latest
+    container_name: homarr
+    ports:
+      - 3334:7575
+    volumes:
+      - ./config:/appdata
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    environment:
+      - SECRET_ENCRYPTION_KEY=${HOMARR_SECRET_ENCRYPTION_KEY}
+    restart: unless-stopped
+
+networks:
+  default:
+    name: homelab
+    external: true

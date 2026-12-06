@@ -1,0 +1,44 @@
+name: server-stack-linkwarden
+
+services:
+  linkwarden:
+    image: ghcr.io/linkwarden/linkwarden:latest
+    container_name: linkwarden
+    restart: unless-stopped
+    ports:
+      - "${LINKWARDEN_PORT:-3006}:3000"
+    environment:
+      - TZ=${TZ}
+      - DATABASE_URL=postgresql://${DB_USER}:${DB_PASS}@postgresql:5432/linkwarden
+      - NEXTAUTH_SECRET=${LINKWARDEN_NEXTAUTH_SECRET:-3/Ne6uZjAZrZLnn7VWEwzDQHVroPjQ92DzAJT53A9kg=}
+      - NEXTAUTH_URL=${LINKWARDEN_NEXTAUTH_URL:-https://linkwarden.example.com/api/v1/auth}
+      - BASE_URL=${LINKWARDEN_BASE_URL:-https://linkwarden.example.com}
+      - MEILI_HOST=http://meilisearch:7700
+      - MEILI_MASTER_KEY=${LINKWARDEN_MEILI_MASTER_KEY:-xtjmpOyY4NWEeyWKSMn-49EeJ4yXGc6jVCaszEp2gHk}
+      - NEXT_PUBLIC_DISABLE_REGISTRATION=${LINKWARDEN_DISABLE_REGISTRATION:-false}
+      - NEXT_PUBLIC_EMAIL_PROVIDER=true
+      - EMAIL_FROM=${LINKWARDEN_EMAIL_FROM:-noreply@example.org}
+      - EMAIL_SERVER=smtp://mailer-relay:25
+    volumes:
+      - linkwarden_data:/data/data
+    depends_on:
+      postgresql:
+        condition: service_healthy
+      meilisearch:
+        condition: service_started
+    mem_limit: 1g
+    mem_reservation: 512m
+    cpus: 1
+    logging:
+      driver: "json-file"
+      options:
+        max-file: "5"
+        max-size: "10m"
+
+volumes:
+  linkwarden_data:
+
+networks:
+  default:
+    name: homelab
+    external: true

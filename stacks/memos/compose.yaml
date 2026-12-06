@@ -1,0 +1,26 @@
+name: server-stack-notes
+
+services:
+  memos:
+    image: ghcr.io/usememos/memos:stable
+    container_name: memos
+    volumes:
+      - memos_data:/var/opt/memos
+    ports:
+      - 5230:5230
+    environment:
+      - MEMOS_INSTANCE_URLname=memos.example.com
+      - MEMOS_DRIVER=postgres
+      - MEMOS_DSN=host=postgresql port=5432 user=postgres password=${POSTGRES_PASSWORD} dbname=memos sslmode=disable
+    depends_on:
+      - postgresql
+    restart: unless-stopped
+
+volumes:
+  memos_data:
+    external: true
+
+networks:
+  default:
+    name: homelab
+    external: true

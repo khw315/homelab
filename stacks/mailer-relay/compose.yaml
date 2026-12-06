@@ -1,0 +1,39 @@
+name: server-stack-email
+
+services:
+  mailer-relay:
+    image: ghcr.io/homelab/mailer-go:latest
+    container_name: mailer-relay
+    environment:
+      SERVER_LISTEN_ADDR: ":25"
+      SERVER_HOSTNAME: ${RELAY_HOSTNAME:-mail.example.org}
+      ALLOWED_NETWORKS: ${ALLOWED_NETWORKS:-127.0.0.0/8,10.0.0.0/8,172.16.0.0/12,192.168.10.0/16}
+      RELAY_HOST: ${RELAY_HOST}
+      RELAY_PORT: ${RELAY_PORT:-587}
+      RELAY_USER: ${RELAY_USER}
+      RELAY_PASS: ${RELAY_PASS}
+      RELAY_TLS_TYPE: ${RELAY_TLS_TYPE:-AUTO}
+      REPLY_TO: ${REPLY_TO}
+      QUEUE_ENABLED: "true"
+      QUEUE_SPOOL_DIR: /var/spool/mailer-go
+      HTTP_ENABLED: "true"
+      HTTP_LISTEN_ADDR: ":8080"
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+      TZ: ${TZ:-UTC}
+    expose:
+      - '25'
+      - '8080'
+    restart: unless-stopped
+    mem_limit: 64m
+    mem_reservation: 32m
+
+    volumes:
+      - mailer-spool:/var/spool/mailer-go
+
+volumes:
+  mailer-spool:
+
+networks:
+  default:
+    name: homelab
+    external: true

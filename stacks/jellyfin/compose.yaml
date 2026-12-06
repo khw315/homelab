@@ -1,0 +1,39 @@
+name: jellyfin
+
+services:
+  jellyfin:
+    image: ghcr.io/jellyfin/jellyfin:latest
+    container_name: jellyfin-backup
+    user: 1000:1000
+    group_add:
+      - "991"
+    ports:
+      - 8097:8096/tcp
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - jf_config:/config
+      - jf_cache:/cache
+      - type: bind
+        source: /mnt/data/Movies/JAV
+        target: /media
+      - type: bind
+        source: /srv/homelab/media/jav
+        target: /media2
+      - type: bind
+        source: /mnt/data-4/jav
+        target: /media3
+    devices:
+      - /dev/dri/renderD128:/dev/dri/renderD128
+    restart: 'unless-stopped'
+    environment:
+      - JELLYFIN_PublishedServerUrl=https://jf.example.com
+      - TZ=${TZ}
+
+volumes:
+  jf_config:
+  jf_cache:
+
+networks:
+  default:
+    name: homelab
+    external: true
