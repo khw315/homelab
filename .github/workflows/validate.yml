@@ -34,6 +34,11 @@ jobs:
           root = Path(".")
           errors = []
 
+          # Allow Home Assistant custom YAML tags (!include, !secret, etc.)
+          class HomelabLoader(yaml.SafeLoader):
+              pass
+          HomelabLoader.add_multi_constructor("!", lambda loader, suffix, node: node.value)
+
           # 1. Validate all YAML files
           yaml_files = [
               p for p in sorted(root.rglob("*"))
@@ -41,7 +46,7 @@ jobs:
           ]
           for yf in yaml_files:
               try:
-                  yaml.safe_load(yf.read_text(encoding="utf-8"))
+                  yaml.load(yf.read_text(encoding="utf-8"), Loader=HomelabLoader)
               except Exception as exc:
                   errors.append(f"YAML syntax error in {yf.as_posix()}: {exc}")
 
