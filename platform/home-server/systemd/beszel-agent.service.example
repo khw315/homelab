@@ -1,0 +1,24 @@
+# Sanitized systemd unit template (/etc/systemd/system/beszel-agent.service) on Home Server
+# Includes minimal read-only SMART capabilities for SATA disk health monitoring.
+
+[Unit]
+Description=Beszel Agent Service
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Environment="PORT=45876"
+Environment="KEY=<BESZEL_SSH_PUBLIC_KEY>"
+Environment="TOKEN=<BESZEL_AGENT_TOKEN>"
+Environment="HUB_URL=http://localhost:8090"
+ExecStart=/opt/beszel-agent/beszel-agent
+User=beszel
+Restart=on-failure
+RestartSec=5
+StateDirectory=beszel-agent
+AmbientCapabilities=CAP_SYS_RAWIO CAP_SYS_ADMIN
+CapabilityBoundingSet=CAP_SYS_RAWIO CAP_SYS_ADMIN
+DeviceAllow=/dev/sda r
+
+[Install]
+WantedBy=multi-user.target
