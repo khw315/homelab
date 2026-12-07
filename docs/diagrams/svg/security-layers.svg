@@ -1,0 +1,44 @@
+<svg viewBox="0 0 1000 440" width="1000" height="440" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="security-layers-title security-layers-desc">
+  <title id="security-layers-title">Homelab Compensating Security Layers</title>
+  <desc id="security-layers-desc">Five-layer defense-in-depth stack spanning Cloudflare Zero Trust Access, VPS Fail2Ban, authenticated mail transport, MikroTik default-drop firewall, and container plus CI secret hygiene.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
+    <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#eb6c36"/></marker>
+    <marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2e5aa8"/></marker>
+  </defs>
+  <rect width="100%" height="100%" fill="#f5f5f5"/>
+
+  <!-- Left margin direction indicator -->
+  <line x1="64" y1="40" x2="64" y2="356" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <text x="64" y="28" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.10em">INGRESS</text>
+
+  <!-- 5 Stacked Compensating Layers -->
+  <rect x="112" y="32" width="848" height="60" rx="4" fill="rgba(235,108,54,0.08)" stroke="#eb6c36" stroke-width="1"/>
+  <text x="128" y="66" fill="#eb6c36" font-size="8" font-weight="600" font-family="'Geist Mono', monospace" letter-spacing="0.12em">L1 · EDGE</text>
+  <text x="248" y="66" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif">Cloudflare Zero Trust Access</text>
+  <text x="944" y="66" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="end">19 admin & Arr UIs gated by 24h JWT before reaching cloudflared</text>
+  <rect x="112" y="100" width="848" height="60" rx="4" fill="#ffffff" stroke="rgba(45,49,66,0.16)" stroke-width="1"/>
+  <text x="128" y="134" fill="#4f5d75" font-size="8" font-weight="600" font-family="'Geist Mono', monospace" letter-spacing="0.12em">L2 · VPS</text>
+  <text x="248" y="134" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif">VPS Edge & Fail2Ban Hardening</text>
+  <text x="944" y="134" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="end">DOCKER-USER jails (npm-abuse, npm-default-scan) + localhost-only admin UIs</text>
+  <rect x="112" y="168" width="848" height="60" rx="4" fill="#f5f5f5" stroke="rgba(45,49,66,0.16)" stroke-width="1"/>
+  <text x="128" y="202" fill="#4f5d75" font-size="8" font-weight="600" font-family="'Geist Mono', monospace" letter-spacing="0.12em">L3 · MAIL</text>
+  <text x="248" y="202" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif">Authenticated Mail Transport</text>
+  <text x="944" y="202" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="end">SPF -all · RSA + Ed25519 DKIM · DMARC reject · DANE TLSA · MTA-STS</text>
+  <rect x="112" y="236" width="848" height="60" rx="4" fill="#ffffff" stroke="rgba(45,49,66,0.16)" stroke-width="1"/>
+  <text x="128" y="270" fill="#4f5d75" font-size="8" font-weight="600" font-family="'Geist Mono', monospace" letter-spacing="0.12em">L4 · GATEWAY</text>
+  <text x="248" y="270" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif">MikroTik Default-Drop Firewall</text>
+  <text x="944" y="270" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="end">Zero inbound port forwards · API/WWW locked to 192.168.10.2/32</text>
+  <rect x="112" y="304" width="848" height="60" rx="4" fill="#f5f5f5" stroke="rgba(45,49,66,0.16)" stroke-width="1"/>
+  <text x="128" y="338" fill="#4f5d75" font-size="8" font-weight="600" font-family="'Geist Mono', monospace" letter-spacing="0.12em">L5 · HOST & REPO</text>
+  <text x="248" y="338" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif">Container Isolation & Secret Scanning</text>
+  <text x="944" y="338" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="end">Gluetun VPN kill-switch · key-only SSH :222 · gitleaks + ShellCheck CI</text>
+
+  <!-- Legend -->
+  <line x1="32" y1="392" x2="968" y2="392" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+  <text x="32" y="416" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.14em">LEGEND</text>
+  <rect x="112" y="408" width="12" height="12" rx="2" fill="rgba(235,108,54,0.08)" stroke="#eb6c36" stroke-width="1"/>
+  <text x="132" y="416" fill="#2d3142" font-size="8" font-family="'Geist Mono', monospace">Primary edge identity gate (focal)</text>
+  <rect x="384" y="408" width="12" height="12" rx="2" fill="#ffffff" stroke="rgba(45,49,66,0.20)" stroke-width="1"/>
+  <text x="404" y="416" fill="#2d3142" font-size="8" font-family="'Geist Mono', monospace">Compensating downstream control layer</text>
+</svg>
