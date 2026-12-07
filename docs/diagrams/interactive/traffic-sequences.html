@@ -4846,6 +4846,10 @@
       .source-evidence-beacon,
       svg [data-node-id], svg [data-edge-from], svg [data-detail], svg [data-detail-anchor], svg [data-legend-hit], svg { transition: none !important; }
     }
+
+    /* Prevent fixed toolbar from overlapping header or guided-views */
+    body { padding-top: 4.25rem !important; }
+    .toolbar { top: 0.75rem; }
   </style>
 </head>
 <body>

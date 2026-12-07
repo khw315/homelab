@@ -14,6 +14,7 @@ Visual diagrams for the homelab infrastructure, authored with two complementary 
 | **Homelab Multi-Tier Architecture** | `architecture` | [interactive/homelab-architecture.html](interactive/homelab-architecture.html) | [specs/homelab-architecture.json](specs/homelab-architecture.json) |
 | **Homelab Ingress Request Sequences** | `sequence` | [interactive/traffic-sequences.html](interactive/traffic-sequences.html) | [specs/traffic-sequences.json](specs/traffic-sequences.json) |
 | **Observability & Alerting Pipeline** | `dataflow` | [interactive/observability-dataflow.html](interactive/observability-dataflow.html) | [specs/observability-dataflow.json](specs/observability-dataflow.json) |
+| **Zero-to-Production Home Server Rebuild** | `workflow` | [interactive/bootstrap-workflow.html](interactive/bootstrap-workflow.html) | [specs/bootstrap-workflow.json](specs/bootstrap-workflow.json) |
 
 ---
 
@@ -30,3 +31,15 @@ Visual diagrams for the homelab infrastructure, authored with two complementary 
 ### 3. Defense-in-Depth Security Layers
 ![Defense-in-Depth Security Layers](svg/security-layers.svg)
 - Standalone editorial HTML: [editorial/security-layers.html](editorial/security-layers.html) · Raw SVG: [svg/security-layers.svg](svg/security-layers.svg)
+
+### 4. Self-Hosted Mailserver Architecture
+![Self-Hosted Mailserver Architecture](svg/mail-architecture.svg)
+- Standalone editorial HTML: [editorial/mail-architecture.html](editorial/mail-architecture.html) · Raw SVG: [svg/mail-architecture.svg](svg/mail-architecture.svg)
+
+### 5. Media Request & VPN Acquisition Pipeline
+![Media Request and VPN Acquisition Pipeline](svg/media-pipeline.svg)
+- Standalone editorial HTML: [editorial/media-pipeline.html](editorial/media-pipeline.html) · Raw SVG: [svg/media-pipeline.svg](svg/media-pipeline.svg)
+
+### 6. Backup & Disaster Recovery Pipeline
+![Backup and Disaster Recovery Pipeline](svg/backup-dr-flow.svg)
+- Standalone editorial HTML: [editorial/backup-dr-flow.html](editorial/backup-dr-flow.html) · Raw SVG: [svg/backup-dr-flow.svg](svg/backup-dr-flow.svg)
