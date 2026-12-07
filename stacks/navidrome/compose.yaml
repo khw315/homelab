@@ -18,7 +18,8 @@ services:
       ND_DEFAULTDOWNLOADABLESHARE: "false"     # Default to non-downloadable shared links
 
 # --- Performance & Scanning Optimization ---
-      ND_SCANNER_SCHEDULE: "@every 6h"         # How often to look for new music (Default is quick, but this keeps it consistent)
+      ND_SCANNER_SCHEDULE: "@every 15m"        # Quick scan every 15 minutes for newly imported Lidarr albums
+      ND_SCANNER_PURGEMISSING: "full"          # Automatically purge ghost/missing tracks during full scans
       ND_TRANSCODINGCACHESIZE: "150MiB"        # Caches on-the-fly transcoded audio to save CPU next time you stream the same song
       ND_IMAGECACHESIZE: "100MB"               # Keeps album art loading instantly
       ND_ENABLEARTWORKPRECACHE: "true"         # Automatically caches artwork during library scans so browsing is snappy

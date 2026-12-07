@@ -20,5 +20,12 @@ This directory preserves Docker Compose stacks that were previously deployed or 
 | [nextcloud](stacks/nextcloud/) | Self-hosted cloud storage and collaboration | Inactive |
 | [qbittorrent](stacks/qbittorrent/) | Standalone qBittorrent service definition | Inactive |
 | [recyclarr](stacks/recyclarr/) | TRaSH Guides sync CLI | Replaced by Profilarr |
+| [soularr](stacks/soularr/) | Automated bridge connecting Lidarr wanted albums with slskd | Replaced by Lidarr `pr-plugins` (Tubifarry native slskd integration) |
 | [speedtest](stacks/speedtest/) | Scheduled internet bandwidth benchmarks | Inactive |
 | [wud](stacks/wud/) | What's Up Docker update notifier | Replaced by Watchtower |
+
+## Archived VPS Stacks
+
+| Stack | Original Role | Status |
+|---|---|---|
+| [uptime-kuma](vps/uptime-kuma/) | Hardened rootless uptime monitor (`cap_drop: ALL`, loopback-only `:3001`) | Inactive / standby on VPS |

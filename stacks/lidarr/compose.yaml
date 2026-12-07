@@ -2,7 +2,7 @@ name: server-stack-lidarr
 
 services:
   lidarr:
-    image: ghcr.io/linuxserver/lidarr:latest
+    image: ghcr.io/hotio/lidarr:pr-plugins
     container_name: lidarr
     restart: unless-stopped
     ports:
@@ -15,6 +15,7 @@ services:
     volumes:
       - lidarr-config:/config
       - /srv/homelab/Music:/music
+      - /srv/homelab/Downloads:/srv/homelab/Downloads
       - /mnt/data-2/downloads:/mnt/data-2/downloads
       - /mnt/data-2/downloads/slskd:/downloads/slskd
       - /mnt/data-3/downloads:/mnt/data-3/downloads
