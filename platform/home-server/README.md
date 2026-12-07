@@ -9,7 +9,7 @@ The primary compute and storage node runs **Ubuntu 26.04.1 LTS** bare-metal on a
 | **CPU** | Intel Core i5-7500 (4 cores @ 3.40 GHz, Intel HD Graphics 630 QuickSync) |
 | **Memory** | 11 GiB RAM + 8 GiB Swap |
 | **OS Disk** | 1 TB NVMe (`ext4` on `/`) |
-| **Data Disks** | 4x SATA drives (`ext4`): `/mnt/data` (465 GB SSD), `/mnt/data-2` (931 GB), `/mnt/data-3` (931 GB), `/mnt/data-4` (465 GB) |
+| **Data Disks** | 4x SATA drives (`ext4`, `defaults,acl` — see [fstab.example](fstab.example)): `/mnt/data` (465 GB SSD), `/mnt/data-2` (931 GB), `/mnt/data-3` (931 GB), `/mnt/data-4` (465 GB) |
 | **LAN** | Gigabit Ethernet (`192.168.10.2/24`, SSH hardened on port `222` with key-only auth) |
 
 ## Host Services (Outside Docker)
@@ -31,6 +31,7 @@ The primary compute and storage node runs **Ubuntu 26.04.1 LTS** bare-metal on a
 | `check-updates.sh` | Host package update checker and alert dispatcher |
 | `qbt-lib.sh`, `Check-HnR.sh`, `Complete-Torrent.sh`, `Toggle-Sequential.sh`, `torrent-added.sh`, `torrent-completed.sh`, `Webhook-Fallback.sh` | qBittorrent lifecycle hooks, hit-and-run checks, and Ntfy notifications |
 | `backup-configs.sh` | Lightweight local configuration snapshot helper |
+| `mkmediadir.sh` | Bootstraps media directories with SGID (`2775`) + default POSIX ACL inheritance (`mediashare`) |
 
 ## Disaster Recovery Scripts
 

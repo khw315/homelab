@@ -1,0 +1,12 @@
+# Sanitized /etc/fstab template for Home Server (ubuntu-server)
+# Replace <DISK_UUID_*> with actual values from `blkid`
+# Note: `defaults,acl` enables POSIX ACL inheritance used by scripts/mkmediadir.sh
+
+/dev/disk/by-uuid/<DISK_UUID_ROOT> /          ext4  defaults      0  1
+/dev/disk/by-uuid/<DISK_UUID_EFI>  /boot/efi  vfat  defaults      0  1
+/swap.img                          none       swap  sw            0  0
+
+UUID=<DISK_UUID_DATA_1>            /mnt/data    ext4  defaults,acl  0  2
+UUID=<DISK_UUID_DATA_2>            /mnt/data-2  ext4  defaults,acl  0  2
+UUID=<DISK_UUID_DATA_3>            /mnt/data-3  ext4  defaults,acl  0  2
+UUID=<DISK_UUID_DATA_4>            /mnt/data-4  ext4  defaults,acl  0  2

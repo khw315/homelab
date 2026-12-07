@@ -13,8 +13,8 @@ Because the home network sits behind dynamic PPPoE and high-bandwidth media stre
 | **Mail Stack** | [../mail/](../mail/) | `25`, `465`, `587`, `993`, `127.0.0.1:8080`, `127.0.0.1:11334` | `docker-mailserver` + `unbound` + `mta-sts` + Roundcube webmail |
 | **WireGuard Hub** | [wireguard/wg0.conf.example](wireguard/wg0.conf.example) | `51820/udp` | Site-to-site tunnel (`10.60.0.0/24`) connecting the home server (`10.60.0.2`) and roaming peers |
 | **Fail2Ban** | [fail2ban/npm.local](fail2ban/npm.local) + [fail2ban/filter.d/](fail2ban/filter.d/) | Host daemon | Bans HTTP abuse and scanner traffic directly in the `DOCKER-USER` iptables chain, plus SSH brute-force protection |
-| **Cloudflare Tunnel (`Home-2`)** | Host `cloudflared.service` | Outbound only | Exposes localhost-only admin UIs (`npm`, `agh-admin`, `rspamd`) behind Cloudflare Zero Trust Access |
-| **Beszel Agent & Portainer Edge** | [systemd/beszel-agent.service.example](systemd/beszel-agent.service.example) / Docker | Outbound only | System telemetry and remote container management |
+| **Cloudflare Tunnel (`Home-2`)** | [systemd/cloudflared.service.example](systemd/cloudflared.service.example) | Outbound only | Exposes localhost-only admin UIs (`npm`, `agh-admin`, `rspamd`) behind Cloudflare Zero Trust Access |
+| **Beszel Agent & Portainer Edge** | [systemd/beszel-agent.service.example](systemd/beszel-agent.service.example) / [portainer-edge/](portainer-edge/) | Outbound only | System telemetry and remote container management |
 
 ## Security Posture
 
