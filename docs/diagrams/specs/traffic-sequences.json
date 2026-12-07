@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "Homelab Ingress Request Sequences",
+    "locale": "en",
+    "quality_profile": "showcase",
+    "column_fit": "spread",
+    "viewBox": [1040, 760],
+    "views": [
+      {
+        "id": "tier1-stream",
+        "label": "Tier 1 media stream",
+        "focus": ["client", "vps-npm", "wireguard", "jellyfin"],
+        "note": "High-bandwidth video streaming terminates TLS at the VPS and traverses WireGuard directly to Jellyfin."
+      },
+      {
+        "id": "tier2-admin",
+        "label": "Tier 2 Zero Trust admin",
+        "focus": ["client", "cf-access", "cloudflared", "admin-ui"],
+        "note": "Admin requests must present a signed Cloudflare Access JWT before entering the outbound tunnel."
+      }
+    ]
+  },
+  "participants": [
+    { "id": "client", "type": "external", "label": "Client", "sublabel": "Browser / App" },
+    { "id": "vps-npm", "type": "backend", "label": "VPS NPM", "sublabel": "TLS :443" },
+    { "id": "wireguard", "type": "security", "label": "WireGuard", "sublabel": "10.60.0.0/24" },
+    { "id": "jellyfin", "type": "backend", "label": "Jellyfin", "sublabel": "QuickSync :8096" },
+    { "id": "cf-access", "type": "security", "label": "CF Access", "sublabel": "Zero Trust JWT", "brand": "cloudflare" },
+    { "id": "cloudflared", "type": "cloud", "label": "cloudflared", "sublabel": "Home-1 Tunnel", "brand": "cloudflare" },
+    { "id": "admin-ui", "type": "backend", "label": "Admin UI", "sublabel": "Portainer / Arr" }
+  ],
+  "segments": [
+    { "from": 150, "to": 370, "label": "Tier 1: High-Bandwidth Media (DNS-Only VPS + WireGuard)" },
+    { "from": 410, "to": 660, "label": "Tier 2: Zero Trust Admin Access (Cloudflare Edge + Tunnel)" }
+  ],
+  "messages": [
+    { "id": "m1", "from": "client", "to": "vps-npm", "y": 195, "label": "HTTPS stream request", "variant": "emphasis" },
+    { "id": "m2", "from": "vps-npm", "to": "wireguard", "y": 240, "label": "proxy over wg0", "variant": "security" },
+    { "id": "m3", "from": "wireguard", "to": "jellyfin", "y": 285, "label": "HTTP :8096", "variant": "emphasis" },
+    { "id": "m4", "from": "jellyfin", "to": "vps-npm", "y": 330, "label": "QuickSync HLS chunks", "variant": "return" },
+    { "id": "m5", "from": "vps-npm", "to": "client", "y": 362, "label": "TLS 1.3 video stream", "variant": "return" },
+    { "id": "m6", "from": "client", "to": "cf-access", "y": 455, "label": "HTTPS admin request", "variant": "default" },
+    { "id": "m7", "from": "cf-access", "to": "client", "y": 500, "label": "verify 24h Access JWT", "variant": "security" },
+    { "id": "m8", "from": "cf-access", "to": "cloudflared", "y": 545, "label": "outbound QUIC tunnel", "variant": "emphasis" },
+    { "id": "m9", "from": "cloudflared", "to": "admin-ui", "y": 590, "label": "http://localhost:9000", "variant": "default" },
+    { "id": "m10", "from": "admin-ui", "to": "client", "y": 640, "label": "authenticated UI response", "variant": "return" }
+  ],
+  "activations": [
+    { "participant": "vps-npm", "from": 190, "to": 366, "type": "backend" },
+    { "participant": "jellyfin", "from": 280, "to": 336, "type": "backend" },
+    { "participant": "cf-access", "from": 450, "to": 552, "type": "security" },
+    { "participant": "admin-ui", "from": 585, "to": 646, "type": "backend" }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Tier 1 Media Path",
+      "items": [
+        "Bypasses Cloudflare proxy to comply with CDN Terms of Service",
+        "WireGuard encrypts VPS-to-home backhaul with zero open home ports"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Tier 2 Zero Trust Gate",
+      "items": [
+        "Unauthenticated traffic is rejected at Cloudflare Edge",
+        "Origin admin ports never bind to public interfaces"
+      ]
+    }
+  ]
+}

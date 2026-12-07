@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "diagram_type": "dataflow",
+  "meta": {
+    "title": "Observability and Alerting Pipeline",
+    "locale": "en",
+    "quality_profile": "showcase",
+    "viewBox": [1040, 720],
+    "views": [
+      {
+        "id": "metrics-path",
+        "label": "Host metrics and SMART",
+        "focus": ["home-agent", "vps-agent", "beszel-relay", "beszel-hub"],
+        "note": "Beszel agents stream host CPU, memory, disk, and SMART health into Beszel Hub."
+      },
+      {
+        "id": "push-alerts",
+        "label": "Real-time Ntfy push",
+        "focus": ["frigate", "frigate-notify", "ntfy"],
+        "note": "Camera detections and torrent hooks route to self-hosted Ntfy."
+      },
+      {
+        "id": "ops-telegram",
+        "label": "Ops Telegram alerts",
+        "focus": ["r2-backup", "mikrotik-api", "bot-relay", "telegram"],
+        "note": "Backup status, router telemetry, and mail health dispatch to Telegram."
+      }
+    ]
+  },
+  "stages": [
+    { "label": "Sources" },
+    { "label": "Collectors / Relays" },
+    { "label": "Destinations" }
+  ],
+  "nodes": [
+    { "id": "home-agent", "type": "backend", "label": "Home Beszel", "sublabel": "CPU / SMART", "stage": 0, "row": 0, "tag": "CAP_SYS_RAWIO" },
+    { "id": "vps-agent", "type": "cloud", "label": "VPS Beszel", "sublabel": "edge metrics", "stage": 0, "row": 1 },
+    { "id": "frigate", "type": "security", "label": "Frigate + qBt", "sublabel": "AI & torrent hooks", "stage": 0, "row": 2 },
+    { "id": "r2-backup", "type": "database", "label": "R2 Backup", "sublabel": "backup.sh / vnstati", "stage": 0, "row": 3 },
+    { "id": "mikrotik-api", "type": "security", "label": "MikroTik + Mail", "sublabel": "API / Watchdog", "stage": 0, "row": 4 },
+    { "id": "beszel-relay", "type": "messagebus", "label": "SSH Metrics", "sublabel": "port 45876", "stage": 1, "row": 0 },
+    { "id": "frigate-notify", "type": "messagebus", "label": "Notification Bridge", "sublabel": "frigate-notify / qbt-lib", "stage": 1, "row": 2 },
+    { "id": "bot-relay", "type": "messagebus", "label": "Ops Bots", "sublabel": "Bot API / cron", "stage": 1, "row": 4 },
+    { "id": "beszel-hub", "type": "frontend", "label": "Beszel Hub", "sublabel": "monitoring.example.com", "stage": 2, "row": 0, "tag": "CF Access" },
+    { "id": "ntfy", "type": "frontend", "label": "Ntfy Server", "sublabel": "ntfy.example.com", "stage": 2, "row": 2, "tag": "Push" },
+    { "id": "telegram", "type": "external", "label": "Telegram", "sublabel": "Admin Chat", "stage": 2, "row": 4 }
+  ],
+  "flows": [
+    { "id": "f1", "from": "home-agent", "to": "beszel-relay", "label": "host + SMART", "variant": "emphasis", "route": "straight" },
+    { "id": "f2", "from": "vps-agent", "to": "beszel-relay", "label": "VPS metrics", "variant": "default" },
+    { "id": "f3", "from": "beszel-relay", "to": "beszel-hub", "label": "telemetry", "variant": "emphasis", "route": "straight" },
+    { "id": "f4", "from": "frigate", "to": "frigate-notify", "label": "MQTT + hooks", "variant": "security", "route": "straight" },
+    { "id": "f5", "from": "frigate-notify", "to": "ntfy", "label": "HTTP push", "variant": "emphasis", "route": "straight" },
+    { "id": "f6", "from": "r2-backup", "to": "bot-relay", "label": "DR + bandwidth", "variant": "default" },
+    { "id": "f7", "from": "mikrotik-api", "to": "bot-relay", "label": "router + mail", "variant": "security", "route": "straight", "labelDy": 30 },
+    { "id": "f8", "from": "bot-relay", "to": "telegram", "label": "Bot API", "variant": "emphasis", "route": "straight" }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Low-Overhead Telemetry",
+      "items": [
+        "Beszel replaces heavy Prometheus/Grafana on 11 GiB + 2 GiB hosts",
+        "Home agent runs with read-only CAP_SYS_RAWIO for SATA SMART checks"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Separated Alert Channels",
+      "items": [
+        "Real-time home and media alerts route to self-hosted Ntfy",
+        "DR backups, router telemetry, and mail health alert via Telegram"
+      ]
+    }
+  ]
+}

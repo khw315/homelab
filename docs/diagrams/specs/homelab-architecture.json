@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Homelab Multi-Tier Architecture",
+    "locale": "en",
+    "quality_profile": "showcase",
+    "views": [
+      {
+        "id": "tier1-media",
+        "label": "Tier 1 high-bandwidth",
+        "focus": ["clients", "vps-npm", "wg-tunnel", "docker-host"],
+        "note": "High-bandwidth media and Git traffic bypasses Cloudflare proxy via the VPS reverse proxy and WireGuard."
+      },
+      {
+        "id": "tier2-zerotrust",
+        "label": "Tier 2 Zero Trust",
+        "focus": ["clients", "cf-access", "cf-tunnel", "docker-host", "vps-npm"],
+        "note": "Low-bandwidth apps and 19 admin UIs authenticate at Cloudflare Access before entering outbound tunnels."
+      },
+      {
+        "id": "mail-and-dns",
+        "label": "Mail and encrypted DNS",
+        "focus": ["mikrotik", "vps-adguard", "vps-mail"],
+        "note": "Router DNS forwards over verified DoH to VPS AdGuard Home; mail runs on the VPS with DANE and MTA-STS."
+      },
+      {
+        "id": "disaster-recovery",
+        "label": "Off-site R2 backups",
+        "focus": ["docker-host", "postgres", "cf-r2"],
+        "note": "Automated backup scripts archive configs, PostgreSQL, and OpenProject to Cloudflare R2 with 3-generation retention."
+      }
+    ]
+  },
+  "components": [
+    { "id": "clients", "type": "external", "label": "Clients", "sublabel": "Web / Mobile / MUA", "pos": [40, 260], "size": [130, 64] },
+    { "id": "cf-access", "type": "security", "label": "Cloudflare Access", "sublabel": "19 Admin Apps", "brand": "cloudflare", "tag": "Zero Trust", "pos": [260, 100], "size": [150, 64] },
+    { "id": "cf-tunnel", "type": "cloud", "label": "CF Tunnels", "sublabel": "Home-1 / Home-2", "brand": "cloudflare", "pos": [500, 100], "size": [150, 64] },
+    { "id": "vps-npm", "type": "backend", "label": "VPS Edge (NPM)", "sublabel": "198.51.100.10 :443", "tag": "Fail2Ban", "pos": [260, 260], "size": [150, 64] },
+    { "id": "wg-tunnel", "type": "security", "label": "WireGuard Hub", "sublabel": "10.60.0.0/24 :51820", "pos": [500, 260], "size": [150, 64] },
+    { "id": "vps-mail", "type": "backend", "label": "Mail Stack", "sublabel": "DMS + Roundcube", "tag": "DANE / STS", "pos": [260, 420], "size": [150, 64] },
+    { "id": "vps-adguard", "type": "security", "label": "AdGuard Home", "sublabel": "DoT :853 / DoH", "pos": [500, 420], "size": [150, 64] },
+    { "id": "docker-host", "type": "backend", "label": "Home Server", "sublabel": "46 Docker Stacks", "brand": "docker", "tag": "Ubuntu 26.04", "pos": [760, 180], "size": [150, 64] },
+    { "id": "mikrotik", "type": "security", "label": "MikroTik Router", "sublabel": "RouterOS 7 / BTH", "tag": "Zero Open Ports", "pos": [760, 420], "size": [150, 64] },
+    { "id": "postgres", "type": "database", "label": "Data Layer", "sublabel": "PG16 / Redis / NVMe", "pos": [1000, 180], "size": [150, 64] },
+    { "id": "cf-r2", "type": "cloud", "label": "Cloudflare R2", "sublabel": "3-Gen DR Buckets", "brand": "cloudflare", "pos": [1000, 360], "size": [150, 64] }
+  ],
+  "boundaries": [
+    { "kind": "region", "label": "Cloudflare Edge", "wraps": ["cf-access", "cf-tunnel"] },
+    { "kind": "region", "label": "Cloud Edge VPS (2 GiB RAM)", "wraps": ["vps-npm", "wg-tunnel", "vps-mail", "vps-adguard"] },
+    { "kind": "region", "label": "Home Network (192.168.10.0/24)", "wraps": ["docker-host", "mikrotik", "postgres"] }
+  ],
+  "connections": [
+    { "id": "clients-to-access", "from": "clients", "to": "cf-access", "label": "HTTPS", "variant": "security", "fromSide": "top", "toSide": "left" },
+    { "id": "access-to-tunnel", "from": "cf-access", "to": "cf-tunnel", "label": "JWT", "variant": "security" },
+    { "id": "tunnel-to-home", "from": "cf-tunnel", "to": "docker-host", "label": "Home-1", "variant": "emphasis" },
+    { "id": "clients-to-npm", "from": "clients", "to": "vps-npm", "label": "TLS 1.3", "variant": "emphasis" },
+    { "id": "npm-to-wg", "from": "vps-npm", "to": "wg-tunnel", "label": "proxy" },
+    { "id": "wg-to-home", "from": "wg-tunnel", "to": "docker-host", "label": "WG backhaul", "variant": "emphasis" },
+    { "id": "clients-to-mail", "from": "clients", "to": "vps-mail", "label": "SMTP/IMAPS" },
+    { "id": "mikrotik-to-agh", "from": "mikrotik", "to": "vps-adguard", "label": "DoH", "variant": "security" },
+    { "id": "home-to-db", "from": "docker-host", "to": "postgres", "label": "bridge" },
+    { "id": "home-to-r2", "from": "docker-host", "to": "cf-r2", "label": "R2 backup", "variant": "dashed" }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Zero Inbound Home Ports",
+      "items": [
+        "All public ingress uses outbound WireGuard or Cloudflare Tunnels",
+        "MikroTik enforces default-drop WAN input and forward chains"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Edge Identity & Hardening",
+      "items": [
+        "19 admin and Arr UIs gated by Cloudflare Zero Trust Access",
+        "VPS Fail2Ban bans scanners directly in DOCKER-USER"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Resilience & DR",
+      "items": [
+        "Automated R2 backups for configs, PostgreSQL, and OpenProject",
+        "Tailscale and Back-to-Home VPN provide out-of-band recovery"
+      ]
+    }
+  ]
+}
