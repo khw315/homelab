@@ -38,5 +38,8 @@ All mail DNS records are hosted on Cloudflare (unproxied / DNS-only) for `exampl
 ## Files
 
 - [compose.yaml](compose.yaml) — Full sanitized Docker Compose definition
+- [SECURITY-POLICY.md](SECURITY-POLICY.md) — Mailserver security standard (quotas, SHA512-CRYPT, 2FA, RFC 7505, DANE/MTA-STS)
 - [mailserver.env.example](mailserver.env.example) — Sanitized `docker-mailserver` configuration template
 - [.env.example](.env.example) — Required secret keys for Compose
+- [unbound/unbound.conf](unbound/unbound.conf) — Local DNSSEC recursive resolver configuration
+- [mta-sts/default.conf](mta-sts/default.conf) — Nginx config for MTA-STS, Thunderbird autoconfig, and Outlook autodiscover
