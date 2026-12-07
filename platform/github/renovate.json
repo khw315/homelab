@@ -1,0 +1,46 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended",
+    "docker:pinDigests"
+  ],
+  "timezone": "Asia/Jakarta",
+  "schedule": [
+    "before 05:00 on Monday"
+  ],
+  "prConcurrentLimit": 5,
+  "docker-compose": {
+    "managerFilePatterns": [
+      "/(^|/)compose\\.ya?ml$/"
+    ]
+  },
+  "packageRules": [
+    {
+      "description": "Block automatic major upgrades for stateful databases and mail core",
+      "matchPackageNames": [
+        "postgres",
+        "mariadb",
+        "timescale/timescaledb-ha",
+        "valkey/valkey",
+        "redis",
+        "ghcr.io/docker-mailserver/docker-mailserver"
+      ],
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "enabled": false
+    },
+    {
+      "description": "Group Arr suite image refreshes into a single weekly PR",
+      "matchPackageNames": [
+        "ghcr.io/linuxserver/bazarr",
+        "ghcr.io/hotio/lidarr",
+        "ghcr.io/maintainerr/maintainerr",
+        "ghcr.io/cleanuparr/cleanuparr",
+        "ghcr.io/dictionarry-hub/profilarr",
+        "ghcr.io/cross-seed/cross-seed"
+      ],
+      "groupName": "arr-suite"
+    }
+  ]
+}
