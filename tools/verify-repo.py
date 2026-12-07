@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate YAML syntax, relative Markdown links, and shell script syntax."""
+"""Validate YAML syntax, Docker Compose structure, relative Markdown links, and shell script syntax."""
 
 import re
 import shutil
@@ -10,12 +10,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 
 
-def check_yaml(errors: list[str]) -> int:
+def check_yaml_and_compose(errors: list[str]) -> tuple[int, int]:
     try:
         import yaml
     except ImportError:
-        print("PyYAML not installed; skipping YAML syntax check.")
-        return 0
+        print("PyYAML not installed; skipping YAML and Compose structural checks.")
+        return 0, 0
 
     class HomelabLoader(yaml.SafeLoader):
         pass
@@ -26,12 +26,29 @@ def check_yaml(errors: list[str]) -> int:
         p for p in sorted(ROOT.rglob("*"))
         if p.is_file() and ".git" not in p.parts and p.suffix in (".yml", ".yaml")
     ]
+    compose_count = 0
     for yf in yaml_files:
+        rel = yf.relative_to(ROOT).as_posix()
         try:
-            yaml.load(yf.read_text(encoding="utf-8"), Loader=HomelabLoader)
+            data = yaml.load(yf.read_text(encoding="utf-8"), Loader=HomelabLoader)
         except Exception as exc:
-            errors.append(f"YAML syntax error in {yf.relative_to(ROOT).as_posix()}: {exc}")
-    return len(yaml_files)
+            errors.append(f"YAML syntax error in {rel}: {exc}")
+            continue
+
+        # Structural checks for Docker Compose manifests
+        if yf.name in ("compose.yaml", "compose.yml", "docker-compose.yml", "docker-compose.yaml"):
+            compose_count += 1
+            if not isinstance(data, dict) or not isinstance(data.get("services"), dict) or not data["services"]:
+                errors.append(f"Compose structure error in {rel}: missing non-empty 'services' mapping")
+                continue
+            for svc_name, svc_cfg in data["services"].items():
+                if not isinstance(svc_cfg, dict):
+                    errors.append(f"Compose structure error in {rel}: service '{svc_name}' is not a mapping")
+                    continue
+                if "image" not in svc_cfg and "build" not in svc_cfg and "extends" not in svc_cfg:
+                    errors.append(f"Compose structure error in {rel}: service '{svc_name}' missing 'image' or 'build'")
+
+    return len(yaml_files), compose_count
 
 
 def check_markdown_links(errors: list[str]) -> tuple[int, int]:
@@ -68,13 +85,13 @@ def check_shell_scripts(errors: list[str]) -> int:
 
 def main() -> int:
     errors: list[str] = []
-    yaml_count = check_yaml(errors)
+    yaml_count, compose_count = check_yaml_and_compose(errors)
     md_count, link_count = check_markdown_links(errors)
     sh_count = check_shell_scripts(errors)
 
     print(
-        f"Validated {yaml_count} YAML files, {sh_count} shell scripts, "
-        f"and {link_count} relative links across {md_count} Markdown files."
+        f"Validated {yaml_count} YAML files ({compose_count} Compose manifests), "
+        f"{sh_count} shell scripts, and {link_count} relative links across {md_count} Markdown files."
     )
     if errors:
         for err in errors:

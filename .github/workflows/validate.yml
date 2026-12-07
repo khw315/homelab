@@ -23,5 +23,12 @@ jobs:
       - name: Install PyYAML
         run: pip install --quiet pyyaml
 
-      - name: Run repository validation (YAML, shell syntax, Markdown links)
+      - name: Run repository validation (YAML, Compose structure, bash -n, Markdown links)
         run: python tools/verify-repo.py
+
+      - name: Run ShellCheck (errors only)
+        run: |
+          shopt -s globstar nullglob
+          files=(**/*.sh)
+          echo "Checking ${#files[@]} shell scripts with shellcheck..."
+          shellcheck --severity=error "${files[@]}"
