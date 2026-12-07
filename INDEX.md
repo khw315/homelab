@@ -29,6 +29,7 @@ Map of every file in this repository. Active stacks and archived legacy stacks a
 | [docs/INDEX.md](docs/INDEX.md) | Overview of all documentation guides |
 | [docs/media-stack.md](docs/media-stack.md) | Jellyfin QuickSync, Navidrome, Seerr, Wizarr, Arr + P2P pipeline |
 | [docs/networking.md](docs/networking.md) | 4-tier routing model, WireGuard, Cloudflare Tunnels, Tailscale, DoH DNS |
+| [docs/ports-and-routes.md](docs/ports-and-routes.md) | Master table of internal ports, exposure tiers, sanitized routes, and CF Access |
 | [docs/productivity-services.md](docs/productivity-services.md) | Gitea, Vaultwarden, Documenso, OpenProject, Memos, BentoPDF, Syncthing |
 | [docs/runbooks.md](docs/runbooks.md) | Day-2 operational runbooks: adding services, secret rotation, DR drills, repo sync |
 | [docs/security.md](docs/security.md) | Defense-in-depth controls and deliberate trade-offs |
@@ -120,8 +121,11 @@ Each folder contains a sanitized `compose.yaml`, optional `.env.example` (keys o
 | [infrastructure/vps/fail2ban/filter.d/npm-default-scan.conf](infrastructure/vps/fail2ban/filter.d/npm-default-scan.conf) | VPS |
 | [infrastructure/vps/fail2ban/npm.local](infrastructure/vps/fail2ban/npm.local) | VPS |
 | [infrastructure/vps/npm/compose.yaml](infrastructure/vps/npm/compose.yaml) | VPS |
+| [infrastructure/vps/portainer-edge/.env.example](infrastructure/vps/portainer-edge/.env.example) | VPS |
+| [infrastructure/vps/portainer-edge/compose.yaml](infrastructure/vps/portainer-edge/compose.yaml) | VPS |
 | [infrastructure/vps/README.md](infrastructure/vps/README.md) | VPS |
 | [infrastructure/vps/systemd/beszel-agent.service.example](infrastructure/vps/systemd/beszel-agent.service.example) | VPS |
+| [infrastructure/vps/systemd/cloudflared.service.example](infrastructure/vps/systemd/cloudflared.service.example) | VPS |
 | [infrastructure/vps/wireguard/wg0.conf.example](infrastructure/vps/wireguard/wg0.conf.example) | VPS |
 
 ---
@@ -135,12 +139,14 @@ Each folder contains a sanitized `compose.yaml`, optional `.env.example` (keys o
 | [platform/home-server/backup/backup.sh](platform/home-server/backup/backup.sh) | home-server |
 | [platform/home-server/backup/restore.sh](platform/home-server/backup/restore.sh) | home-server |
 | [platform/home-server/docker/daemon.json](platform/home-server/docker/daemon.json) | home-server |
+| [platform/home-server/fstab.example](platform/home-server/fstab.example) | home-server |
 | [platform/home-server/README.md](platform/home-server/README.md) | home-server |
 | [platform/home-server/samba/smb.conf.example](platform/home-server/samba/smb.conf.example) | home-server |
 | [platform/home-server/scripts/backup-configs.sh](platform/home-server/scripts/backup-configs.sh) | home-server |
 | [platform/home-server/scripts/Check-HnR.sh](platform/home-server/scripts/Check-HnR.sh) | home-server |
 | [platform/home-server/scripts/check-updates.sh](platform/home-server/scripts/check-updates.sh) | home-server |
 | [platform/home-server/scripts/Complete-Torrent.sh](platform/home-server/scripts/Complete-Torrent.sh) | home-server |
+| [platform/home-server/scripts/mkmediadir.sh](platform/home-server/scripts/mkmediadir.sh) | home-server |
 | [platform/home-server/scripts/qbt-lib.sh](platform/home-server/scripts/qbt-lib.sh) | home-server |
 | [platform/home-server/scripts/Toggle-Sequential.sh](platform/home-server/scripts/Toggle-Sequential.sh) | home-server |
 | [platform/home-server/scripts/torrent-added.sh](platform/home-server/scripts/torrent-added.sh) | home-server |
@@ -159,6 +165,8 @@ Each folder contains a sanitized `compose.yaml`, optional `.env.example` (keys o
 | File | Description |
 |---|---|
 | [tools/build-index.py](tools/build-index.py) | Regenerate `INDEX.md` from the live repository tree |
+| [tools/sync-from-docker.py](tools/sync-from-docker.py) | One-command zero-secret sync & sanitize CLI from private docker repo |
+| [tools/sync-rules.example.json](tools/sync-rules.example.json) | Template for local gitignored `.sync-rules.local.json` replacement rules |
 | [tools/verify-repo.py](tools/verify-repo.py) | Local validation of YAML syntax, shell scripts, and Markdown links |
 
 ---

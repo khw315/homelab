@@ -7,6 +7,7 @@
 | [architecture.md](architecture.md) | Nodes, hardware, storage mounts, Docker stacks, and end-to-end topology |
 | [decisions.md](decisions.md) | Architecture Decision Records (ADRs) explaining key design trade-offs |
 | [networking.md](networking.md) | 4-tier ingress/egress routing, WireGuard, Cloudflare Tunnels, Tailscale, and DoH DNS |
+| [ports-and-routes.md](ports-and-routes.md) | Master table of every service's port, exposure tier, sanitized route, and Access policy |
 | [security.md](security.md) | Defense-in-depth layers, Zero Trust Access, Fail2Ban, MikroTik firewall, and deliberate trade-offs |
 | [data-protection.md](data-protection.md) | Home Server R2 backups, VPS mailserver backups, restore workflows, and known gaps |
 | [runbooks.md](runbooks.md) | Day-2 operational runbooks: adding services, secret rotation, DR drills, repo sync |

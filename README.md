@@ -138,6 +138,7 @@ legacy/                   17 inactive / superseded home stacks + standby VPS sta
 | [Architecture](docs/architecture.md) | Nodes, hardware, storage mounts, and overall topology |
 | [Architecture Decisions](docs/decisions.md) | ADRs explaining key design choices and trade-offs |
 | [Networking](docs/networking.md) | 4-tier routing model, WireGuard, Cloudflare Tunnels, Tailscale, and DoH DNS |
+| [Ports & Routes](docs/ports-and-routes.md) | Master table of every service's port, tier, sanitized route, and Access status |
 | [Security](docs/security.md) | Defense-in-depth controls and deliberate trade-offs |
 | [Data Protection](docs/data-protection.md) | Home Server R2 backups, VPS mail backups, restore workflows, and known gaps |
 | [Operational Runbooks](docs/runbooks.md) | Adding services, secret rotation, PostgreSQL R2 DR drills, and repo sync |
