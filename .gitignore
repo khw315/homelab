@@ -2,6 +2,7 @@
 .env
 .env.*
 !.env.example
+.sync-rules.local.json
 *.secret
 *.key
 *.pem
