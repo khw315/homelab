@@ -4,6 +4,10 @@ Security is enforced in layers across Cloudflare Edge, the Cloud Edge VPS, the M
 
 ## Defense-in-Depth Layers
 
+![Defense-in-Depth Security Layers](diagrams/svg/security-layers.svg)
+
+> Editorial HTML version: [diagrams/editorial/security-layers.html](diagrams/editorial/security-layers.html)
+
 | Layer | Controls |
 |---|---|
 | **Edge Identity (Cloudflare Access)** | 19 administrative and media-automation web UIs require Cloudflare Zero Trust Access authentication (`24h` session) before traffic ever enters `cloudflared`. |

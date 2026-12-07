@@ -5,6 +5,7 @@
 | Document | Description |
 |---|---|
 | [architecture.md](architecture.md) | Nodes, hardware, storage mounts, Docker stacks, and end-to-end topology |
+| [diagrams/README.md](diagrams/README.md) | Visual diagram gallery: interactive Archify HTML viewers & editorial `diagram-design` SVGs |
 | [decisions.md](decisions.md) | Architecture Decision Records (ADRs) explaining key design trade-offs |
 | [traffic-flows.md](traffic-flows.md) | End-to-end Mermaid sequence diagrams for Tier 1, Tier 2, Mail, and split LAN DNS |
 | [failure-modes.md](failure-modes.md) | Blast-radius matrix, out-of-band fallback paths, and target RTO/RPO |

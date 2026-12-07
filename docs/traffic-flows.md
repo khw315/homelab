@@ -2,6 +2,8 @@
 
 Packet, TLS termination, and authentication walkthroughs for the four primary traffic classes in this homelab.
 
+> Interactive sequence diagram viewer (Archify): [diagrams/interactive/traffic-sequences.html](diagrams/interactive/traffic-sequences.html)
+
 ---
 
 ## 1. Tier 1 — High-Bandwidth Media Streaming (Jellyfin)

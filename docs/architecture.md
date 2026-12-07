@@ -12,6 +12,10 @@ The homelab spans three physical/virtual nodes coordinated through Cloudflare Ed
 
 ## Topology
 
+![Homelab Multi-Tier Topology](diagrams/svg/homelab-topology.svg)
+
+> Open the interactive pan/zoom Archify viewer locally: [diagrams/interactive/homelab-architecture.html](diagrams/interactive/homelab-architecture.html) · Editorial HTML: [diagrams/editorial/homelab-topology.html](diagrams/editorial/homelab-topology.html)
+
 ```mermaid
 flowchart TD
     Internet["Internet / Clients"]

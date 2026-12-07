@@ -35,6 +35,10 @@ Services are distributed across four network tiers based on bandwidth profile, C
 
 ## DNS Flow
 
+![Split Home LAN and Container DNS Flow](diagrams/svg/dns-split-flow.svg)
+
+> Editorial HTML version: [diagrams/editorial/dns-split-flow.html](diagrams/editorial/dns-split-flow.html)
+
 ```mermaid
 flowchart LR
     LAN["LAN Clients (192.168.10.0/24)"] -->|"UDP/TCP 53"| MT["MikroTik Router (192.168.10.1)"]

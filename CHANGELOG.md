@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-07
+
+### Added
+- Three showcase-validated interactive HTML diagrams built with Archify (`docs/diagrams/interactive/` + JSON specs in `docs/diagrams/specs/`): `homelab-architecture.html`, `traffic-sequences.html`, and `observability-dataflow.html`.
+- Three editorial HTML figures and embeddable standalone SVGs built with `diagram-design` (`docs/diagrams/editorial/`, `docs/diagrams/svg/`): `homelab-topology`, `dns-split-flow`, and `security-layers`.
+- Diagrams gallery (`docs/diagrams/README.md`) and embedded SVG figures across `README.md`, `docs/architecture.md`, `docs/networking.md`, and `docs/security.md`.
+
 ## [1.1.0] - 2026-12-07
 
 ### Added
@@ -31,6 +38,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Repo-native maintenance tooling (`tools/build-index.py`, `tools/verify-repo.py`, `tools/sync-from-docker.py`) and MIT `LICENSE`.
 - Automated CI workflows for `gitleaks` secret scanning (`.github/workflows/secret-scan.yml`) and YAML/shell/Markdown validation (`.github/workflows/validate.yml`).
 
-[Unreleased]: https://github.com/khw315/homelab/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/khw315/homelab/compare/v1.2.0...HEAD
+[1.2.0]: https://github.com/khw315/homelab/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/khw315/homelab/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/khw315/homelab/releases/tag/v1.0.0

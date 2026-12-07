@@ -6,6 +6,8 @@ Telemetry and operational notifications are split across lightweight, low-overhe
 
 ## Signal Routing Topology
 
+> Interactive data-flow viewer (Archify): [diagrams/interactive/observability-dataflow.html](diagrams/interactive/observability-dataflow.html)
+
 ```mermaid
 flowchart LR
     subgraph Sources["Telemetry & Event Sources"]

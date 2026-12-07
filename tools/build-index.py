@@ -58,6 +58,22 @@ def build_index() -> None:
         desc = DOC_DESCRIPTIONS.get(doc_file.name, "")
         lines.append(f"| [docs/{doc_file.name}](docs/{doc_file.name}) | {desc} |")
 
+    diagrams_dir = ROOT / "docs" / "diagrams"
+    if diagrams_dir.exists():
+        lines += [
+            "",
+            "### Diagrams — `docs/diagrams/`",
+            "",
+            "| File | Category |",
+            "|---|---|",
+        ]
+        for p in sorted(diagrams_dir.rglob("*")):
+            if p.is_file():
+                rel = p.relative_to(ROOT).as_posix()
+                parts = p.relative_to(diagrams_dir).parts
+                cat = parts[0] if len(parts) > 1 else "gallery"
+                lines.append(f"| [{rel}]({rel}) | {cat} |")
+
     lines += [
         "",
         "---",

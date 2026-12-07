@@ -40,6 +40,24 @@ Map of every file in this repository. Active stacks and archived legacy stacks a
 | [docs/smart-home.md](docs/smart-home.md) | Home Assistant, Frigate NVR, Frigate Notify, MQTT, CCTV isolation |
 | [docs/traffic-flows.md](docs/traffic-flows.md) | End-to-end Mermaid sequence diagrams for Tier 1, Tier 2, Mail, and LAN DNS |
 
+### Diagrams — `docs/diagrams/`
+
+| File | Category |
+|---|---|
+| [docs/diagrams/editorial/dns-split-flow.html](docs/diagrams/editorial/dns-split-flow.html) | editorial |
+| [docs/diagrams/editorial/homelab-topology.html](docs/diagrams/editorial/homelab-topology.html) | editorial |
+| [docs/diagrams/editorial/security-layers.html](docs/diagrams/editorial/security-layers.html) | editorial |
+| [docs/diagrams/interactive/homelab-architecture.html](docs/diagrams/interactive/homelab-architecture.html) | interactive |
+| [docs/diagrams/interactive/observability-dataflow.html](docs/diagrams/interactive/observability-dataflow.html) | interactive |
+| [docs/diagrams/interactive/traffic-sequences.html](docs/diagrams/interactive/traffic-sequences.html) | interactive |
+| [docs/diagrams/README.md](docs/diagrams/README.md) | gallery |
+| [docs/diagrams/specs/homelab-architecture.json](docs/diagrams/specs/homelab-architecture.json) | specs |
+| [docs/diagrams/specs/observability-dataflow.json](docs/diagrams/specs/observability-dataflow.json) | specs |
+| [docs/diagrams/specs/traffic-sequences.json](docs/diagrams/specs/traffic-sequences.json) | specs |
+| [docs/diagrams/svg/dns-split-flow.svg](docs/diagrams/svg/dns-split-flow.svg) | svg |
+| [docs/diagrams/svg/homelab-topology.svg](docs/diagrams/svg/homelab-topology.svg) | svg |
+| [docs/diagrams/svg/security-layers.svg](docs/diagrams/svg/security-layers.svg) | svg |
+
 ---
 
 ## Active Stacks — `stacks/`

@@ -28,6 +28,10 @@ This repository is the public, fully sanitized mirror of the live setup. Every c
 
 ## Architecture
 
+![Homelab Multi-Tier Topology](docs/diagrams/svg/homelab-topology.svg)
+
+> Interactive pan/zoom viewer: [docs/diagrams/interactive/homelab-architecture.html](docs/diagrams/interactive/homelab-architecture.html) · Full diagram gallery: [docs/diagrams/README.md](docs/diagrams/README.md)
+
 ```text
 Internet
   ├──► Cloudflare Edge (DNS, DNSSEC, Zero Trust Access, R2)
@@ -136,6 +140,7 @@ legacy/                   17 inactive / superseded home stacks + standby VPS sta
 | Document | Description |
 |---|---|
 | [Architecture](docs/architecture.md) | Nodes, hardware, storage mounts, and overall topology |
+| [Diagrams Gallery](docs/diagrams/README.md) | Interactive Archify HTML viewers and editorial SVG figures |
 | [Architecture Decisions](docs/decisions.md) | ADRs explaining key design choices and trade-offs |
 | [Traffic Flows](docs/traffic-flows.md) | End-to-end sequence diagrams for Tier 1, Tier 2, Mail, and split LAN DNS |
 | [Failure Modes](docs/failure-modes.md) | Blast-radius matrix, surviving admin paths, and RTO/RPO targets |
