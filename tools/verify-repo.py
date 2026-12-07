@@ -5,6 +5,7 @@ import re
 import shutil
 import subprocess
 import sys
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -83,15 +84,27 @@ def check_shell_scripts(errors: list[str]) -> int:
     return len(sh_files)
 
 
+def check_svg_xml(errors: list[str]) -> int:
+    svg_files = [p for p in sorted(ROOT.rglob("*.svg")) if ".git" not in p.parts]
+    for sf in svg_files:
+        try:
+            ET.fromstring(sf.read_text(encoding="utf-8"))
+        except Exception as exc:
+            errors.append(f"SVG XML error in {sf.relative_to(ROOT).as_posix()}: {exc}")
+    return len(svg_files)
+
+
 def main() -> int:
     errors: list[str] = []
     yaml_count, compose_count = check_yaml_and_compose(errors)
+    svg_count = check_svg_xml(errors)
     md_count, link_count = check_markdown_links(errors)
     sh_count = check_shell_scripts(errors)
 
     print(
         f"Validated {yaml_count} YAML files ({compose_count} Compose manifests), "
-        f"{sh_count} shell scripts, and {link_count} relative links across {md_count} Markdown files."
+        f"{svg_count} SVG files, {sh_count} shell scripts, "
+        f"and {link_count} relative links across {md_count} Markdown files."
     )
     if errors:
         for err in errors:
