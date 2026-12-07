@@ -14,7 +14,7 @@ Media streaming and automated acquisition run on the Home Server (`ubuntu-server
 
 ## Automation & P2P Pipeline
 
-- **Library & Quality Management**: [bazarr](../stacks/bazarr/) (subtitles), [lidarr](../stacks/lidarr/) (music), [profilarr](../stacks/profilarr/) (quality profiles & custom formats), [maintainerr](../stacks/maintainerr/) (automated library lifecycle), [cleanuparr](../stacks/cleanuparr/) (stalled/malware queue hygiene).
-- **Music P2P Bridge**: [slskd](../stacks/slskd/) (Soulseek client) + [soularr](../stacks/soularr/) (bridges Lidarr wanted albums to slskd).
+- **Library & Quality Management**: [bazarr](../stacks/bazarr/) (subtitles), [lidarr](../stacks/lidarr/) (`pr-plugins` with native Tubifarry slskd integration), [profilarr](../stacks/profilarr/) (quality profiles & custom formats), [maintainerr](../stacks/maintainerr/) (automated library lifecycle), [cleanuparr](../stacks/cleanuparr/) (stalled/malware queue hygiene).
+- **Music P2P**: [slskd](../stacks/slskd/) (Soulseek client routed through `gluetun` VPN) integrated directly with Lidarr (`pr-plugins`), replacing the legacy standalone [soularr](../legacy/stacks/soularr/) bridge. Navidrome scans every 15 minutes with `ND_SCANNER_PURGEMISSING=full`.
 - **Torrent & Direct Download**: [gluetun](../stacks/gluetun/) (VPN kill-switch), [cross-seed](../stacks/cross-seed/), [qbt-api](../stacks/qbt-api/), [vuetorrent-backend](../stacks/vuetorrent-backend/), [jdownloader](../stacks/jdownloader/), and [utils](../stacks/utils/) (`flaresolverr` + `speedrr` dynamic stream-aware bandwidth throttling).
 - **Cataloging**: [javinizer](../stacks/javinizer/) and [r18](../stacks/r18/) (dedicated Postgres + Redis + API).

@@ -11,9 +11,10 @@ Map of every file in this repository. Active stacks and archived legacy stacks a
 | [.gitignore](.gitignore) | Ignores rendered `.env` files, keys, and local state |
 | [.gitleaks.toml](.gitleaks.toml) | Secret-scan configuration |
 | [.github/workflows/secret-scan.yml](.github/workflows/secret-scan.yml) | Automated `gitleaks` scan on push and PR |
-| [.github/workflows/validate.yml](.github/workflows/validate.yml) | Automated YAML syntax and Markdown link validation |
+| [.github/workflows/validate.yml](.github/workflows/validate.yml) | Automated YAML, shell syntax, and Markdown link validation |
 | [CHANGELOG.md](CHANGELOG.md) | Release and change history (Keep a Changelog 1.1.0) |
 | [INDEX.md](INDEX.md) | This file |
+| [LICENSE](LICENSE) | MIT License |
 | [README.md](README.md) | Overview: architecture, networking tiers, security, service matrix, storage |
 
 ---
@@ -24,6 +25,7 @@ Map of every file in this repository. Active stacks and archived legacy stacks a
 |---|---|
 | [docs/architecture.md](docs/architecture.md) | Nodes, hardware, storage mounts, and topology |
 | [docs/data-protection.md](docs/data-protection.md) | Home Server R2 backups, VPS mail backups, restore workflows, known gaps |
+| [docs/decisions.md](docs/decisions.md) | Architecture Decision Records (ADRs) and deliberate trade-offs |
 | [docs/INDEX.md](docs/INDEX.md) | Overview of all documentation guides |
 | [docs/media-stack.md](docs/media-stack.md) | Jellyfin QuickSync, Navidrome, Seerr, Wizarr, Arr + P2P pipeline |
 | [docs/networking.md](docs/networking.md) | 4-tier routing model, WireGuard, Cloudflare Tunnels, Tailscale, DoH DNS |
@@ -78,7 +80,6 @@ Each folder contains a sanitized `compose.yaml`, optional `.env.example` (keys o
 | [seerr](stacks/seerr/) | [.env.example](stacks/seerr/.env.example), [compose.yaml](stacks/seerr/compose.yaml) |
 | [shoutrrr](stacks/shoutrrr/) | [compose.yaml](stacks/shoutrrr/compose.yaml) |
 | [slskd](stacks/slskd/) | [.env.example](stacks/slskd/.env.example), [compose.yaml](stacks/slskd/compose.yaml) |
-| [soularr](stacks/soularr/) | [.env.example](stacks/soularr/.env.example), [compose.yaml](stacks/soularr/compose.yaml), [config/config.ini](stacks/soularr/config/config.ini) |
 | [syncthing](stacks/syncthing/) | [compose.yaml](stacks/syncthing/compose.yaml) |
 | [timescale](stacks/timescale/) | [.env.example](stacks/timescale/.env.example), [compose.yaml](stacks/timescale/compose.yaml) |
 | [tracearr](stacks/tracearr/) | [.env.example](stacks/tracearr/.env.example), [compose.yaml](stacks/tracearr/compose.yaml) |
@@ -108,6 +109,7 @@ Each folder contains a sanitized `compose.yaml`, optional `.env.example` (keys o
 | [infrastructure/mail/scripts/health-watchdog.sh](infrastructure/mail/scripts/health-watchdog.sh) | MAIL |
 | [infrastructure/mail/scripts/renew-mail-certs.sh](infrastructure/mail/scripts/renew-mail-certs.sh) | MAIL |
 | [infrastructure/mail/scripts/verify-mailserver-backup.sh](infrastructure/mail/scripts/verify-mailserver-backup.sh) | MAIL |
+| [infrastructure/mail/SECURITY-POLICY.md](infrastructure/mail/SECURITY-POLICY.md) | MAIL |
 | [infrastructure/mail/unbound/unbound.conf](infrastructure/mail/unbound/unbound.conf) | MAIL |
 | [infrastructure/mikrotik/README.md](infrastructure/mikrotik/README.md) | MIKROTIK |
 | [infrastructure/mikrotik/router-config.rsc](infrastructure/mikrotik/router-config.rsc) | MIKROTIK |
@@ -128,6 +130,7 @@ Each folder contains a sanitized `compose.yaml`, optional `.env.example` (keys o
 
 | File | Area |
 |---|---|
+| [platform/github/renovate.json](platform/github/renovate.json) | github |
 | [platform/home-server/backup/.env.example](platform/home-server/backup/.env.example) | home-server |
 | [platform/home-server/backup/backup.sh](platform/home-server/backup/backup.sh) | home-server |
 | [platform/home-server/backup/restore.sh](platform/home-server/backup/restore.sh) | home-server |
@@ -151,6 +154,15 @@ Each folder contains a sanitized `compose.yaml`, optional `.env.example` (keys o
 
 ---
 
+## Repository Tooling — `tools/`
+
+| File | Description |
+|---|---|
+| [tools/build-index.py](tools/build-index.py) | Regenerate `INDEX.md` from the live repository tree |
+| [tools/verify-repo.py](tools/verify-repo.py) | Local validation of YAML syntax, shell scripts, and Markdown links |
+
+---
+
 ## Legacy — `legacy/`
 
 Inactive or superseded stacks preserved for reference. See [legacy/README.md](legacy/README.md).
@@ -171,5 +183,7 @@ Inactive or superseded stacks preserved for reference. See [legacy/README.md](le
 | [nextcloud](legacy/stacks/nextcloud/) | [compose.yaml](legacy/stacks/nextcloud/compose.yaml) |
 | [qbittorrent](legacy/stacks/qbittorrent/) | [compose.yaml](legacy/stacks/qbittorrent/compose.yaml) |
 | [recyclarr](legacy/stacks/recyclarr/) | [compose.yaml](legacy/stacks/recyclarr/compose.yaml) |
+| [soularr](legacy/stacks/soularr/) | [.env.example](legacy/stacks/soularr/.env.example), [compose.yaml](legacy/stacks/soularr/compose.yaml), [config/config.ini](legacy/stacks/soularr/config/config.ini) |
 | [speedtest](legacy/stacks/speedtest/) | [.env.example](legacy/stacks/speedtest/.env.example), [compose.yaml](legacy/stacks/speedtest/compose.yaml) |
 | [wud](legacy/stacks/wud/) | [.env.example](legacy/stacks/wud/.env.example), [compose.yaml](legacy/stacks/wud/compose.yaml) |
+| [vps/uptime-kuma](legacy/vps/uptime-kuma/) | [compose.yaml](legacy/vps/uptime-kuma/compose.yaml) |

@@ -1,8 +1,9 @@
 # Homelab Infrastructure
 
-[![Status](https://img.shields.io/badge/status-production-success?style=flat-square)](.)
-[![Stacks](https://img.shields.io/badge/active_stacks-47-blue?style=flat-square)](stacks/)
-[![Containers](https://img.shields.io/badge/containers-58-blue?style=flat-square)](stacks/)
+[![Secret Scan](https://github.com/khw315/homelab/actions/workflows/secret-scan.yml/badge.svg)](https://github.com/khw315/homelab/actions/workflows/secret-scan.yml)
+[![Validate Repository](https://github.com/khw315/homelab/actions/workflows/validate.yml/badge.svg)](https://github.com/khw315/homelab/actions/workflows/validate.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green?style=flat-square)](LICENSE)
+[![Stacks](https://img.shields.io/badge/active_stacks-46-blue?style=flat-square)](stacks/)
 [![OS](https://img.shields.io/badge/Ubuntu-26.04_LTS-E95420?style=flat-square&logo=ubuntu)](platform/home-server/)
 [![Edge](https://img.shields.io/badge/edge-Cloudflare_%2B_VPS_WireGuard-F38020?style=flat-square&logo=cloudflare)](infrastructure/cloudflare/)
 [![Router](https://img.shields.io/badge/router-MikroTik_RouterOS_7-293239?style=flat-square)](infrastructure/mikrotik/)
@@ -95,7 +96,7 @@ Details: [docs/security.md](docs/security.md).
 | Edge, DNS & Mail (VPS) | [npm](infrastructure/vps/npm/), [adguardhome](infrastructure/vps/adguardhome/), [mail](infrastructure/mail/) (docker-mailserver, Roundcube, Unbound, MTA-STS), [fail2ban](infrastructure/vps/fail2ban/), [wireguard](infrastructure/vps/wireguard/) |
 | Cloud & Gateway | [cloudflare](infrastructure/cloudflare/) (DNS, Tunnels, Access, R2), [mikrotik](infrastructure/mikrotik/) (RouterOS 7), [mikrotik-telegram-bot](stacks/mikrotik-telegram-bot/) |
 | Media & Streaming | [jellyfin](stacks/jellyfin/), [navidrome](stacks/navidrome/), [seerr](stacks/seerr/), [wizarr](stacks/wizarr/), [tracearr](stacks/tracearr/) |
-| Arr & Acquisition | [bazarr](stacks/bazarr/), [lidarr](stacks/lidarr/), [maintainerr](stacks/maintainerr/), [cleanuparr](stacks/cleanuparr/), [profilarr](stacks/profilarr/), [cross-seed](stacks/cross-seed/), [slskd](stacks/slskd/), [soularr](stacks/soularr/), [gluetun](stacks/gluetun/), [qbt-api](stacks/qbt-api/), [vuetorrent-backend](stacks/vuetorrent-backend/), [jdownloader](stacks/jdownloader/), [javinizer](stacks/javinizer/), [r18](stacks/r18/), [utils](stacks/utils/) (FlareSolverr + Speedrr) |
+| Arr & Acquisition | [bazarr](stacks/bazarr/), [lidarr](stacks/lidarr/), [maintainerr](stacks/maintainerr/), [cleanuparr](stacks/cleanuparr/), [profilarr](stacks/profilarr/), [cross-seed](stacks/cross-seed/), [slskd](stacks/slskd/), [gluetun](stacks/gluetun/), [qbt-api](stacks/qbt-api/), [vuetorrent-backend](stacks/vuetorrent-backend/), [jdownloader](stacks/jdownloader/), [javinizer](stacks/javinizer/), [r18](stacks/r18/), [utils](stacks/utils/) (FlareSolverr + Speedrr) |
 | Smart Home & NVR | [home-assistant](stacks/home-assistant/), [frigate](stacks/frigate/), [frigate-notify](stacks/frigate-notify/), [mqtt](stacks/mqtt/) |
 | Productivity & Dev | [gitea](stacks/gitea/), [vaultwarden](stacks/vaultwarden/), [documenso](stacks/documenso/), [openproject](stacks/openproject/), [memos](stacks/memos/), [bentopdf](stacks/bentopdf/), [calendarr](stacks/calendarr/), [syncthing](stacks/syncthing/), [mailer-relay](stacks/mailer-relay/) |
 | Data & Operations | [postgresql](stacks/postgresql/), [timescale](stacks/timescale/), [redis](stacks/redis/), [meilisearch](stacks/meilisearch/), [nginx](stacks/nginx/), [coredns](stacks/coredns/), [homarr](stacks/homarr/), [portainer](stacks/portainer/), [beszel](stacks/beszel/), [ntfy](stacks/ntfy/), [shoutrrr](stacks/shoutrrr/), [watchtower](stacks/watchtower/), [biznet-suite](stacks/biznet-suite/) |
@@ -120,10 +121,12 @@ infrastructure/
   cloudflare/             DNS records matrix, Home-1 & Home-2 Tunnel ingress, Zero Trust Access, R2
   mikrotik/               RouterOS 7 architecture docs and sanitized router-config.rsc
 platform/
-  home-server/            Host hardware/storage docs, R2 backup/restore scripts, Samba & systemd templates
-docs/                     Architecture, networking, security, data protection, and service guides
-legacy/                   16 inactive / superseded stacks preserved for reference
-.github/workflows/        Automated gitleaks secret scanning on push and PR
+  home-server/            Host hardware/storage docs, daemon.json, R2 backup/restore & host scripts, Samba & systemd templates
+  github/                 Reference Renovate configuration (renovate.json)
+tools/                    Repo-native INDEX.md generator and YAML/shell/link validator
+docs/                     Architecture, ADRs, networking, security, data protection, runbooks, and service guides
+legacy/                   17 inactive / superseded home stacks + standby VPS stacks preserved for reference
+.github/workflows/        Automated gitleaks secret scanning and YAML/shell/link validation on push and PR
 ```
 
 ---
@@ -133,6 +136,7 @@ legacy/                   16 inactive / superseded stacks preserved for referenc
 | Document | Description |
 |---|---|
 | [Architecture](docs/architecture.md) | Nodes, hardware, storage mounts, and overall topology |
+| [Architecture Decisions](docs/decisions.md) | ADRs explaining key design choices and trade-offs |
 | [Networking](docs/networking.md) | 4-tier routing model, WireGuard, Cloudflare Tunnels, Tailscale, and DoH DNS |
 | [Security](docs/security.md) | Defense-in-depth controls and deliberate trade-offs |
 | [Data Protection](docs/data-protection.md) | Home Server R2 backups, VPS mail backups, restore workflows, and known gaps |

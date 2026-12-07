@@ -16,12 +16,21 @@ The primary compute and storage node runs **Ubuntu 26.04.1 LTS** bare-metal on a
 
 | Service | Unit / Config | Role |
 |---|---|---|
-| **Docker Engine** | `docker.service` | Runs 49 active containers across the modular stacks |
+| **Docker Engine** | `docker.service` + [docker/daemon.json](docker/daemon.json) | Runs active containers with CoreDNS (`172.22.254.53`) primary DNS and `1.1.1.1`/`1.0.0.1` fallback |
 | **Cloudflare Tunnel (`Home-1`)** | [systemd/cloudflared.service.example](systemd/cloudflared.service.example) | Outbound tunnel exposing 23 services (16 behind Cloudflare Access) |
 | **WireGuard Client** | `wg0` (`10.60.0.2/32`) | Encrypted site-to-site link to Cloud Edge VPS for high-bandwidth NPM proxying |
 | **Tailscale** | `tailscaled.service` (`100.64.0.2`) | Private admin mesh for direct SSH and internal management UIs |
 | **Samba** | [samba/smb.conf.example](samba/smb.conf.example) | Local SMB file share (`[s3]`) |
-| **Beszel Agent** | `beszel-agent.service` | Host CPU, memory, disk, and temperature metrics |
+| **Beszel Agent** | [systemd/beszel-agent.service.example](systemd/beszel-agent.service.example) | Host CPU, memory, disk, and read-only SMART telemetry (`CAP_SYS_RAWIO`) |
+
+## Operational Host Scripts (`scripts/`)
+
+| Script(s) | Purpose |
+|---|---|
+| `vnstati-daily.sh`, `vnstati-weekly.sh`, `vnstati-monthly.sh` | Automated vnStat bandwidth graph generation and reporting |
+| `check-updates.sh` | Host package update checker and alert dispatcher |
+| `qbt-lib.sh`, `Check-HnR.sh`, `Complete-Torrent.sh`, `Toggle-Sequential.sh`, `torrent-added.sh`, `torrent-completed.sh`, `Webhook-Fallback.sh` | qBittorrent lifecycle hooks, hit-and-run checks, and Ntfy notifications |
+| `backup-configs.sh` | Lightweight local configuration snapshot helper |
 
 ## Disaster Recovery Scripts
 

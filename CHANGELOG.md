@@ -20,4 +20,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Repository validation workflow (`.github/workflows/validate.yml`) checking YAML syntax and Markdown link integrity.
 - VPS Fail2Ban custom filters (`infrastructure/vps/fail2ban/filter.d/`), Mail Unbound & MTA-STS configs (`infrastructure/mail/unbound/`, `infrastructure/mail/mta-sts/`), and Beszel Agent systemd templates.
 - Home Server Docker `daemon.json`, operational helper scripts (`platform/home-server/scripts/`), and `stacks/biznet-suite/`.
-- Native Mermaid diagrams in `docs/architecture.md` and `docs/networking.md`, plus day-2 operational runbooks (`docs/runbooks.md`).
+- Native Mermaid diagrams in `docs/architecture.md` and `docs/networking.md`, plus day-2 operational runbooks (`docs/runbooks.md`) and Architecture Decision Records (`docs/decisions.md`).
+- Sanitized English mailserver security policy (`infrastructure/mail/SECURITY-POLICY.md`) and hardened rootless `uptime-kuma` reference (`legacy/vps/uptime-kuma/`).
+- Repo-native maintenance scripts (`tools/build-index.py`, `tools/verify-repo.py`), `bash -n` shell syntax validation in CI, reference `platform/github/renovate.json`, and MIT `LICENSE`.
+
+### Changed
+- Synced `stacks/lidarr/` (`pr-plugins` with native Tubifarry slskd integration), `stacks/slskd/` (routed via `gluetun`), and `stacks/navidrome/` (`ND_SCANNER_PURGEMISSING=full` + 15m schedule); retired `soularr` to `legacy/stacks/soularr/`.
