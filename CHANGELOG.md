@@ -7,10 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-07
+
 ### Added
+- GitHub Pages live interactive diagram portal (`docs/diagrams/index.html` + `.github/workflows/pages.yml`) publishing all 4 interactive Archify viewers and 6 editorial SVG/HTML figures at `https://khw315.github.io/homelab/`.
 - Three additional `diagram-design` editorial HTML + embeddable SVG figures (`mail-architecture`, `media-pipeline`, `backup-dr-flow`) embedded in `infrastructure/mail/README.md`, `docs/media-stack.md`, and `docs/data-protection.md`.
 - Showcase-validated Archify `workflow` v2 interactive diagram for zero-to-production Home Server rebuild (`docs/diagrams/interactive/bootstrap-workflow.html`).
+- Production gotchas and verified fixes guide (`docs/lessons-learned.md`) and engineering upgrade backlog (`docs/roadmap.md`).
 - Strict XML parsing validation for all `*.svg` files in `tools/verify-repo.py` and CI.
+
+### Fixed
+- Escaped XML ampersands (`&amp;`) in standalone `.svg` exports and fixed top-right fixed toolbar overlap over guided views in interactive Archify HTML viewers.
 
 ## [1.2.0] - 2026-12-07
 
@@ -43,7 +50,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Repo-native maintenance tooling (`tools/build-index.py`, `tools/verify-repo.py`, `tools/sync-from-docker.py`) and MIT `LICENSE`.
 - Automated CI workflows for `gitleaks` secret scanning (`.github/workflows/secret-scan.yml`) and YAML/shell/Markdown validation (`.github/workflows/validate.yml`).
 
-[Unreleased]: https://github.com/khw315/homelab/compare/v1.2.0...HEAD
+[Unreleased]: https://github.com/khw315/homelab/compare/v1.3.0...HEAD
+[1.3.0]: https://github.com/khw315/homelab/compare/v1.2.0...v1.3.0
 [1.2.0]: https://github.com/khw315/homelab/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/khw315/homelab/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/khw315/homelab/releases/tag/v1.0.0

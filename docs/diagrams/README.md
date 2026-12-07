@@ -9,12 +9,14 @@ Visual diagrams for the homelab infrastructure, authored with two complementary 
 
 ## Interactive Viewers (Archify Showcase)
 
-| Diagram | Type | Interactive HTML | Source Spec |
-|---|---|---|---|
-| **Homelab Multi-Tier Architecture** | `architecture` | [interactive/homelab-architecture.html](interactive/homelab-architecture.html) | [specs/homelab-architecture.json](specs/homelab-architecture.json) |
-| **Homelab Ingress Request Sequences** | `sequence` | [interactive/traffic-sequences.html](interactive/traffic-sequences.html) | [specs/traffic-sequences.json](specs/traffic-sequences.json) |
-| **Observability & Alerting Pipeline** | `dataflow` | [interactive/observability-dataflow.html](interactive/observability-dataflow.html) | [specs/observability-dataflow.json](specs/observability-dataflow.json) |
-| **Zero-to-Production Home Server Rebuild** | `workflow` | [interactive/bootstrap-workflow.html](interactive/bootstrap-workflow.html) | [specs/bootstrap-workflow.json](specs/bootstrap-workflow.json) |
+> **Live Browser Portal (GitHub Pages)**: https://khw315.github.io/homelab/
+
+| Diagram | Type | Live Interactive Viewer | Local HTML | Source Spec |
+|---|---|---|---|---|
+| **Homelab Multi-Tier Architecture** | `architecture` | [Open Live →](https://khw315.github.io/homelab/interactive/homelab-architecture.html) | [homelab-architecture.html](interactive/homelab-architecture.html) | [homelab-architecture.json](specs/homelab-architecture.json) |
+| **Homelab Ingress Request Sequences** | `sequence` | [Open Live →](https://khw315.github.io/homelab/interactive/traffic-sequences.html) | [traffic-sequences.html](interactive/traffic-sequences.html) | [traffic-sequences.json](specs/traffic-sequences.json) |
+| **Observability & Alerting Pipeline** | `dataflow` | [Open Live →](https://khw315.github.io/homelab/interactive/observability-dataflow.html) | [observability-dataflow.html](interactive/observability-dataflow.html) | [observability-dataflow.json](specs/observability-dataflow.json) |
+| **Zero-to-Production Home Server Rebuild** | `workflow` | [Open Live →](https://khw315.github.io/homelab/interactive/bootstrap-workflow.html) | [bootstrap-workflow.html](interactive/bootstrap-workflow.html) | [bootstrap-workflow.json](specs/bootstrap-workflow.json) |
 
 ---
 

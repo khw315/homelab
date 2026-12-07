@@ -10,6 +10,7 @@ Map of every file in this repository. Active stacks and archived legacy stacks a
 |---|---|
 | [.gitignore](.gitignore) | Ignores rendered `.env` files, keys, and local state |
 | [.gitleaks.toml](.gitleaks.toml) | Secret-scan configuration |
+| [.github/workflows/pages.yml](.github/workflows/pages.yml) | Deploys interactive & editorial diagrams to GitHub Pages |
 | [.github/workflows/secret-scan.yml](.github/workflows/secret-scan.yml) | Automated `gitleaks` scan on push and PR |
 | [.github/workflows/validate.yml](.github/workflows/validate.yml) | Automated YAML, shell syntax, and Markdown link validation |
 | [CHANGELOG.md](CHANGELOG.md) | Release and change history (Keep a Changelog 1.1.0) |
@@ -30,11 +31,13 @@ Map of every file in this repository. Active stacks and archived legacy stacks a
 | [docs/decisions.md](docs/decisions.md) | Architecture Decision Records (ADRs) and deliberate trade-offs |
 | [docs/failure-modes.md](docs/failure-modes.md) | Blast-radius matrix, surviving out-of-band paths, and target RTO/RPO |
 | [docs/INDEX.md](docs/INDEX.md) | Overview of all documentation guides |
+| [docs/lessons-learned.md](docs/lessons-learned.md) | Real-world production gotchas and verified fixes |
 | [docs/media-stack.md](docs/media-stack.md) | Jellyfin QuickSync, Navidrome, Seerr, Wizarr, Arr + P2P pipeline |
 | [docs/networking.md](docs/networking.md) | 4-tier routing model, WireGuard, Cloudflare Tunnels, Tailscale, DoH DNS |
 | [docs/observability-and-alerting.md](docs/observability-and-alerting.md) | Unified Beszel, Ntfy, Telegram, Frigate Notify, and watchdog alert topology |
 | [docs/ports-and-routes.md](docs/ports-and-routes.md) | Master table of internal ports, exposure tiers, sanitized routes, and CF Access |
 | [docs/productivity-services.md](docs/productivity-services.md) | Gitea, Vaultwarden, Documenso, OpenProject, Memos, BentoPDF, Syncthing |
+| [docs/roadmap.md](docs/roadmap.md) | Near-term and long-term infrastructure upgrade backlog |
 | [docs/runbooks.md](docs/runbooks.md) | Day-2 operational runbooks: adding services, secret rotation, DR drills, repo sync |
 | [docs/security.md](docs/security.md) | Defense-in-depth controls and deliberate trade-offs |
 | [docs/smart-home.md](docs/smart-home.md) | Home Assistant, Frigate NVR, Frigate Notify, MQTT, CCTV isolation |
@@ -50,6 +53,7 @@ Map of every file in this repository. Active stacks and archived legacy stacks a
 | [docs/diagrams/editorial/mail-architecture.html](docs/diagrams/editorial/mail-architecture.html) | editorial |
 | [docs/diagrams/editorial/media-pipeline.html](docs/diagrams/editorial/media-pipeline.html) | editorial |
 | [docs/diagrams/editorial/security-layers.html](docs/diagrams/editorial/security-layers.html) | editorial |
+| [docs/diagrams/index.html](docs/diagrams/index.html) | gallery |
 | [docs/diagrams/interactive/bootstrap-workflow.html](docs/diagrams/interactive/bootstrap-workflow.html) | interactive |
 | [docs/diagrams/interactive/homelab-architecture.html](docs/diagrams/interactive/homelab-architecture.html) | interactive |
 | [docs/diagrams/interactive/observability-dataflow.html](docs/diagrams/interactive/observability-dataflow.html) | interactive |

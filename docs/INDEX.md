@@ -17,6 +17,8 @@
 | [data-protection.md](data-protection.md) | Home Server R2 backups, VPS mailserver backups, restore workflows, and known gaps |
 | [bootstrap-guide.md](bootstrap-guide.md) | Ordered zero-to-production cold-start rebuild guide for Home Server and VPS |
 | [runbooks.md](runbooks.md) | Day-2 operational runbooks: adding services, secret rotation, DR drills, repo sync |
+| [lessons-learned.md](lessons-learned.md) | Real-world production gotchas and verified fixes |
+| [roadmap.md](roadmap.md) | Near-term and long-term infrastructure upgrade backlog |
 
 ## Edge & Network Infrastructure
 

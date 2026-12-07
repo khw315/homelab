@@ -30,7 +30,7 @@ This repository is the public, fully sanitized mirror of the live setup. Every c
 
 ![Homelab Multi-Tier Topology](docs/diagrams/svg/homelab-topology.svg)
 
-> Interactive pan/zoom viewer: [docs/diagrams/interactive/homelab-architecture.html](docs/diagrams/interactive/homelab-architecture.html) · Full diagram gallery: [docs/diagrams/README.md](docs/diagrams/README.md)
+> **Live Interactive Diagrams Portal**: [khw315.github.io/homelab](https://khw315.github.io/homelab/) · Local gallery: [docs/diagrams/README.md](docs/diagrams/README.md)
 
 ```text
 Internet
@@ -152,6 +152,8 @@ legacy/                   17 inactive / superseded home stacks + standby VPS sta
 | [Data Protection](docs/data-protection.md) | Home Server R2 backups, VPS mail backups, restore workflows, and known gaps |
 | [Bootstrap Guide](docs/bootstrap-guide.md) | Zero-to-production cold-start rebuild guide for Home Server and VPS |
 | [Operational Runbooks](docs/runbooks.md) | Adding services, secret rotation, PostgreSQL R2 DR drills, and repo sync |
+| [Lessons Learned](docs/lessons-learned.md) | Real-world production gotchas (`DOCKER-USER` Fail2Ban, POSIX ACLs, ClamAV on 2G VPS) |
+| [Roadmap](docs/roadmap.md) | Planned near-term and long-term infrastructure upgrades |
 | [Cloud Edge VPS](infrastructure/vps/README.md) | NPM, AdGuard Home, Fail2Ban, WireGuard hub |
 | [Mail Infrastructure](infrastructure/mail/README.md) | Docker Mailserver, Roundcube, DANE/DKIM/DMARC/MTA-STS, operational scripts |
 | [Cloudflare Edge](infrastructure/cloudflare/README.md) | DNS, Tunnels, Zero Trust Access, R2 |
