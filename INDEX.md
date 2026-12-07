@@ -24,16 +24,21 @@ Map of every file in this repository. Active stacks and archived legacy stacks a
 | File | Description |
 |---|---|
 | [docs/architecture.md](docs/architecture.md) | Nodes, hardware, storage mounts, and topology |
+| [docs/bootstrap-guide.md](docs/bootstrap-guide.md) | Zero-to-production cold-start rebuild guide for Home Server and VPS |
+| [docs/capacity-and-resources.md](docs/capacity-and-resources.md) | RAM, CPU, PID, and storage resource budgeting across 11 GiB and 2 GiB hosts |
 | [docs/data-protection.md](docs/data-protection.md) | Home Server R2 backups, VPS mail backups, restore workflows, known gaps |
 | [docs/decisions.md](docs/decisions.md) | Architecture Decision Records (ADRs) and deliberate trade-offs |
+| [docs/failure-modes.md](docs/failure-modes.md) | Blast-radius matrix, surviving out-of-band paths, and target RTO/RPO |
 | [docs/INDEX.md](docs/INDEX.md) | Overview of all documentation guides |
 | [docs/media-stack.md](docs/media-stack.md) | Jellyfin QuickSync, Navidrome, Seerr, Wizarr, Arr + P2P pipeline |
 | [docs/networking.md](docs/networking.md) | 4-tier routing model, WireGuard, Cloudflare Tunnels, Tailscale, DoH DNS |
+| [docs/observability-and-alerting.md](docs/observability-and-alerting.md) | Unified Beszel, Ntfy, Telegram, Frigate Notify, and watchdog alert topology |
 | [docs/ports-and-routes.md](docs/ports-and-routes.md) | Master table of internal ports, exposure tiers, sanitized routes, and CF Access |
 | [docs/productivity-services.md](docs/productivity-services.md) | Gitea, Vaultwarden, Documenso, OpenProject, Memos, BentoPDF, Syncthing |
 | [docs/runbooks.md](docs/runbooks.md) | Day-2 operational runbooks: adding services, secret rotation, DR drills, repo sync |
 | [docs/security.md](docs/security.md) | Defense-in-depth controls and deliberate trade-offs |
 | [docs/smart-home.md](docs/smart-home.md) | Home Assistant, Frigate NVR, Frigate Notify, MQTT, CCTV isolation |
+| [docs/traffic-flows.md](docs/traffic-flows.md) | End-to-end Mermaid sequence diagrams for Tier 1, Tier 2, Mail, and LAN DNS |
 
 ---
 

@@ -6,10 +6,15 @@
 |---|---|
 | [architecture.md](architecture.md) | Nodes, hardware, storage mounts, Docker stacks, and end-to-end topology |
 | [decisions.md](decisions.md) | Architecture Decision Records (ADRs) explaining key design trade-offs |
+| [traffic-flows.md](traffic-flows.md) | End-to-end Mermaid sequence diagrams for Tier 1, Tier 2, Mail, and split LAN DNS |
+| [failure-modes.md](failure-modes.md) | Blast-radius matrix, out-of-band fallback paths, and target RTO/RPO |
 | [networking.md](networking.md) | 4-tier ingress/egress routing, WireGuard, Cloudflare Tunnels, Tailscale, and DoH DNS |
 | [ports-and-routes.md](ports-and-routes.md) | Master table of every service's port, exposure tier, sanitized route, and Access policy |
 | [security.md](security.md) | Defense-in-depth layers, Zero Trust Access, Fail2Ban, MikroTik firewall, and deliberate trade-offs |
+| [observability-and-alerting.md](observability-and-alerting.md) | Unified Beszel, Ntfy, Telegram, Frigate Notify, and watchdog alert architecture |
+| [capacity-and-resources.md](capacity-and-resources.md) | Memory, CPU, PID, and swap budgeting across the 11 GiB Home Server and 2 GiB VPS |
 | [data-protection.md](data-protection.md) | Home Server R2 backups, VPS mailserver backups, restore workflows, and known gaps |
+| [bootstrap-guide.md](bootstrap-guide.md) | Ordered zero-to-production cold-start rebuild guide for Home Server and VPS |
 | [runbooks.md](runbooks.md) | Day-2 operational runbooks: adding services, secret rotation, DR drills, repo sync |
 
 ## Edge & Network Infrastructure

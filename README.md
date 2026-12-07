@@ -137,10 +137,15 @@ legacy/                   17 inactive / superseded home stacks + standby VPS sta
 |---|---|
 | [Architecture](docs/architecture.md) | Nodes, hardware, storage mounts, and overall topology |
 | [Architecture Decisions](docs/decisions.md) | ADRs explaining key design choices and trade-offs |
+| [Traffic Flows](docs/traffic-flows.md) | End-to-end sequence diagrams for Tier 1, Tier 2, Mail, and split LAN DNS |
+| [Failure Modes](docs/failure-modes.md) | Blast-radius matrix, surviving admin paths, and RTO/RPO targets |
 | [Networking](docs/networking.md) | 4-tier routing model, WireGuard, Cloudflare Tunnels, Tailscale, and DoH DNS |
 | [Ports & Routes](docs/ports-and-routes.md) | Master table of every service's port, tier, sanitized route, and Access status |
 | [Security](docs/security.md) | Defense-in-depth controls and deliberate trade-offs |
+| [Observability & Alerting](docs/observability-and-alerting.md) | Beszel, Ntfy, Telegram, Frigate Notify, and watchdog alert routing |
+| [Capacity & Resources](docs/capacity-and-resources.md) | Memory, CPU, PID, and swap budgets across 11 GiB and 2 GiB hosts |
 | [Data Protection](docs/data-protection.md) | Home Server R2 backups, VPS mail backups, restore workflows, and known gaps |
+| [Bootstrap Guide](docs/bootstrap-guide.md) | Zero-to-production cold-start rebuild guide for Home Server and VPS |
 | [Operational Runbooks](docs/runbooks.md) | Adding services, secret rotation, PostgreSQL R2 DR drills, and repo sync |
 | [Cloud Edge VPS](infrastructure/vps/README.md) | NPM, AdGuard Home, Fail2Ban, WireGuard hub |
 | [Mail Infrastructure](infrastructure/mail/README.md) | Docker Mailserver, Roundcube, DANE/DKIM/DMARC/MTA-STS, operational scripts |

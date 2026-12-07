@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-07
+
+### Added
+- End-to-end Mermaid sequence diagrams for Tier 1 media streaming, Tier 2 Zero Trust Access, inbound DANE/MTA-STS email, and split LAN DNS (`docs/traffic-flows.md`).
+- Blast-radius and graceful-degradation matrix with out-of-band admin fallback paths and RTO/RPO targets (`docs/failure-modes.md`).
+- Unified observability and alerting architecture diagram and signal inventory (`docs/observability-and-alerting.md`).
+- Zero-to-production bare-metal Home Server and Cloud Edge VPS cold-start rebuild guide (`docs/bootstrap-guide.md`).
+- Host capacity and container resource budget analysis (`docs/capacity-and-resources.md`).
+- Docker Compose structural validation in `tools/verify-repo.py` and `shellcheck --severity=error` linting in `.github/workflows/validate.yml`.
+
 ## [1.0.0] - 2026-12-07
 
 ### Added
@@ -21,5 +31,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Repo-native maintenance tooling (`tools/build-index.py`, `tools/verify-repo.py`, `tools/sync-from-docker.py`) and MIT `LICENSE`.
 - Automated CI workflows for `gitleaks` secret scanning (`.github/workflows/secret-scan.yml`) and YAML/shell/Markdown validation (`.github/workflows/validate.yml`).
 
-[Unreleased]: https://github.com/khw315/homelab/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/khw315/homelab/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/khw315/homelab/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/khw315/homelab/releases/tag/v1.0.0
