@@ -4,6 +4,10 @@ Self-hosted email stack running on the Cloud Edge VPS (`vps-edge`) using [`docke
 
 ## Components
 
+![Self-Hosted Mailserver Architecture](../../docs/diagrams/svg/mail-architecture.svg)
+
+> Editorial HTML version: [docs/diagrams/editorial/mail-architecture.html](../../docs/diagrams/editorial/mail-architecture.html)
+
 | Service | Image | Exposed Ports | Role |
 |---|---|---|---|
 | **mailserver** | `ghcr.io/docker-mailserver/docker-mailserver:17.0.0` | `25`, `465`, `587`, `993`, `127.0.0.1:11334` | SMTP, SMTPS, Submission, IMAPS, Rspamd |

@@ -44,18 +44,26 @@ Map of every file in this repository. Active stacks and archived legacy stacks a
 
 | File | Category |
 |---|---|
+| [docs/diagrams/editorial/backup-dr-flow.html](docs/diagrams/editorial/backup-dr-flow.html) | editorial |
 | [docs/diagrams/editorial/dns-split-flow.html](docs/diagrams/editorial/dns-split-flow.html) | editorial |
 | [docs/diagrams/editorial/homelab-topology.html](docs/diagrams/editorial/homelab-topology.html) | editorial |
+| [docs/diagrams/editorial/mail-architecture.html](docs/diagrams/editorial/mail-architecture.html) | editorial |
+| [docs/diagrams/editorial/media-pipeline.html](docs/diagrams/editorial/media-pipeline.html) | editorial |
 | [docs/diagrams/editorial/security-layers.html](docs/diagrams/editorial/security-layers.html) | editorial |
+| [docs/diagrams/interactive/bootstrap-workflow.html](docs/diagrams/interactive/bootstrap-workflow.html) | interactive |
 | [docs/diagrams/interactive/homelab-architecture.html](docs/diagrams/interactive/homelab-architecture.html) | interactive |
 | [docs/diagrams/interactive/observability-dataflow.html](docs/diagrams/interactive/observability-dataflow.html) | interactive |
 | [docs/diagrams/interactive/traffic-sequences.html](docs/diagrams/interactive/traffic-sequences.html) | interactive |
 | [docs/diagrams/README.md](docs/diagrams/README.md) | gallery |
+| [docs/diagrams/specs/bootstrap-workflow.json](docs/diagrams/specs/bootstrap-workflow.json) | specs |
 | [docs/diagrams/specs/homelab-architecture.json](docs/diagrams/specs/homelab-architecture.json) | specs |
 | [docs/diagrams/specs/observability-dataflow.json](docs/diagrams/specs/observability-dataflow.json) | specs |
 | [docs/diagrams/specs/traffic-sequences.json](docs/diagrams/specs/traffic-sequences.json) | specs |
+| [docs/diagrams/svg/backup-dr-flow.svg](docs/diagrams/svg/backup-dr-flow.svg) | svg |
 | [docs/diagrams/svg/dns-split-flow.svg](docs/diagrams/svg/dns-split-flow.svg) | svg |
 | [docs/diagrams/svg/homelab-topology.svg](docs/diagrams/svg/homelab-topology.svg) | svg |
+| [docs/diagrams/svg/mail-architecture.svg](docs/diagrams/svg/mail-architecture.svg) | svg |
+| [docs/diagrams/svg/media-pipeline.svg](docs/diagrams/svg/media-pipeline.svg) | svg |
 | [docs/diagrams/svg/security-layers.svg](docs/diagrams/svg/security-layers.svg) | svg |
 
 ---

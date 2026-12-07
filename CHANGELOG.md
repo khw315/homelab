@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- Three additional `diagram-design` editorial HTML + embeddable SVG figures (`mail-architecture`, `media-pipeline`, `backup-dr-flow`) embedded in `infrastructure/mail/README.md`, `docs/media-stack.md`, and `docs/data-protection.md`.
+- Showcase-validated Archify `workflow` v2 interactive diagram for zero-to-production Home Server rebuild (`docs/diagrams/interactive/bootstrap-workflow.html`).
+- Strict XML parsing validation for all `*.svg` files in `tools/verify-repo.py` and CI.
+
 ## [1.2.0] - 2026-12-07
 
 ### Added

@@ -2,6 +2,8 @@
 
 Ordered *cold-start* rebuild procedures for recovering either the **Home Server** or **Cloud Edge VPS** from scratch.
 
+> Interactive workflow viewer (Archify): [diagrams/interactive/bootstrap-workflow.html](diagrams/interactive/bootstrap-workflow.html)
+
 ---
 
 ## Part A: Home Server (`ubuntu-server`) Rebuild

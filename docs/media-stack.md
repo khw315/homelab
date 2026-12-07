@@ -4,6 +4,10 @@ Media streaming and automated acquisition run on the Home Server (`ubuntu-server
 
 ## Streaming & Discovery
 
+![Media Request and VPN Acquisition Pipeline](diagrams/svg/media-pipeline.svg)
+
+> Editorial HTML version: [diagrams/editorial/media-pipeline.html](diagrams/editorial/media-pipeline.html)
+
 | Service | Stack | Exposure | Notes |
 |---|---|---|---|
 | **Jellyfin** | [stacks/jellyfin/](../stacks/jellyfin/) | Tier 1 (VPS + WG) | Hardware-accelerated transcoding via `/dev/dri` (Intel HD Graphics 630) |

@@ -4,6 +4,10 @@ Critical state is backed up across two independent automated pipelines: the **Ho
 
 ## Home Server Backups (`platform/home-server/backup/`)
 
+![Backup and Disaster Recovery Pipeline](diagrams/svg/backup-dr-flow.svg)
+
+> Editorial HTML version: [diagrams/editorial/backup-dr-flow.html](diagrams/editorial/backup-dr-flow.html)
+
 Managed by [`backup.sh`](../platform/home-server/backup/backup.sh) and [`restore.sh`](../platform/home-server/backup/restore.sh):
 
 | Component | Scope | Destination | Retention |
