@@ -1,0 +1,15 @@
+type: http
+name: http_default
+log_level: info
+
+format: |
+  {
+    "chat_id": "<TELEGRAM_CHAT_ID>",
+    "parse_mode": "HTML",
+    "text": "{{range .}}CrowdSec Alert\n• IP: <code>{{.Source.IP}}</code>{{if .Source.Cn}} ({{.Source.Cn}}){{end}}\n• Scenario: <code>{{.Scenario}}</code>\n• Machine: <code>{{.MachineID}}</code>\n• Action: {{range .Decisions}}<code>{{.Type}}</code> ({{.Duration}}){{end}}\n• CTI: https://app.crowdsec.net/cti/{{.Source.IP}}\n{{end}}"
+  }
+
+url: https://api.telegram.org/bot<TELEGRAM_BOT_TOKEN>/sendMessage
+method: POST
+headers:
+  Content-Type: application/json

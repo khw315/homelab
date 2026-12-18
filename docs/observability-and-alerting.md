@@ -53,3 +53,9 @@ flowchart LR
 | **Bandwidth Reports** | `platform/home-server/scripts/vnstati-*.sh` | Telegram Bot | Daily / Weekly / Monthly |
 | **Mail Stack Health** | `infrastructure/mail/scripts/health-watchdog.sh` | Telegram / Logs | Periodic health checks |
 | **Container Updates** | `stacks/watchtower/` | Logs / Notifications | Scheduled checks |
+
+## Security & Host Audit Alerting
+
+- **CrowdSec Alerting (Telegram)**: Central LAPI on `vps-edge` uses the `http_default` notification plugin (`infrastructure/vps/crowdsec/notifications/http.yaml.example`) to push real-time ban alerts (IP, country, scenario, source node, duration, CTI link) from all three nodes to Telegram.
+- **SSH Login Notifications (Telegram)**: All three Linux nodes invoke `/usr/local/sbin/ssh-telegram-notify.sh` asynchronously via `/etc/pam.d/sshd` (`pam_exec`) on `open_session`.
+- **Kernel Auditing & Compliance**: `auditd` logs interactive/root command executions (`ssh_commands`, `root_commands`) and sensitive config changes; `lynis` (`lynis.timer`) tracks host hardening posture across `vps-edge` (`71`), `vps-secondary` (`70`), and `home-server` (`65`).

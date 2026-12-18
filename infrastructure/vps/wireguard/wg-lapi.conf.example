@@ -1,0 +1,12 @@
+# Split-tunnel WireGuard client on vps-secondary (10.60.0.7/24)
+# Routes ONLY the WireGuard hub subnet (10.60.0.0/24) so public SSH & local wg0 stay intact.
+[Interface]
+PrivateKey = <VPS_SECONDARY_WG_PRIVATE_KEY>
+Address = 10.60.0.7/24
+
+[Peer]
+PublicKey = <VPS_EDGE_WG_PUBLIC_KEY>
+PresharedKey = <VPS_SECONDARY_WG_PRESHARED_KEY>
+Endpoint = wg.example.com:51820
+AllowedIPs = 10.60.0.0/24
+PersistentKeepalive = 25

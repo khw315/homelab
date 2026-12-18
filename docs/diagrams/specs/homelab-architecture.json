@@ -22,7 +22,7 @@
         "id": "mail-and-dns",
         "label": "Mail and encrypted DNS",
         "focus": ["mikrotik", "vps-adguard", "vps-mail"],
-        "note": "Router DNS forwards over verified DoH to VPS AdGuard Home; mail runs on the VPS with DANE and MTA-STS."
+        "note": "Central CrowdSec LAPI (:8085 via WG) protects VPS 1, Home Server, and VPS 2; mail runs on the VPS with DANE and MTA-STS."
       },
       {
         "id": "disaster-recovery",
@@ -36,10 +36,10 @@
     { "id": "clients", "type": "external", "label": "Clients", "sublabel": "Web / Mobile / MUA", "pos": [40, 260], "size": [130, 64] },
     { "id": "cf-access", "type": "security", "label": "Cloudflare Access", "sublabel": "19 Admin Apps", "brand": "cloudflare", "tag": "Zero Trust", "pos": [260, 100], "size": [150, 64] },
     { "id": "cf-tunnel", "type": "cloud", "label": "CF Tunnels", "sublabel": "Home-1 / Home-2", "brand": "cloudflare", "pos": [500, 100], "size": [150, 64] },
-    { "id": "vps-npm", "type": "backend", "label": "VPS Edge (NPM)", "sublabel": "198.51.100.10 :443", "tag": "Fail2Ban", "pos": [260, 260], "size": [150, 64] },
+    { "id": "vps-npm", "type": "backend", "label": "VPS Edge (NPM)", "sublabel": "198.51.100.10 :443", "tag": "CrowdSec", "pos": [260, 260], "size": [150, 64] },
     { "id": "wg-tunnel", "type": "security", "label": "WireGuard Hub", "sublabel": "10.60.0.0/24 :51820", "pos": [500, 260], "size": [150, 64] },
     { "id": "vps-mail", "type": "backend", "label": "Mail Stack", "sublabel": "DMS + Roundcube", "tag": "DANE / STS", "pos": [260, 420], "size": [150, 64] },
-    { "id": "vps-adguard", "type": "security", "label": "AdGuard Home", "sublabel": "DoT :853 / DoH", "pos": [500, 420], "size": [150, 64] },
+    { "id": "vps-adguard", "type": "security", "label": "CrowdSec LAPI", "sublabel": "3-Node IPS (:8085 WG)", "pos": [500, 420], "size": [150, 64] },
     { "id": "docker-host", "type": "backend", "label": "Home Server", "sublabel": "46 Docker Stacks", "brand": "docker", "tag": "Ubuntu 26.04", "pos": [760, 180], "size": [150, 64] },
     { "id": "mikrotik", "type": "security", "label": "MikroTik Router", "sublabel": "RouterOS 7 / BTH", "tag": "Zero Open Ports", "pos": [760, 420], "size": [150, 64] },
     { "id": "postgres", "type": "database", "label": "Data Layer", "sublabel": "PG16 / Redis / NVMe", "pos": [1000, 180], "size": [150, 64] },
@@ -76,7 +76,7 @@
       "title": "Edge Identity & Hardening",
       "items": [
         "19 admin and Arr UIs gated by Cloudflare Zero Trust Access",
-        "VPS Fail2Ban bans scanners directly in DOCKER-USER"
+        "3-node CrowdSec IPS drops threats in nftables (input + forward) across VPS 1, Home Server & VPS 2"
       ]
     },
     {

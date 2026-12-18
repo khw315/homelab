@@ -29,3 +29,5 @@ This directory preserves Docker Compose stacks that were previously deployed or 
 | Stack | Original Role | Status |
 |---|---|---|
 | [uptime-kuma](vps/uptime-kuma/) | Hardened rootless uptime monitor (`cap_drop: ALL`, loopback-only `:3001`) | Inactive / standby on VPS |
+| [adguardhome](vps/adguardhome/) | Self-hosted DoT (`:853`) / DoH & WireGuard DNS resolver (`127.0.0.1:3000`) | Decommissioned (taken down Dec 2026) |
+| [fail2ban](vps/fail2ban/) | Host daemon banning NPM & SSH scanners in `DOCKER-USER` | Replaced by CrowdSec Multi-Server (`v1.8.3`) |

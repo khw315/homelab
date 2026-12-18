@@ -1,0 +1,7 @@
+filenames:
+  - /home/<USER>/npm/data/logs/proxy-host-*_access.log
+  - /home/<USER>/npm/data/logs/proxy-host-*_error.log
+  - /home/<USER>/npm/data/logs/default-host_access.log
+  - /home/<USER>/npm/data/logs/fallback_http_access.log
+labels:
+  type: nginx-proxy-manager

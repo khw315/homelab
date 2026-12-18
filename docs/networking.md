@@ -7,8 +7,8 @@ Services are distributed across four network tiers based on bandwidth profile, C
 **Purpose:** Public-facing, high-bandwidth services and protocols that require direct TCP/TLS termination without Cloudflare CDN proxying.
 
 - **Transport**: Public DNS (`A` records, DNS-only) resolves to `198.51.100.10` (Cloud Edge VPS). Nginx Proxy Manager terminates TLS with Let's Encrypt certificates and proxies over the encrypted WireGuard tunnel (`10.60.0.1` ↔ `10.60.0.2`) to the Home Server.
-- **Services**: Jellyfin, Navidrome, Gitea, Roundcube Webmail, MTA-STS, and AdGuard Home DoH.
-- **Direct VPS Protocols**: SMTP/SMTPS/Submission/IMAPS (`25/465/587/993`), DNS-over-TLS (`853`), and WireGuard (`51820/udp`).
+- **Services**: Jellyfin, Navidrome, Gitea, Roundcube Webmail, and MTA-STS.
+- **Direct VPS Protocols**: SMTP/SMTPS/Submission/IMAPS (`25/465/587/993`), WireGuard (`51820/udp`), and hardened randomized SSH.
 
 ## Tier 2: Cloudflare Tunnels + Zero Trust Access
 
@@ -23,7 +23,7 @@ Services are distributed across four network tiers based on bandwidth profile, C
 
 - **Tailscale (`100.64.0.2`)**: Private overlay mesh to the Home Server for SSH (port `222`), Frigate NVR, Home Assistant, Syncthing, and JDownloader 2.
 - **MikroTik Back-to-Home (`10.99.0.0/24`)**: Native WireGuard VPN on the router providing direct LAN access (`192.168.10.0/24`), Winbox, and router SSH even if the Home Server is offline.
-- **VPS WireGuard Hub (`10.60.0.0/24`)**: Connects the Home Server and roaming clients to internal AdGuard Home DNS (`10.60.0.1:53`).
+- **VPS WireGuard Hub (`10.60.0.0/24`)**: Connects the Home Server (`10.60.0.2`), Secondary VPS (`10.60.0.7` via `wg-lapi`), and roaming clients to internal services including CrowdSec Central LAPI (`10.60.0.1:8085`).
 
 ## Tier 0: Internal Docker Bridge (`homelab`)
 

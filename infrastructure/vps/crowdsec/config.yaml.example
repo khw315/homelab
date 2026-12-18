@@ -1,0 +1,14 @@
+# Excerpt of /etc/crowdsec/config.yaml on Central LAPI (vps-edge)
+# Note: On Agent nodes (home-server, vps-secondary), set api.server.enable: false
+api:
+  client:
+    insecure_skip_verify: false
+    credentials_path: /etc/crowdsec/local_api_credentials.yaml
+  server:
+    enable: true
+    log_level: info
+    listen_uri: 0.0.0.0:8085
+    profiles_path: /etc/crowdsec/profiles.yaml
+    console_path: /etc/crowdsec/console.yaml
+    online_client:
+      credentials_path: /etc/crowdsec/online_api_credentials.yaml

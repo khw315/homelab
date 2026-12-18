@@ -8,7 +8,7 @@
 [![Edge](https://img.shields.io/badge/edge-Cloudflare_%2B_VPS_WireGuard-F38020?style=flat-square&logo=cloudflare)](infrastructure/cloudflare/)
 [![Router](https://img.shields.io/badge/router-MikroTik_RouterOS_7-293239?style=flat-square)](infrastructure/mikrotik/)
 
-A self-hosted home and edge infrastructure spanning a bare-metal **Ubuntu 26.04 LTS Home Server** (46 active Docker Compose stacks / 49 containers), a **Cloud Edge VPS** (Nginx Proxy Manager, self-hosted Mail Stack, AdGuard Home DoT/DoH, WireGuard hub, Fail2Ban — 9 containers), **Cloudflare** (DNS, 2 Tunnels, 19 Zero Trust Access apps, R2 backups), and a **MikroTik RouterOS 7** gateway with zero inbound port forwarding.
+A self-hosted home and edge infrastructure spanning a bare-metal **Ubuntu 26.04 LTS Home Server** (46 active Docker Compose stacks / 49 containers), a **Cloud Edge VPS** (Nginx Proxy Manager, self-hosted Mail Stack, WireGuard hub, CrowdSec Central LAPI — 8 containers), a **Secondary VPS** (`vps-secondary`, WireGuard + CrowdSec Agent), **Cloudflare** (DNS, 2 Tunnels, 19 Zero Trust Access apps, R2 backups), and a **MikroTik RouterOS 7** gateway with zero inbound port forwarding.
 
 This repository is the public, fully sanitized mirror of the live setup. Every compose file, config template, RouterOS reference, and operational script is derived from production with real domains, public IPs, tunnel IDs, credentials, and personal identifiers replaced by placeholders (`example.com`, `example.org`, `198.51.100.10`, `${VAR}`). Secrets are never stored in git and are guarded by [`.gitleaks.toml`](.gitleaks.toml) and CI.
 
@@ -36,14 +36,13 @@ This repository is the public, fully sanitized mirror of the live setup. Every c
 Internet
   ├──► Cloudflare Edge (DNS, DNSSEC, Zero Trust Access, R2)
   │      ├── Tunnel Home-1 (outbound) ──► Home Server (23 routes; 16 behind Access)
-  │      └── Tunnel Home-2 (outbound) ──► Cloud Edge VPS (NPM, AdGuard, Rspamd UIs)
+  │      └── Tunnel Home-2 (outbound) ──► Cloud Edge VPS (NPM, Rspamd UIs)
   │
   └──► Cloud Edge VPS (Ubuntu 26.04 LTS, 198.51.100.10)
          ├─ WireGuard Hub (10.60.0.1/24)     encrypted backhaul to Home Server
          ├─ Nginx Proxy Manager (80/443)     high-bandwidth HTTPS reverse proxy
          ├─ Mail Stack                       docker-mailserver + Unbound + MTA-STS + Roundcube
-         ├─ AdGuard Home (DoT 853 / DoH)     encrypted DNS for home router & WG peers
-         └─ Fail2Ban (DOCKER-USER + SSH)     automated scanner & abuse blocking
+         └─ CrowdSec Central LAPI (:8085)    3-node IPS (VPS 1 + Home Server + VPS 2) via WG
 
 Home Network (192.168.10.0/24)
   ├─ MikroTik RouterOS 7 (192.168.10.1)      PPPoE WAN, default-drop firewall, DoH, BTH VPN, zero open ports
@@ -57,7 +56,7 @@ Home Network (192.168.10.0/24)
 
 - **Zero inbound ports at home.** Public traffic reaches the home server exclusively through outbound Cloudflare Tunnels or the outbound WireGuard tunnel to the Cloud Edge VPS.
 - **Bandwidth-aware routing.** High-bandwidth video/audio streaming and Git clones route over the VPS + WireGuard (bypassing Cloudflare proxy); low-bandwidth web apps and admin UIs route through Cloudflare Tunnels + Zero Trust Access.
-- **Localhost-only VPS admin UIs.** NPM (`:81`), AdGuard Home (`:3000`), and Rspamd (`:11334`) bind strictly to `127.0.0.1` and are exposed only via Tunnel `Home-2` behind Cloudflare Access.
+- **Localhost-only VPS admin UIs.** NPM (`:81`), Roundcube (`:8080`), and Rspamd (`:11334`) bind strictly to `127.0.0.1` (NPM & Rspamd exposed only via Tunnel `Home-2` behind Cloudflare Access); CrowdSec LAPI (`:8085`) is restricted to `lo` and WireGuard `wg0`.
 
 Details: [docs/architecture.md](docs/architecture.md).
 
@@ -80,10 +79,10 @@ Details: [docs/networking.md](docs/networking.md).
 
 ```text
 Edge          Cloudflare Zero Trust Access (24h sessions) in front of 19 admin & Arr UIs;
-              Fail2Ban on VPS banning HTTP scanners directly in the DOCKER-USER chain + SSH
+              3-node CrowdSec IPS (nftables input+forward), UFW, auditd, Lynis, SSH PAM Telegram alerts
 Gateway       MikroTik RouterOS 7 default-drop input/forward firewall, zero inbound port forwards,
               RouterOS API/WWW restricted strictly to 192.168.10.2/32, SSH/Winbox LAN+VPN only
-DNS & Mail    DoH/DoT via self-hosted AdGuard Home; SPF (-all), RSA+Ed25519 DKIM, DMARC reject,
+Mail & Auth   Self-hosted docker-mailserver + Roundcube; SPF (-all), RSA+Ed25519 DKIM, DMARC reject,
               DANE TLSA (2 1 1 + 3 1 1), MTA-STS, TLS-RPT, local DNSSEC Unbound, Rspamd
 Containers    Downloaders isolated behind Gluetun VPN; rootless Gitea; key-only SSH (port 222)
 Repository    Full public sanitization, .env.example templates, .gitleaks.toml + GitHub Actions secret scan
@@ -97,7 +96,7 @@ Details: [docs/security.md](docs/security.md).
 
 | Area | Stacks / Infrastructure |
 |---|---|
-| Edge, DNS & Mail (VPS) | [npm](infrastructure/vps/npm/), [adguardhome](infrastructure/vps/adguardhome/), [mail](infrastructure/mail/) (docker-mailserver, Roundcube, Unbound, MTA-STS), [fail2ban](infrastructure/vps/fail2ban/), [wireguard](infrastructure/vps/wireguard/) |
+| Edge, IPS & Mail (VPS) | [npm](infrastructure/vps/npm/), [crowdsec](infrastructure/vps/crowdsec/) (3-node LAPI + nftables bouncers), [hardening](infrastructure/vps/hardening/) (SSH, UFW, sysctl, auditd, Telegram), [mail](infrastructure/mail/) (docker-mailserver, Roundcube, Unbound, MTA-STS), [wireguard](infrastructure/vps/wireguard/) |
 | Cloud & Gateway | [cloudflare](infrastructure/cloudflare/) (DNS, Tunnels, Access, R2), [mikrotik](infrastructure/mikrotik/) (RouterOS 7), [mikrotik-telegram-bot](stacks/mikrotik-telegram-bot/) |
 | Media & Streaming | [jellyfin](stacks/jellyfin/), [navidrome](stacks/navidrome/), [seerr](stacks/seerr/), [wizarr](stacks/wizarr/), [tracearr](stacks/tracearr/) |
 | Arr & Acquisition | [bazarr](stacks/bazarr/), [lidarr](stacks/lidarr/), [maintainerr](stacks/maintainerr/), [cleanuparr](stacks/cleanuparr/), [profilarr](stacks/profilarr/), [cross-seed](stacks/cross-seed/), [slskd](stacks/slskd/), [gluetun](stacks/gluetun/), [qbt-api](stacks/qbt-api/), [vuetorrent-backend](stacks/vuetorrent-backend/), [jdownloader](stacks/jdownloader/), [javinizer](stacks/javinizer/), [r18](stacks/r18/), [utils](stacks/utils/) (FlareSolverr + Speedrr) |
@@ -120,7 +119,7 @@ Details: [docs/data-protection.md](docs/data-protection.md).
 ```text
 stacks/<name>/            Sanitized compose.yaml + .env.example (+ config templates) for 46 active stacks
 infrastructure/
-  vps/                    Cloud Edge VPS: NPM, AdGuard Home, Fail2Ban (DOCKER-USER), WireGuard hub
+  vps/                    Cloud Edge VPS: NPM, CrowdSec 3-node LAPI, Hardening, WireGuard hub
   mail/                   Self-hosted mail stack: docker-mailserver, Roundcube, Unbound, MTA-STS, scripts
   cloudflare/             DNS records matrix, Home-1 & Home-2 Tunnel ingress, Zero Trust Access, R2
   mikrotik/               RouterOS 7 architecture docs and sanitized router-config.rsc
@@ -154,7 +153,7 @@ legacy/                   17 inactive / superseded home stacks + standby VPS sta
 | [Operational Runbooks](docs/runbooks.md) | Adding services, secret rotation, PostgreSQL R2 DR drills, and repo sync |
 | [Lessons Learned](docs/lessons-learned.md) | Real-world production gotchas (`DOCKER-USER` Fail2Ban, POSIX ACLs, ClamAV on 2G VPS) |
 | [Roadmap](docs/roadmap.md) | Planned near-term and long-term infrastructure upgrades |
-| [Cloud Edge VPS](infrastructure/vps/README.md) | NPM, AdGuard Home, Fail2Ban, WireGuard hub |
+| [Cloud Edge VPS](infrastructure/vps/README.md) | NPM, CrowdSec 3-node LAPI, Hardening, WireGuard hub |
 | [Mail Infrastructure](infrastructure/mail/README.md) | Docker Mailserver, Roundcube, DANE/DKIM/DMARC/MTA-STS, operational scripts |
 | [Cloudflare Edge](infrastructure/cloudflare/README.md) | DNS, Tunnels, Zero Trust Access, R2 |
 | [MikroTik Router](infrastructure/mikrotik/README.md) | RouterOS 7 PPPoE, DoH, firewall, and service hardening |

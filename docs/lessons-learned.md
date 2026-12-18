@@ -8,7 +8,7 @@ Real-world operational gotchas encountered while running this homelab—and the 
 
 Docker inserts its own `DOCKER` iptables rules before the host `INPUT` chain for published ports (`80`, `443`). Standard Fail2Ban jails using `chain = INPUT` silently fail to block attackers hitting Nginx Proxy Manager.
 
-- **Fix**: Explicitly set `chain = DOCKER-USER` in [`infrastructure/vps/fail2ban/npm.local`](../infrastructure/vps/fail2ban/npm.local) for both `npm-abuse` and `npm-default-scan`.
+- **Fix**: Explicitly set `chain = DOCKER-USER` in [`infrastructure/vps/fail2ban/npm.local`](../legacy/vps/fail2ban/npm.local) for both `npm-abuse` and `npm-default-scan`.
 
 ---
 

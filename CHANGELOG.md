@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-12-18
+
+### Added
+- **Multi-Server CrowdSec IPS (`v1.8.3`)** spanning three Ubuntu 26.04.1 LTS nodes: `vps-edge` Central LAPI (`:8085` on `lo`/`wg0`, CrowdSec SecOps Console, Telegram `http_default` ban alerts), `home-server` Agent + `nftables` Bouncer (`ssh`, `vaultwarden`, `nginx`), and `vps-secondary` Agent + `nftables` Bouncer over split-tunnel WireGuard (`wg-lapi`, `10.60.0.7/24`).
+- **Unified Host Hardening Baseline** across all three nodes (`infrastructure/vps/hardening/`): randomized SSH ports (`<SSH_PORT>`), bilingual **English + Korean** pre-auth banner (`/etc/issue.net`), real-time PAM Telegram SSH login alerts, `ufw` host firewalls with persisted WireGuard NAT, `sysctl` hardening, `auditd` command/file auditing, `unattended-upgrades`, and `lynis` (`71` / `70` / `65` Hardening Index).
+- Docker Engine `json-file` log rotation (`10m` × `3`) in `infrastructure/vps/docker/daemon.json` and `platform/home-server/docker/daemon.json`.
+- `ADR-005` documenting the three-node CrowdSec-over-WireGuard architecture.
+
+### Changed
+- Blocked public access to Beszel Agent (`45876/tcp`) via UFW on VPS nodes (operating outbound via WebSocket) and restricted CrowdSec Central LAPI (`8085/tcp`) strictly to `lo` and WireGuard `wg0`.
+- Updated architecture, security, networking, ports/routes, bootstrap, observability, and SVG/HTML diagrams to reflect the 3-node CrowdSec fleet.
+
+### Removed / Archived
+- Decommissioned **AdGuard Home** (`infrastructure/vps/adguardhome/` → `legacy/vps/adguardhome/`) and replaced **Fail2Ban** (`infrastructure/vps/fail2ban/` → `legacy/vps/fail2ban/`) with CrowdSec.
+
 ## [1.3.0] - 2026-12-07
 
 ### Added

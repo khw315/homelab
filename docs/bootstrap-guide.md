@@ -49,10 +49,9 @@ Ordered *cold-start* rebuild procedures for recovering either the **Home Server*
 
 1. Provision an **Ubuntu 26.04 LTS** VPS (1 vCPU, 2 GiB RAM, 58 GB disk) and verify DNS `A` records point to its public IP.
 2. Enable 2 GiB swap, harden SSH (key-only), and configure the WireGuard hub (`wg0` `10.60.0.1/24`, UDP `51820`) from [`infrastructure/vps/wireguard/wg0.conf.example`](../infrastructure/vps/wireguard/wg0.conf.example).
-3. Install Fail2Ban and deploy [`infrastructure/vps/fail2ban/npm.local`](../infrastructure/vps/fail2ban/npm.local) plus the custom filters in `infrastructure/vps/fail2ban/filter.d/`.
+3. Apply host hardening ([`infrastructure/vps/hardening/`](../infrastructure/vps/hardening/)): SSH randomized port + bilingual EN/KR banner + PAM Telegram alerts, UFW + persisted WG NAT, `sysctl`, `auditd`, `lynis`, and `unattended-upgrades`, then install CrowdSec Central LAPI + `nftables` Bouncer ([`infrastructure/vps/crowdsec/`](../infrastructure/vps/crowdsec/)).
 4. Install `cloudflared` (`Home-2`) from [`infrastructure/vps/systemd/cloudflared.service.example`](../infrastructure/vps/systemd/cloudflared.service.example) and `beszel-agent`.
 5. Bring up the VPS Docker stacks:
    - `infrastructure/vps/npm/` (ports `80`/`443`, admin `127.0.0.1:81`)
-   - `infrastructure/vps/adguardhome/` (DoT `853`, WG DNS `10.60.0.1:53`, admin `127.0.0.1:3000`)
    - `infrastructure/mail/` (restore maildirs/DKIM/Roundcube DB backup, run `verify-mailserver-backup.sh` and `health-watchdog.sh`)
    - `infrastructure/vps/portainer-edge/`

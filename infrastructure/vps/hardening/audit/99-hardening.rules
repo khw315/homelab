@@ -1,0 +1,18 @@
+-D
+-b 8192
+-f 1
+
+# Log interactive user and root command executions
+-a always,exit -F arch=b64 -S execve -F auid>=1000 -F auid!=4294967295 -k ssh_commands
+-a always,exit -F arch=b32 -S execve -F auid>=1000 -F auid!=4294967295 -k ssh_commands
+-a always,exit -F arch=b64 -S execve -F euid=0 -F auid>=1000 -F auid!=4294967295 -k root_commands
+
+# Watch identity, sudoers, SSH, and CrowdSec configurations
+-w /etc/passwd -p wa -k identity
+-w /etc/group -p wa -k identity
+-w /etc/shadow -p wa -k identity
+-w /etc/sudoers -p wa -k sudoers_changes
+-w /etc/sudoers.d/ -p wa -k sudoers_changes
+-w /etc/ssh/sshd_config -p wa -k sshd_config
+-w /etc/ssh/sshd_config.d/ -p wa -k sshd_config
+-w /etc/crowdsec/ -p wa -k crowdsec_config

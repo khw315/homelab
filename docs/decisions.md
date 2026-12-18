@@ -36,10 +36,21 @@ Key design decisions behind this homelab, why they were chosen, and the trade-of
 
 ---
 
-## ADR-004: MikroTik DoH → VPS AdGuard Home + CCTV DNS Steering
+## ADR-004: MikroTik DoH → VPS AdGuard Home + CCTV DNS Steering *(Superseded — AdGuard Home Decommissioned)*
 
 - **Decision**: Forward router DNS over verified HTTPS (DoH) to self-hosted AdGuard Home on the VPS, while redirecting `CCTV-Devices` port `53` traffic via `dst-nat` to ISP DNS.
 - **Rationale**:
   - Encrypts all home LAN DNS queries against ISP interception and provides centralized ad/tracker blocking across both LAN and WireGuard roaming clients.
   - Keeps noisy camera telemetry/connectivity probes isolated from AdGuard Home query logs and blocklists so cameras never lose cloud/NTP sync unexpectedly.
 - **Trade-Off**: If the VPS is unreachable, MikroTik falls back to `1.1.1.1`/`1.0.0.1` bootstrap resolvers.
+
+---
+
+## ADR-005: Multi-Server CrowdSec IPS over WireGuard vs. Standalone Fail2Ban
+
+- **Decision**: Replace Fail2Ban on `vps-edge` with a three-node **CrowdSec `v1.8.3`** architecture (`vps-edge` Central LAPI on `:8085`, plus Agent-only + `nftables` Bouncer on `home-server` and `vps-secondary`) communicating exclusively over WireGuard (`wg0` / `wg-lapi`).
+- **Rationale**:
+  - Consolidates threat detection across VPS Edge (SSH, NPM, Postfix/Dovecot), Home Server (SSH, Vaultwarden, Nginx), and Secondary VPS (SSH) while subscribing to ~15,000 CrowdSec Community Blocklist IPs (`SECOPS` Console / `PAPI`).
+  - Uses `nftables` with both `input` and `forward` hooks so bans apply uniformly to host daemons and Docker-published containers.
+  - Disabling Fail2Ban and unused hardware daemons on the 2 GiB `vps-edge` keeps RAM utilization neutral (~970 MiB used).
+  - Running `vps-secondary` over a split-tunnel WireGuard interface (`AllowedIPs = 10.60.0.0/24`) encrypts all LAPI traffic without exposing `:8085` to the public internet or disrupting `vps-secondary`'s default route.

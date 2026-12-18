@@ -1,0 +1,4 @@
+filenames:
+  - /home/<USER>/mailserver/docker-data/dms/mail-logs/mail.log
+labels:
+  type: syslog

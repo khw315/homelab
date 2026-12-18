@@ -24,13 +24,13 @@ Map of every file in this repository. Active stacks and archived legacy stacks a
 
 | File | Description |
 |---|---|
+| [docs/INDEX.md](docs/INDEX.md) | Overview of all documentation guides |
 | [docs/architecture.md](docs/architecture.md) | Nodes, hardware, storage mounts, and topology |
 | [docs/bootstrap-guide.md](docs/bootstrap-guide.md) | Zero-to-production cold-start rebuild guide for Home Server and VPS |
 | [docs/capacity-and-resources.md](docs/capacity-and-resources.md) | RAM, CPU, PID, and storage resource budgeting across 11 GiB and 2 GiB hosts |
 | [docs/data-protection.md](docs/data-protection.md) | Home Server R2 backups, VPS mail backups, restore workflows, known gaps |
 | [docs/decisions.md](docs/decisions.md) | Architecture Decision Records (ADRs) and deliberate trade-offs |
 | [docs/failure-modes.md](docs/failure-modes.md) | Blast-radius matrix, surviving out-of-band paths, and target RTO/RPO |
-| [docs/INDEX.md](docs/INDEX.md) | Overview of all documentation guides |
 | [docs/lessons-learned.md](docs/lessons-learned.md) | Real-world production gotchas and verified fixes |
 | [docs/media-stack.md](docs/media-stack.md) | Jellyfin QuickSync, Navidrome, Seerr, Wizarr, Arr + P2P pipeline |
 | [docs/networking.md](docs/networking.md) | 4-tier routing model, WireGuard, Cloudflare Tunnels, Tailscale, DoH DNS |
@@ -47,6 +47,7 @@ Map of every file in this repository. Active stacks and archived legacy stacks a
 
 | File | Category |
 |---|---|
+| [docs/diagrams/README.md](docs/diagrams/README.md) | gallery |
 | [docs/diagrams/editorial/backup-dr-flow.html](docs/diagrams/editorial/backup-dr-flow.html) | editorial |
 | [docs/diagrams/editorial/dns-split-flow.html](docs/diagrams/editorial/dns-split-flow.html) | editorial |
 | [docs/diagrams/editorial/homelab-topology.html](docs/diagrams/editorial/homelab-topology.html) | editorial |
@@ -58,7 +59,6 @@ Map of every file in this repository. Active stacks and archived legacy stacks a
 | [docs/diagrams/interactive/homelab-architecture.html](docs/diagrams/interactive/homelab-architecture.html) | interactive |
 | [docs/diagrams/interactive/observability-dataflow.html](docs/diagrams/interactive/observability-dataflow.html) | interactive |
 | [docs/diagrams/interactive/traffic-sequences.html](docs/diagrams/interactive/traffic-sequences.html) | interactive |
-| [docs/diagrams/README.md](docs/diagrams/README.md) | gallery |
 | [docs/diagrams/specs/bootstrap-workflow.json](docs/diagrams/specs/bootstrap-workflow.json) | specs |
 | [docs/diagrams/specs/homelab-architecture.json](docs/diagrams/specs/homelab-architecture.json) | specs |
 | [docs/diagrams/specs/observability-dataflow.json](docs/diagrams/specs/observability-dataflow.json) | specs |
@@ -131,36 +131,45 @@ Each folder contains a sanitized `compose.yaml`, optional `.env.example` (keys o
 
 | File | Area |
 |---|---|
+| [infrastructure/cloudflare/README.md](infrastructure/cloudflare/README.md) | CLOUDFLARE |
 | [infrastructure/cloudflare/dns-records.md](infrastructure/cloudflare/dns-records.md) | CLOUDFLARE |
 | [infrastructure/cloudflare/r2-storage.md](infrastructure/cloudflare/r2-storage.md) | CLOUDFLARE |
-| [infrastructure/cloudflare/README.md](infrastructure/cloudflare/README.md) | CLOUDFLARE |
 | [infrastructure/cloudflare/tunnels.md](infrastructure/cloudflare/tunnels.md) | CLOUDFLARE |
 | [infrastructure/cloudflare/zero-trust-access.md](infrastructure/cloudflare/zero-trust-access.md) | CLOUDFLARE |
 | [infrastructure/mail/.env.example](infrastructure/mail/.env.example) | MAIL |
+| [infrastructure/mail/README.md](infrastructure/mail/README.md) | MAIL |
+| [infrastructure/mail/SECURITY-POLICY.md](infrastructure/mail/SECURITY-POLICY.md) | MAIL |
 | [infrastructure/mail/compose.yaml](infrastructure/mail/compose.yaml) | MAIL |
 | [infrastructure/mail/mailserver.env.example](infrastructure/mail/mailserver.env.example) | MAIL |
 | [infrastructure/mail/mta-sts/default.conf](infrastructure/mail/mta-sts/default.conf) | MAIL |
-| [infrastructure/mail/README.md](infrastructure/mail/README.md) | MAIL |
 | [infrastructure/mail/scripts/backup-mailserver.sh](infrastructure/mail/scripts/backup-mailserver.sh) | MAIL |
 | [infrastructure/mail/scripts/health-watchdog.sh](infrastructure/mail/scripts/health-watchdog.sh) | MAIL |
 | [infrastructure/mail/scripts/renew-mail-certs.sh](infrastructure/mail/scripts/renew-mail-certs.sh) | MAIL |
 | [infrastructure/mail/scripts/verify-mailserver-backup.sh](infrastructure/mail/scripts/verify-mailserver-backup.sh) | MAIL |
-| [infrastructure/mail/SECURITY-POLICY.md](infrastructure/mail/SECURITY-POLICY.md) | MAIL |
 | [infrastructure/mail/unbound/unbound.conf](infrastructure/mail/unbound/unbound.conf) | MAIL |
 | [infrastructure/mikrotik/README.md](infrastructure/mikrotik/README.md) | MIKROTIK |
 | [infrastructure/mikrotik/router-config.rsc](infrastructure/mikrotik/router-config.rsc) | MIKROTIK |
-| [infrastructure/vps/adguardhome/compose.yaml](infrastructure/vps/adguardhome/compose.yaml) | VPS |
-| [infrastructure/vps/adguardhome/renew-agh-certs.sh](infrastructure/vps/adguardhome/renew-agh-certs.sh) | VPS |
-| [infrastructure/vps/fail2ban/filter.d/npm-abuse.conf](infrastructure/vps/fail2ban/filter.d/npm-abuse.conf) | VPS |
-| [infrastructure/vps/fail2ban/filter.d/npm-abuse.local](infrastructure/vps/fail2ban/filter.d/npm-abuse.local) | VPS |
-| [infrastructure/vps/fail2ban/filter.d/npm-default-scan.conf](infrastructure/vps/fail2ban/filter.d/npm-default-scan.conf) | VPS |
-| [infrastructure/vps/fail2ban/npm.local](infrastructure/vps/fail2ban/npm.local) | VPS |
+| [infrastructure/vps/README.md](infrastructure/vps/README.md) | VPS |
+| [infrastructure/vps/crowdsec/README.md](infrastructure/vps/crowdsec/README.md) | VPS |
+| [infrastructure/vps/crowdsec/acquis.d/mailserver.yaml](infrastructure/vps/crowdsec/acquis.d/mailserver.yaml) | VPS |
+| [infrastructure/vps/crowdsec/acquis.d/npm.yaml](infrastructure/vps/crowdsec/acquis.d/npm.yaml) | VPS |
+| [infrastructure/vps/crowdsec/bouncers/crowdsec-firewall-bouncer.yaml.example](infrastructure/vps/crowdsec/bouncers/crowdsec-firewall-bouncer.yaml.example) | VPS |
+| [infrastructure/vps/crowdsec/config.yaml.example](infrastructure/vps/crowdsec/config.yaml.example) | VPS |
+| [infrastructure/vps/crowdsec/notifications/http.yaml.example](infrastructure/vps/crowdsec/notifications/http.yaml.example) | VPS |
+| [infrastructure/vps/crowdsec/parsers/s02-enrich/mywhitelists.yaml](infrastructure/vps/crowdsec/parsers/s02-enrich/mywhitelists.yaml) | VPS |
+| [infrastructure/vps/docker/daemon.json](infrastructure/vps/docker/daemon.json) | VPS |
+| [infrastructure/vps/hardening/audit/99-hardening.rules](infrastructure/vps/hardening/audit/99-hardening.rules) | VPS |
+| [infrastructure/vps/hardening/issue.net](infrastructure/vps/hardening/issue.net) | VPS |
+| [infrastructure/vps/hardening/ssh-telegram-notify.sh](infrastructure/vps/hardening/ssh-telegram-notify.sh) | VPS |
+| [infrastructure/vps/hardening/sshd_config.d/99-hardening.conf](infrastructure/vps/hardening/sshd_config.d/99-hardening.conf) | VPS |
+| [infrastructure/vps/hardening/sysctl.d/99-hardening.conf](infrastructure/vps/hardening/sysctl.d/99-hardening.conf) | VPS |
+| [infrastructure/vps/hardening/telegram-notify.env.example](infrastructure/vps/hardening/telegram-notify.env.example) | VPS |
 | [infrastructure/vps/npm/compose.yaml](infrastructure/vps/npm/compose.yaml) | VPS |
 | [infrastructure/vps/portainer-edge/.env.example](infrastructure/vps/portainer-edge/.env.example) | VPS |
 | [infrastructure/vps/portainer-edge/compose.yaml](infrastructure/vps/portainer-edge/compose.yaml) | VPS |
-| [infrastructure/vps/README.md](infrastructure/vps/README.md) | VPS |
 | [infrastructure/vps/systemd/beszel-agent.service.example](infrastructure/vps/systemd/beszel-agent.service.example) | VPS |
 | [infrastructure/vps/systemd/cloudflared.service.example](infrastructure/vps/systemd/cloudflared.service.example) | VPS |
+| [infrastructure/vps/wireguard/wg-lapi.conf.example](infrastructure/vps/wireguard/wg-lapi.conf.example) | VPS |
 | [infrastructure/vps/wireguard/wg0.conf.example](infrastructure/vps/wireguard/wg0.conf.example) | VPS |
 
 ---
@@ -170,26 +179,28 @@ Each folder contains a sanitized `compose.yaml`, optional `.env.example` (keys o
 | File | Area |
 |---|---|
 | [platform/github/renovate.json](platform/github/renovate.json) | github |
+| [platform/home-server/README.md](platform/home-server/README.md) | home-server |
 | [platform/home-server/backup/.env.example](platform/home-server/backup/.env.example) | home-server |
 | [platform/home-server/backup/backup.sh](platform/home-server/backup/backup.sh) | home-server |
 | [platform/home-server/backup/restore.sh](platform/home-server/backup/restore.sh) | home-server |
+| [platform/home-server/crowdsec/acquis.d/nginx.yaml](platform/home-server/crowdsec/acquis.d/nginx.yaml) | home-server |
+| [platform/home-server/crowdsec/acquis.d/vaultwarden.yaml](platform/home-server/crowdsec/acquis.d/vaultwarden.yaml) | home-server |
 | [platform/home-server/docker/daemon.json](platform/home-server/docker/daemon.json) | home-server |
 | [platform/home-server/fstab.example](platform/home-server/fstab.example) | home-server |
-| [platform/home-server/README.md](platform/home-server/README.md) | home-server |
 | [platform/home-server/samba/smb.conf.example](platform/home-server/samba/smb.conf.example) | home-server |
-| [platform/home-server/scripts/backup-configs.sh](platform/home-server/scripts/backup-configs.sh) | home-server |
 | [platform/home-server/scripts/Check-HnR.sh](platform/home-server/scripts/Check-HnR.sh) | home-server |
-| [platform/home-server/scripts/check-updates.sh](platform/home-server/scripts/check-updates.sh) | home-server |
 | [platform/home-server/scripts/Complete-Torrent.sh](platform/home-server/scripts/Complete-Torrent.sh) | home-server |
+| [platform/home-server/scripts/Toggle-Sequential.sh](platform/home-server/scripts/Toggle-Sequential.sh) | home-server |
+| [platform/home-server/scripts/Webhook-Fallback.sh](platform/home-server/scripts/Webhook-Fallback.sh) | home-server |
+| [platform/home-server/scripts/backup-configs.sh](platform/home-server/scripts/backup-configs.sh) | home-server |
+| [platform/home-server/scripts/check-updates.sh](platform/home-server/scripts/check-updates.sh) | home-server |
 | [platform/home-server/scripts/mkmediadir.sh](platform/home-server/scripts/mkmediadir.sh) | home-server |
 | [platform/home-server/scripts/qbt-lib.sh](platform/home-server/scripts/qbt-lib.sh) | home-server |
-| [platform/home-server/scripts/Toggle-Sequential.sh](platform/home-server/scripts/Toggle-Sequential.sh) | home-server |
 | [platform/home-server/scripts/torrent-added.sh](platform/home-server/scripts/torrent-added.sh) | home-server |
 | [platform/home-server/scripts/torrent-completed.sh](platform/home-server/scripts/torrent-completed.sh) | home-server |
 | [platform/home-server/scripts/vnstati-daily.sh](platform/home-server/scripts/vnstati-daily.sh) | home-server |
 | [platform/home-server/scripts/vnstati-monthly.sh](platform/home-server/scripts/vnstati-monthly.sh) | home-server |
 | [platform/home-server/scripts/vnstati-weekly.sh](platform/home-server/scripts/vnstati-weekly.sh) | home-server |
-| [platform/home-server/scripts/Webhook-Fallback.sh](platform/home-server/scripts/Webhook-Fallback.sh) | home-server |
 | [platform/home-server/systemd/beszel-agent.service.example](platform/home-server/systemd/beszel-agent.service.example) | home-server |
 | [platform/home-server/systemd/cloudflared.service.example](platform/home-server/systemd/cloudflared.service.example) | home-server |
 
@@ -229,4 +240,6 @@ Inactive or superseded stacks preserved for reference. See [legacy/README.md](le
 | [soularr](legacy/stacks/soularr/) | [.env.example](legacy/stacks/soularr/.env.example), [compose.yaml](legacy/stacks/soularr/compose.yaml), [config/config.ini](legacy/stacks/soularr/config/config.ini) |
 | [speedtest](legacy/stacks/speedtest/) | [.env.example](legacy/stacks/speedtest/.env.example), [compose.yaml](legacy/stacks/speedtest/compose.yaml) |
 | [wud](legacy/stacks/wud/) | [.env.example](legacy/stacks/wud/.env.example), [compose.yaml](legacy/stacks/wud/compose.yaml) |
+| [vps/adguardhome](legacy/vps/adguardhome/) | [compose.yaml](legacy/vps/adguardhome/compose.yaml), [renew-agh-certs.sh](legacy/vps/adguardhome/renew-agh-certs.sh) |
+| [vps/fail2ban](legacy/vps/fail2ban/) | [filter.d/npm-abuse.conf](legacy/vps/fail2ban/filter.d/npm-abuse.conf), [filter.d/npm-abuse.local](legacy/vps/fail2ban/filter.d/npm-abuse.local), [filter.d/npm-default-scan.conf](legacy/vps/fail2ban/filter.d/npm-default-scan.conf), [npm.local](legacy/vps/fail2ban/npm.local) |
 | [vps/uptime-kuma](legacy/vps/uptime-kuma/) | [compose.yaml](legacy/vps/uptime-kuma/compose.yaml) |

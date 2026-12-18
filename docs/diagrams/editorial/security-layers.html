@@ -54,7 +54,7 @@
     <h1>Defense-in-Depth Security Layers</h1>
     <svg viewBox="0 0 1000 440" width="1000" height="440" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="security-layers-title security-layers-desc">
       <title id="security-layers-title">Homelab Compensating Security Layers</title>
-      <desc id="security-layers-desc">Five-layer defense-in-depth stack spanning Cloudflare Zero Trust Access, VPS Fail2Ban, authenticated mail transport, MikroTik default-drop firewall, and container plus CI secret hygiene.</desc>
+      <desc id="security-layers-desc">Five-layer defense-in-depth stack spanning Cloudflare Zero Trust Access, 3-node CrowdSec IPS, authenticated mail transport, MikroTik default-drop firewall, and container plus CI secret hygiene.</desc>
       <defs>
         <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
         <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#eb6c36"/></marker>
@@ -73,8 +73,8 @@
       <text x="944" y="66" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="end">19 admin &amp; Arr UIs gated by 24h JWT before reaching cloudflared</text>
       <rect x="112" y="100" width="848" height="60" rx="4" fill="#ffffff" stroke="rgba(45,49,66,0.16)" stroke-width="1"/>
       <text x="128" y="134" fill="#4f5d75" font-size="8" font-weight="600" font-family="'Geist Mono', monospace" letter-spacing="0.12em">L2 · VPS</text>
-      <text x="248" y="134" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif">VPS Edge &amp; Fail2Ban Hardening</text>
-      <text x="944" y="134" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="end">DOCKER-USER jails (npm-abuse, npm-default-scan) + localhost-only admin UIs</text>
+      <text x="248" y="134" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif">3-Node CrowdSec &amp; Host Hardening</text>
+      <text x="944" y="134" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="end">CrowdSec LAPI (:8085 WG) + nftables (input/forward) + UFW + auditd + Lynis</text>
       <rect x="112" y="168" width="848" height="60" rx="4" fill="#f5f5f5" stroke="rgba(45,49,66,0.16)" stroke-width="1"/>
       <text x="128" y="202" fill="#4f5d75" font-size="8" font-weight="600" font-family="'Geist Mono', monospace" letter-spacing="0.12em">L3 · MAIL</text>
       <text x="248" y="202" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif">Authenticated Mail Transport</text>

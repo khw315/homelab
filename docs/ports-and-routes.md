@@ -9,7 +9,7 @@ Single-table operational reference mapping every active service across the **Clo
 | Service | Stack | Internal / Host Port(s) | Exposure Tier | Sanitized Route | CF Access |
 |---|---|---|---|---|---|
 | **Nginx Proxy Manager** | [infrastructure/vps/npm/](../infrastructure/vps/npm/) | `80`, `443`, `127.0.0.1:81` | Tier 1 (Public) / Tier 2 (Admin) | `https://npm.example.com` (Admin) | **Yes** |
-| **AdGuard Home** | [infrastructure/vps/adguardhome/](../infrastructure/vps/adguardhome/) | `853/tcp+udp`, `10.60.0.1:53`, `127.0.0.1:3000` | Tier 1 (DoT/DoH) / Tier 2 (Admin) | `dns.example.com` / `https://agh-admin.example.com` | **Yes** (Admin) |
+| **CrowdSec Central LAPI** | [infrastructure/vps/crowdsec/](../infrastructure/vps/crowdsec/) | `10.60.0.1:8085` (WG & `lo` only) | Internal WG | N/A (UFW-restricted to `wg0`/`lo`) | N/A |
 | **Docker Mailserver** | [infrastructure/mail/](../infrastructure/mail/) | `25`, `465`, `587`, `993`, `127.0.0.1:11334` | Tier 1 (Mail) / Tier 2 (Rspamd) | `mail.example.org` / `https://rspamd.example.org` | **Yes** (Rspamd) |
 | **Roundcube Webmail** | [infrastructure/mail/](../infrastructure/mail/) | `127.0.0.1:8080` | Tier 1 (VPS NPM) | `https://webmail.example.org` | No (App + 2FA) |
 | **MTA-STS / Autoconfig** | [infrastructure/mail/](../infrastructure/mail/) | Internal `80` | Tier 1 (VPS NPM) | `https://mta-sts.example.org` | No |
