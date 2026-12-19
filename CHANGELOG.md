@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.6.0] - 2026-12-19
+
+### Added
+- **Multi-System Sanitized Config Mirror (`tools/sync-all-systems.py`)**: On-demand orchestrator mirroring live configurations and operational references from all 5 systems (`home-server`, `vps-edge`, `vps-secondary`, Cloudflare API, and MikroTik RouterOS 7 REST API) with 3-layer secret sanitization and a Hard Leak-Blocker Gate.
+- **Dedicated `infrastructure/vps-secondary/`** mirror containing sanitized NPM, CrowdSec Agent/Bouncer, WireGuard (`wg0`, `wg-lapi`, `homelab.conf`), host hardening, UFW, Docker daemon, and systemd units.
+- **Live Reference Snapshots**: Auto-generated `docs/system-inventory.md` (fleet OS/kernel, RAM/disk, live Home Server storage table, active containers across all 3 nodes, CrowdSec fleet status, Lynis scores), `infrastructure/cloudflare/*-snapshot.md`, and `infrastructure/mikrotik/router-snapshot.md`.
+
+### Changed
+- Updated Home Server storage documentation (`README.md`, `platform/home-server/README.md`, `docs/architecture.md`, `docs/capacity-and-resources.md`, `docs/decisions.md`, `platform/home-server/fstab.example`) to accurately reflect **1 TB NVMe + 5x SATA (~4.6 TB)**: `/mnt/data-1` (1.8 TB), `/mnt/data-2` (466 GB), `/mnt/data-3` (932 GB), `/mnt/data-4` (932 GB), and `/mnt/cctv` (466 GB SSD).
+- Hardened secret redaction regexes in `tools/sync-from-docker.py` (`MASTER_KEY`) and `tools/sync-all-systems.py` (commented `#[disabled]` WireGuard keys).
+
 ## [1.5.0] - 2026-12-19
 
 ### Added
