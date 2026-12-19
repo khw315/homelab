@@ -38,7 +38,7 @@
     { "id": "frigate", "type": "security", "label": "Frigate + qBt", "sublabel": "AI & torrent hooks", "stage": 0, "row": 2 },
     { "id": "r2-backup", "type": "database", "label": "R2 Backup", "sublabel": "backup.sh / vnstati", "stage": 0, "row": 3 },
     { "id": "mikrotik-api", "type": "security", "label": "MikroTik + Mail", "sublabel": "API / Watchdog", "stage": 0, "row": 4 },
-    { "id": "beszel-relay", "type": "messagebus", "label": "SSH Metrics", "sublabel": "port 45876", "stage": 1, "row": 0 },
+    { "id": "beszel-relay", "type": "messagebus", "label": "SSH Metrics", "sublabel": "Outbound WS (45876 blocked)", "stage": 1, "row": 0 },
     { "id": "frigate-notify", "type": "messagebus", "label": "Notification Bridge", "sublabel": "frigate-notify / qbt-lib", "stage": 1, "row": 2 },
     { "id": "bot-relay", "type": "messagebus", "label": "Ops Bots", "sublabel": "Bot API / cron", "stage": 1, "row": 4 },
     { "id": "beszel-hub", "type": "frontend", "label": "Beszel Hub", "sublabel": "monitoring.example.com", "stage": 2, "row": 0, "tag": "CF Access" },

@@ -54,3 +54,14 @@ Key design decisions behind this homelab, why they were chosen, and the trade-of
   - Uses `nftables` with both `input` and `forward` hooks so bans apply uniformly to host daemons and Docker-published containers.
   - Disabling Fail2Ban and unused hardware daemons on the 2 GiB `vps-edge` keeps RAM utilization neutral (~970 MiB used).
   - Running `vps-secondary` over a split-tunnel WireGuard interface (`AllowedIPs = 10.60.0.0/24`) encrypts all LAPI traffic without exposing `:8085` to the public internet or disrupting `vps-secondary`'s default route.
+
+---
+
+## ADR-006: Active-Active Wildcard Dual-`A` Load Balancing (`vps-edge` + `vps-secondary`)
+
+- **Decision**: Load-balance public homelab HTTPS traffic active-active across `vps-edge` (`198.51.100.10`) and `vps-secondary` (`198.51.100.20`) using Cloudflare wildcard dual-`A` records (`*.example.org` & `*.example.com`, `TTL=60`, DNS-only), backed by a direct WireGuard tunnel (`wg-vps2`, `10.61.0.0/24`) from `home-server` to `vps-secondary`, 6-hour automated NPM + wildcard SSL sync over `wg-lapi`, and a 60-second Cloudflare API auto-failover timer on `home-server`.
+- **Rationale**:
+  - Eliminates single-VPS bandwidth and availability bottlenecks at \$0/month on Cloudflare Free Plan without creating per-service DNS clutter.
+  - Explicit `vps-edge`-only `A` records protect mail-specific hosts (`mail`, `webmail`, `mta-sts`, `autoconfig`, `autodiscover`).
+  - `vps-secondary` NPM admin UI (`127.0.0.1:81`) is exposed exclusively via Cloudflare Tunnel `Home-3` (`npm2.example.com`) behind Cloudflare Zero Trust Access.
+  - Direct `wg-vps2` ensures `vps-secondary` continues serving homelab traffic even during a complete `vps-edge` outage, while a 1-command rollback script can restore single-VPS operation at any time.

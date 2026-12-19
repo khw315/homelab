@@ -164,12 +164,17 @@ Each folder contains a sanitized `compose.yaml`, optional `.env.example` (keys o
 | [infrastructure/vps/hardening/sshd_config.d/99-hardening.conf](infrastructure/vps/hardening/sshd_config.d/99-hardening.conf) | VPS |
 | [infrastructure/vps/hardening/sysctl.d/99-hardening.conf](infrastructure/vps/hardening/sysctl.d/99-hardening.conf) | VPS |
 | [infrastructure/vps/hardening/telegram-notify.env.example](infrastructure/vps/hardening/telegram-notify.env.example) | VPS |
+| [infrastructure/vps/lb/README.md](infrastructure/vps/lb/README.md) | VPS |
+| [infrastructure/vps/lb/cf-lb-healthcheck.py.example](infrastructure/vps/lb/cf-lb-healthcheck.py.example) | VPS |
+| [infrastructure/vps/lb/rollback-high-bw-lb.sh.example](infrastructure/vps/lb/rollback-high-bw-lb.sh.example) | VPS |
+| [infrastructure/vps/lb/sync-npm-to-vps2.sh](infrastructure/vps/lb/sync-npm-to-vps2.sh) | VPS |
 | [infrastructure/vps/npm/compose.yaml](infrastructure/vps/npm/compose.yaml) | VPS |
 | [infrastructure/vps/portainer-edge/.env.example](infrastructure/vps/portainer-edge/.env.example) | VPS |
 | [infrastructure/vps/portainer-edge/compose.yaml](infrastructure/vps/portainer-edge/compose.yaml) | VPS |
 | [infrastructure/vps/systemd/beszel-agent.service.example](infrastructure/vps/systemd/beszel-agent.service.example) | VPS |
 | [infrastructure/vps/systemd/cloudflared.service.example](infrastructure/vps/systemd/cloudflared.service.example) | VPS |
 | [infrastructure/vps/wireguard/wg-lapi.conf.example](infrastructure/vps/wireguard/wg-lapi.conf.example) | VPS |
+| [infrastructure/vps/wireguard/wg-vps2.conf.example](infrastructure/vps/wireguard/wg-vps2.conf.example) | VPS |
 | [infrastructure/vps/wireguard/wg0.conf.example](infrastructure/vps/wireguard/wg0.conf.example) | VPS |
 
 ---

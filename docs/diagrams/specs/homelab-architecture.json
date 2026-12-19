@@ -10,7 +10,7 @@
         "id": "tier1-media",
         "label": "Tier 1 high-bandwidth",
         "focus": ["clients", "vps-npm", "wg-tunnel", "docker-host"],
-        "note": "High-bandwidth media and Git traffic bypasses Cloudflare proxy via the VPS reverse proxy and WireGuard."
+        "note": "High-bandwidth media and Git traffic is load-balanced active-active across VPS 1 & VPS 2 (wildcard dual-A, 60s auto-failover) over direct WireGuard tunnels."
       },
       {
         "id": "tier2-zerotrust",
@@ -20,7 +20,7 @@
       },
       {
         "id": "mail-and-dns",
-        "label": "Mail and encrypted DNS",
+        "label": "Mail & 3-Node CrowdSec",
         "focus": ["mikrotik", "vps-adguard", "vps-mail"],
         "note": "Central CrowdSec LAPI (:8085 via WG) protects VPS 1, Home Server, and VPS 2; mail runs on the VPS with DANE and MTA-STS."
       },
@@ -35,8 +35,8 @@
   "components": [
     { "id": "clients", "type": "external", "label": "Clients", "sublabel": "Web / Mobile / MUA", "pos": [40, 260], "size": [130, 64] },
     { "id": "cf-access", "type": "security", "label": "Cloudflare Access", "sublabel": "19 Admin Apps", "brand": "cloudflare", "tag": "Zero Trust", "pos": [260, 100], "size": [150, 64] },
-    { "id": "cf-tunnel", "type": "cloud", "label": "CF Tunnels", "sublabel": "Home-1 / Home-2", "brand": "cloudflare", "pos": [500, 100], "size": [150, 64] },
-    { "id": "vps-npm", "type": "backend", "label": "VPS Edge (NPM)", "sublabel": "198.51.100.10 :443", "tag": "CrowdSec", "pos": [260, 260], "size": [150, 64] },
+    { "id": "cf-tunnel", "type": "cloud", "label": "CF Tunnels", "sublabel": "Home-1 / Home-2 / Home-3", "brand": "cloudflare", "pos": [500, 100], "size": [150, 64] },
+    { "id": "vps-npm", "type": "backend", "label": "VPS 1 + VPS 2 (NPM)", "sublabel": "Wildcard Dual-A LB :443", "tag": "CrowdSec", "pos": [260, 260], "size": [150, 64] },
     { "id": "wg-tunnel", "type": "security", "label": "WireGuard Hub", "sublabel": "10.60.0.0/24 :51820", "pos": [500, 260], "size": [150, 64] },
     { "id": "vps-mail", "type": "backend", "label": "Mail Stack", "sublabel": "DMS + Roundcube", "tag": "DANE / STS", "pos": [260, 420], "size": [150, 64] },
     { "id": "vps-adguard", "type": "security", "label": "CrowdSec LAPI", "sublabel": "3-Node IPS (:8085 WG)", "pos": [500, 420], "size": [150, 64] },
@@ -47,7 +47,7 @@
   ],
   "boundaries": [
     { "kind": "region", "label": "Cloudflare Edge", "wraps": ["cf-access", "cf-tunnel"] },
-    { "kind": "region", "label": "Cloud Edge VPS (2 GiB RAM)", "wraps": ["vps-npm", "wg-tunnel", "vps-mail", "vps-adguard"] },
+    { "kind": "region", "label": "Edge VPS Fleet (VPS 1 + VPS 2)", "wraps": ["vps-npm", "wg-tunnel", "vps-mail", "vps-adguard"] },
     { "kind": "region", "label": "Home Network (192.168.10.0/24)", "wraps": ["docker-host", "mikrotik", "postgres"] }
   ],
   "connections": [

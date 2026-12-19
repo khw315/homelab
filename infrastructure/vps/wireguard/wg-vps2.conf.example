@@ -1,0 +1,25 @@
+# Policy-routed WireGuard client on home-server (10.61.0.2/32) -> vps-secondary (198.51.100.20:51820)
+# Table = off ensures default outbound traffic (e.g., Sonarr/Radarr/Jellyfin metadata APIs) exits via home ISP,
+# while traffic sourced from 10.61.0.2 routes cleanly through vps-secondary via table 201.
+[Interface]
+PrivateKey = <HOMELAB_VPS2_WG_PRIVATE_KEY>
+Address = 10.61.0.2/32
+DNS = 1.1.1.1, 1.0.0.1
+Table = off
+
+PostUp = ip route add 10.61.0.0/24 dev %i table main
+PostUp = ip rule add to 10.61.0.0/24 table main priority 101
+PostUp = ip rule add from 10.61.0.2 table 201 priority 201
+PostUp = ip route add default dev %i table 201
+
+PreDown = ip route del 10.61.0.0/24 dev %i table main
+PreDown = ip rule del to 10.61.0.0/24 table main priority 101
+PreDown = ip rule del from 10.61.0.2 table 201 priority 201
+PreDown = ip route del default dev %i table 201
+
+[Peer]
+PublicKey = <VPS_SECONDARY_WG_PUBLIC_KEY>
+PresharedKey = <HOMELAB_VPS2_WG_PRESHARED_KEY>
+Endpoint = 198.51.100.20:51820
+AllowedIPs = 0.0.0.0/0, ::0/0
+PersistentKeepalive = 25

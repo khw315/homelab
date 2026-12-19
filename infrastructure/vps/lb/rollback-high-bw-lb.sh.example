@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# Sanitized template for 1-command rollback of Active-Active LB back to vps-edge only.
+# 1. Deletes wildcard A records tagged "managed-by-homelab-lb-wildcard" via Cloudflare API.
+# 2. Disables sync-npm-to-vps2.timer on vps-edge.
+# 3. Stops NPM on vps-secondary.
+# 4. Disables cf-lb-healthcheck.timer & wg-quick@wg-vps2 on home-server and restores Vaultwarden single-WG bind.
+set -euo pipefail
+echo "See /usr/local/sbin/rollback-high-bw-lb.sh on vps-edge for live execution."

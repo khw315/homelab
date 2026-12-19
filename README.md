@@ -8,7 +8,7 @@
 [![Edge](https://img.shields.io/badge/edge-Cloudflare_%2B_VPS_WireGuard-F38020?style=flat-square&logo=cloudflare)](infrastructure/cloudflare/)
 [![Router](https://img.shields.io/badge/router-MikroTik_RouterOS_7-293239?style=flat-square)](infrastructure/mikrotik/)
 
-A self-hosted home and edge infrastructure spanning a bare-metal **Ubuntu 26.04 LTS Home Server** (46 active Docker Compose stacks / 49 containers), a **Cloud Edge VPS** (Nginx Proxy Manager, self-hosted Mail Stack, WireGuard hub, CrowdSec Central LAPI — 8 containers), a **Secondary VPS** (`vps-secondary`, WireGuard + CrowdSec Agent), **Cloudflare** (DNS, 2 Tunnels, 19 Zero Trust Access apps, R2 backups), and a **MikroTik RouterOS 7** gateway with zero inbound port forwarding.
+A self-hosted home and edge infrastructure spanning a bare-metal **Ubuntu 26.04 LTS Home Server** (46 active Docker Compose stacks / 49 containers), a **Cloud Edge VPS** (Nginx Proxy Manager, self-hosted Mail Stack, WireGuard hub, CrowdSec Central LAPI — 8 containers), a **Secondary VPS** (`vps-secondary`, active-active NPM mirror + CrowdSec Agent + Tunnel `Home-3`), **Cloudflare** (DNS wildcard dual-`A` LB, 3 Tunnels, 19 Zero Trust Access apps, R2 backups), and a **MikroTik RouterOS 7** gateway with zero inbound port forwarding.
 
 This repository is the public, fully sanitized mirror of the live setup. Every compose file, config template, RouterOS reference, and operational script is derived from production with real domains, public IPs, tunnel IDs, credentials, and personal identifiers replaced by placeholders (`example.com`, `example.org`, `198.51.100.10`, `${VAR}`). Secrets are never stored in git and are guarded by [`.gitleaks.toml`](.gitleaks.toml) and CI.
 

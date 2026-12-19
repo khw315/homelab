@@ -17,7 +17,10 @@ Because the home network sits behind dynamic PPPoE and high-bandwidth media stre
 | **Cloudflare Tunnel (`Home-2`)** | [systemd/cloudflared.service.example](systemd/cloudflared.service.example) | Outbound only | Exposes localhost-only admin UIs (`npm`, `rspamd`) behind Cloudflare Zero Trust Access |
 | **Beszel Agent & Portainer Edge** | [systemd/beszel-agent.service.example](systemd/beszel-agent.service.example) / [portainer-edge/](portainer-edge/) | Outbound only | System telemetry (port `45876` blocked publicly by UFW) and remote container management |
 
-## Secondary VPS (`vps-secondary`)
+## Secondary VPS (`vps-secondary`) & Active-Active Load Balancing
+
+See [lb/README.md](lb/README.md) for the full Active-Active Load Balancing architecture (`*.example.org` & `*.example.com` wildcard dual-`A` DNS, 6-hour NPM + wildcard SSL sync over `wg-lapi`, direct `wg-vps2` tunnel to `home-server`, `Home-3` Cloudflare Tunnel exposing `npm2.example.com` behind Zero Trust Access, 60-second auto-failover healthcheck, and 1-command rollback).
+
 
 `vps-secondary` (`198.51.100.20`, Ubuntu 26.04.1 LTS, 4 GiB RAM) runs its own local WireGuard server (`wg0`) and joins the `vps-edge` WireGuard hub via a dedicated split-tunnel interface ([wireguard/wg-lapi.conf.example](wireguard/wg-lapi.conf.example), `10.60.0.7/24`, `AllowedIPs = 10.60.0.0/24`) so its **CrowdSec Agent** and **`nftables` Bouncer** communicate exclusively over encrypted WireGuard without altering its default route or public SSH (`<SSH_PORT>/tcp`). It shares the same host hardening baseline (`ufw`, `sysctl`, `auditd`, bilingual EN/KR SSH banner, Telegram login alerts, `unattended-upgrades`, Lynis score `70/100`).
 

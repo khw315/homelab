@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.5.0] - 2026-12-19
+
+### Added
+- **Active-Active Load Balancing (`vps-edge` + `vps-secondary`)** ([`infrastructure/vps/lb/`](infrastructure/vps/lb/)):
+  - Direct policy-routed WireGuard (`wg-vps2`, `Table = off`, `table 201`, `priority 101`/`201`) between `home-server` and `vps-secondary` (keeping Sonarr/Radarr/Jellyfin metadata APIs on home ISP) plus mirrored `52311`/`50300` port forwarding on `vps-secondary`.
+  - Docker Engine + automated 6-hour NPM clone & wildcard SSL (`dns-cloudflare`) sync (`sync-npm-to-vps2.sh`) over `wg-lapi` with automatic upstream rewrite (`10.60.0.2` → `10.61.0.2`) and CrowdSec NPM log monitoring on `vps-secondary`.
+  - Cloudflare wildcard dual-`A` DNS (`*.example.org` & `*.example.com`, `TTL=60`) with explicit `vps-edge`-only records for mail hosts (`webmail`, `autoconfig`, `autodiscover`).
+  - 60-second **Auto-Failover Healthcheck** (`cf-lb-healthcheck.timer`) on `home-server` with Telegram alerts and 1-command rollback script.
+  - **Cloudflare Tunnel `Home-3`** on `vps-secondary` exposing `npm2.example.com` (`127.0.0.1:81`) behind Cloudflare Zero Trust Access.
+- `ADR-006` documenting Active-Active Wildcard Dual-`A` Load Balancing.
+
+### Changed
+- Bound Vaultwarden on `home-server` to both WireGuard interfaces (`10.60.0.2:11000` and `10.61.0.2:11000`).
+- Pointed `vps-secondary` Beszel Agent `HUB_URL` directly to internal Beszel Hub (`http://10.60.0.2:8090/`) over encrypted WireGuard `wg-lapi` (eliminating Cloudflare Access `302` while keeping port `45876/tcp` blocked publicly).
+
 ## [1.4.0] - 2026-12-18
 
 ### Added
