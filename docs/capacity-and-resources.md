@@ -8,7 +8,7 @@ Running **46 active stacks on an 11 GiB bare-metal Home Server** and **a full re
 
 | Host | CPU | Physical RAM | Swap | Steady-State RAM Used | Disk Layout |
 |---|---|---|---|---|---|
-| **Home Server** (`ubuntu-server`) | Intel Core i5-7500 (4C @ 3.40 GHz + QuickSync) | 11 GiB | 8 GiB | ~4.6 GiB (42%) + ~6.2 GiB page cache | 1 TB NVMe + 4x SATA (~2.8 TB) |
+| **Home Server** (`ubuntu-server`) | Intel Core i5-7500 (4C @ 3.40 GHz + QuickSync) | 11 GiB | 8 GiB | ~4.6 GiB (42%) + ~6.2 GiB page cache | 1 TB NVMe + 5x SATA (~4.6 TB) |
 | **Cloud Edge VPS** (`vps-edge`) | 1 vCPU | 1.9 GiB | 2 GiB | ~971 MiB (50%) | 58 GB `ext4` (29% used) |
 | **Home Router** (`home-router`) | Dual-core ARM | 512 MiB | — | ~74 MiB (14%) | 128 MiB flash |
 

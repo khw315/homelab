@@ -3,9 +3,17 @@
     ["your-homelab-domain.tld", "example.com"],
     ["your-mail-domain.tld", "example.org"],
     ["203.0.113.10", "198.51.100.10"],
+    ["203.0.113.20", "198.51.100.20"],
+    ["10.99.1.", "10.60.0."],
+    ["10.99.2.", "10.61.0."],
     ["192.168.0.", "192.168.10."],
     ["your-username", "homelab"],
     ["you@example.net", "admin@example.org"]
+  ],
+  "forbidden_leaks": [
+    "your-homelab-domain.tld",
+    "your-mail-domain.tld",
+    "cf_api_token_prefix_"
   ],
   "name_map": {
     "music": "navidrome",

@@ -2,7 +2,7 @@ name: server-stack-email
 
 services:
   mailer-relay:
-    image: ghcr.io/homelab/mailer-go:latest
+    image: ghcr.io/khw315/mailer-go:latest
     container_name: mailer-relay
     environment:
       SERVER_LISTEN_ADDR: ":25"

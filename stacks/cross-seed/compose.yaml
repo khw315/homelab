@@ -11,24 +11,16 @@ services:
       - "2468:2468"
     environment:
       - TZ=${TZ}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     volumes:
       - cross-seed-config:/config
 
-      # Downloads (Disk 2 & Disk 3)
-      - /mnt/data-2/downloads:/mnt/data-2/downloads
-      - /mnt/data-3/downloads:/mnt/data-3/downloads
-
-      # Media Libraries (Disk 2 & Disk 3)
-      - /mnt/data-2/Movies/Chinese:/mnt/data-2/Movies/Chinese
-      - /mnt/data-2/Movies/Indonesian:/mnt/data-2/Movies/Indonesian
-      - /mnt/data-2/Movies/Japanese:/mnt/data-2/Movies/Japanese
-      - /mnt/data-2/Movies/Korean:/mnt/data-2/Movies/Korean
-      - /mnt/data-2/Movies/Western:/mnt/data-2/Movies/Western
-      - /mnt/data-2/CN:/mnt/data-2/CN
-      - /mnt/data-2/KR:/mnt/data-2/KR
-      - /mnt/data-3/Movies/Korean:/mnt/data-3/Movies/Korean
-      - /mnt/data-3/Movies/Western:/mnt/data-3/Movies/Western
-      - /mnt/data-3/KR:/mnt/data-3/KR
+      # Downloads & Media Libraries (NVMe, Disk 1-3)
+      - /srv/homelab/Downloads:/srv/homelab/Downloads
+      - /mnt/data-1:/mnt/data-1
+      - /mnt/data-2:/mnt/data-2
+      - /mnt/data-3:/mnt/data-3
     mem_limit: 512m
     mem_reservation: 128m
     memswap_limit: 512m

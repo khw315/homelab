@@ -46,7 +46,7 @@ Internet
 
 Home Network (192.168.10.0/24)
   ├─ MikroTik RouterOS 7 (192.168.10.1)      PPPoE WAN, default-drop firewall, DoH, BTH VPN, zero open ports
-  └─ Home Server (Ubuntu 26.04 LTS, i5-7500, 11 GiB RAM, 1 TB NVMe + 4x SATA)
+  └─ Home Server (Ubuntu 26.04 LTS, i5-7500, 11 GiB RAM, 1 TB NVMe + 5x SATA)
        ├─ Docker Engine (46 active stacks)   media, Arr suite, smart home, dev, productivity, ops
        ├─ WireGuard Client (10.60.0.2)       high-bandwidth backhaul from VPS
        ├─ Tailscale (100.64.0.2)             private admin mesh
@@ -108,7 +108,7 @@ Details: [docs/security.md](docs/security.md).
 
 ## Storage and data protection
 
-The Home Server runs on a 1 TB NVMe OS/container volume plus four `ext4` SATA data drives (~2.8 TB total) and exports a local Samba share. Automated backup scripts ([`platform/home-server/backup/`](platform/home-server/backup/)) archive service configurations, PostgreSQL dumps, and OpenProject data locally and upload them to **Cloudflare R2** with **3-generation retention** and Telegram alerts. On the VPS, dedicated scripts back up and verify the mailserver and Roundcube database ([`infrastructure/mail/scripts/`](infrastructure/mail/scripts/)).
+The Home Server runs on a 1 TB NVMe OS/container volume plus five `ext4` SATA data drives (~4.6 TB total: `/mnt/data-1` through `/mnt/data-4` plus `/mnt/cctv` SSD) and exports a local Samba share. Automated backup scripts ([`platform/home-server/backup/`](platform/home-server/backup/)) archive service configurations, PostgreSQL dumps, and OpenProject data locally and upload them to **Cloudflare R2** with **3-generation retention** and Telegram alerts. On the VPS, dedicated scripts back up and verify the mailserver and Roundcube database ([`infrastructure/mail/scripts/`](infrastructure/mail/scripts/)).
 
 Details: [docs/data-protection.md](docs/data-protection.md).
 

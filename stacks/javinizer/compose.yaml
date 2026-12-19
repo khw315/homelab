@@ -1,6 +1,6 @@
 services:
   javinizer:
-    image: ghcr.io/javinizer/javinizer-go:v1.6.7
+    image: ghcr.io/javinizer/javinizer-go:v1.8.1
     container_name: sorter
     command: javinizer web
     network_mode: "service:gluetun"
@@ -17,9 +17,8 @@ services:
       - ./config/config.yaml:/javinizer/config.yaml
 
       # JAV files for sorting (read-write for organize operations)
-      - ${MEDIA_PATH:-/mnt/data/Movies/JAV}:/media
-      - /srv/homelab/media/jav:/media2
-      - /mnt/data-4/jav:/media3
+      - /mnt/data-2/jav:/media1
+      - /mnt/data-4/jav:/media2
 
     # UPDATED environment variables
     environment:

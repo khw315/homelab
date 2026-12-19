@@ -31,8 +31,8 @@ services:
       ND_BACKUP_COUNT: "7"                     # Keeps the last 7 days of backups
       ND_ENABLEGRAVATAR: "true"
 
-      ND_LASTFM_APIKEY: changeme
-      ND_LASTFM_SECRET: changeme
+      ND_LASTFM_APIKEY: ${ND_LASTFM_APIKEY}
+      ND_LASTFM_SECRET: ${ND_LASTFM_SECRET}
       
     volumes:
       - navidrome-data:/data

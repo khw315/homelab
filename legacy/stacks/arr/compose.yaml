@@ -33,16 +33,16 @@ services:
       - /mnt/data/KR:/data/mnt-1/tv/KR
 
       # Disk 2
-      - /mnt/data-2/downloads:/data/mnt-2/downloads
-      - /mnt/data-2/KR:/data/mnt-2/tv/KR
+      - /mnt/data-1/downloads:/data/mnt-2/downloads
+      - /mnt/data-1/KR:/data/mnt-2/tv/KR
 
       # Disk 3
-      - /mnt/data-3/downloads:/data/mnt-3/downloads
-      - /mnt/data-3/KR:/data/mnt-3/tv/KR
+      - /mnt/data-1/downloads:/data/mnt-3/downloads
+      - /mnt/data-1/KR:/data/mnt-3/tv/KR
 
       # Disk 4
-      - /mnt/data-4/downloads:/data/mnt-4/downloads
-      - /mnt/data-4/KR:/data/mnt-4/tv/KR
+      - /mnt/data-2/downloads:/data/mnt-4/downloads
+      - /mnt/data-2/KR:/data/mnt-4/tv/KR
     ports:
       - "8989:8989"
     restart: unless-stopped
@@ -66,25 +66,25 @@ services:
       - /mnt/data/Movies/Western:/data/mnt-1/movies/Western
 
       # Disk 2
-      - /mnt/data-2/downloads:/data/mnt-2/downloads
-      - /mnt/data-2/Movies/Korean:/data/mnt-2/movies/Korean
-      - /mnt/data-2/Movies/Indonesian:/data/mnt-2/movies/Indonesian
-      - /mnt/data-2/Movies/Japanese:/data/mnt-2/movies/Japanese
-      - /mnt/data-2/Movies/Western:/data/mnt-2/movies/Western
+      - /mnt/data-1/downloads:/data/mnt-2/downloads
+      - /mnt/data-1/Movies/Korean:/data/mnt-2/movies/Korean
+      - /mnt/data-1/Movies/Indonesian:/data/mnt-2/movies/Indonesian
+      - /mnt/data-1/Movies/Japanese:/data/mnt-2/movies/Japanese
+      - /mnt/data-1/Movies/Western:/data/mnt-2/movies/Western
 
       # Disk 3
-      - /mnt/data-3/downloads:/data/mnt-3/downloads
-      - /mnt/data-3/Movies/Korean:/data/mnt-3/movies/Korean
-      - /mnt/data-3/Movies/Indonesian:/data/mnt-3/movies/Indonesian
-      - /mnt/data-3/Movies/Japanese:/data/mnt-3/movies/Japanese
-      - /mnt/data-3/Movies/Western:/data/mnt-3/movies/Western
+      - /mnt/data-1/downloads:/data/mnt-3/downloads
+      - /mnt/data-1/Movies/Korean:/data/mnt-3/movies/Korean
+      - /mnt/data-1/Movies/Indonesian:/data/mnt-3/movies/Indonesian
+      - /mnt/data-1/Movies/Japanese:/data/mnt-3/movies/Japanese
+      - /mnt/data-1/Movies/Western:/data/mnt-3/movies/Western
 
       # Disk 4
-      - /mnt/data-4/downloads:/data/mnt-4/downloads
-      - /mnt/data-4/Movies/Korean:/data/mnt-4/movies/Korean
-      - /mnt/data-4/Movies/Indonesian:/data/mnt-4/movies/Indonesian
-      - /mnt/data-4/Movies/Japanese:/data/mnt-4/movies/Japanese
-      - /mnt/data-4/Movies/Western:/data/mnt-4/movies/Western
+      - /mnt/data-2/downloads:/data/mnt-4/downloads
+      - /mnt/data-2/Movies/Korean:/data/mnt-4/movies/Korean
+      - /mnt/data-2/Movies/Indonesian:/data/mnt-4/movies/Indonesian
+      - /mnt/data-2/Movies/Japanese:/data/mnt-4/movies/Japanese
+      - /mnt/data-2/Movies/Western:/data/mnt-4/movies/Western
     ports:
       - "7878:7878"
     depends_on:

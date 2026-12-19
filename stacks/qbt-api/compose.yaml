@@ -2,7 +2,7 @@ name: server-stack-qbt_api
 
 services:
   qbt_api:
-    image: ghcr.io/homelab/qbt-api:latest
+    image: ghcr.io/khw315/qbt-api:latest
     container_name: qbt_api
     restart: unless-stopped
     ports:

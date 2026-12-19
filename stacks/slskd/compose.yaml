@@ -21,7 +21,7 @@ services:
       - SLSKD_SHARED_DIR=/music
     volumes:
       - slskd-config:/app
-      - /mnt/data-2/downloads/slskd:/downloads
+      - /srv/homelab/Downloads/slskd:/downloads
       - /srv/homelab/Music:/music:ro
     mem_limit: 512m
     mem_reservation: 128m

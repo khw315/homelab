@@ -13,9 +13,9 @@ services:
       - TZ=${TZ}
       - DATABASE_URL=postgres://${DB_USER}:${DB_PASS}@timescale:5432/tracearr
       - REDIS_URL=redis://redis:6379
-      - JWT_SECRET=changeme
-      - COOKIE_SECRET=changeme
-      - SESSION_SECRET=changeme
+      - JWT_SECRET=${JWT_SECRET}
+      - COOKIE_SECRET=${COOKIE_SECRET}
+      - SESSION_SECRET=${SESSION_SECRET}
       - CORS_ORIGIN=*
       - LOG_LEVEL=info
       # - DATABASE_POOL_MAX=50  # Database connection pool size (default: 50)

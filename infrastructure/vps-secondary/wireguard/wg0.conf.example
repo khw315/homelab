@@ -1,0 +1,49 @@
+[Interface]
+PrivateKey = <REDACTED_WG_KEY>
+Address = 10.61.0.1/24
+MTU = 1420
+ListenPort = 51820
+
+# Port Forwarding for qBittorrent (TCP & UDP) - mirrored from VPS 1
+PostUp = iptables -t nat -A PREROUTING -i eth0 -p tcp --dport 52311 -j DNAT --to-destination 10.61.0.2
+PostUp = iptables -t nat -A PREROUTING -i eth0 -p udp --dport 52311 -j DNAT --to-destination 10.61.0.2
+PostUp = iptables -A FORWARD -i eth0 -o %i -p tcp --dport 52311 -d 10.61.0.2 -j ACCEPT
+PostUp = iptables -A FORWARD -i eth0 -o %i -p udp --dport 52311 -d 10.61.0.2 -j ACCEPT
+PostUp = iptables -t nat -A PREROUTING -i eth0 -p tcp --dport 50300 -j DNAT --to-destination 10.61.0.3
+PostUp = iptables -t nat -A PREROUTING -i eth0 -p udp --dport 50300 -j DNAT --to-destination 10.61.0.3
+PostUp = iptables -A FORWARD -i eth0 -o %i -p tcp --dport 50300 -d 10.61.0.3 -j ACCEPT
+PostUp = iptables -A FORWARD -i eth0 -o %i -p udp --dport 50300 -d 10.61.0.3 -j ACCEPT
+PostDown = iptables -t nat -D PREROUTING -i eth0 -p tcp --dport 50300 -j DNAT --to-destination 10.61.0.3
+PostDown = iptables -t nat -D PREROUTING -i eth0 -p udp --dport 50300 -j DNAT --to-destination 10.61.0.3
+PostDown = iptables -D FORWARD -i eth0 -o %i -p tcp --dport 50300 -d 10.61.0.3 -j ACCEPT
+PostDown = iptables -D FORWARD -i eth0 -o %i -p udp --dport 50300 -d 10.61.0.3 -j ACCEPT
+
+PreDown = iptables -t nat -D PREROUTING -i eth0 -p tcp --dport 52311 -j DNAT --to-destination 10.61.0.2
+PreDown = iptables -t nat -D PREROUTING -i eth0 -p udp --dport 52311 -j DNAT --to-destination 10.61.0.2
+PreDown = iptables -D FORWARD -i eth0 -o %i -p tcp --dport 52311 -d 10.61.0.2 -j ACCEPT
+PreDown = iptables -D FORWARD -i eth0 -o %i -p udp --dport 52311 -d 10.61.0.2 -j ACCEPT
+
+### begin homelab ###
+[Peer]
+PublicKey = <REDACTED_WG_KEY>
+PresharedKey = <REDACTED_WG_KEY>
+AllowedIPs = 10.61.0.2/32
+### end homelab ###
+### begin laptop ###
+[Peer]
+PublicKey = <REDACTED_WG_KEY>
+PresharedKey = <REDACTED_WG_KEY>
+AllowedIPs = 10.61.0.3/32
+### end laptop ###
+### begin phone ###
+[Peer]
+PublicKey = <REDACTED_WG_KEY>
+PresharedKey = <REDACTED_WG_KEY>
+AllowedIPs = 10.61.0.4/32
+### end phone ###
+#[disabled] ### begin diaz ###
+#[disabled] [Peer]
+#[disabled] PublicKey = <REDACTED_WG_KEY>
+#[disabled] PresharedKey = <REDACTED_WG_KEY>
+#[disabled] AllowedIPs = 10.61.0.5/32
+#[disabled] ### end diaz ###

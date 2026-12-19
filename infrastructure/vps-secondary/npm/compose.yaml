@@ -1,0 +1,61 @@
+services:
+  app:
+    container_name: npm
+    image: 'jc21/nginx-proxy-manager:2.17.1'
+    restart: unless-stopped
+
+    ports:
+      # Format <host-ip>:<host-port>:<container-port>
+      - '0.0.0.0:80:80'     # Public HTTP Port (IPv4 only, selaras DISABLE_IPV6)
+      - '0.0.0.0:443:443'   # Public HTTPS Port (IPv4 only)
+      - '127.0.0.1:81:81'   # Admin Web Port (diakses via Cloudflare Tunnel http://localhost:81)
+
+    environment:
+      TZ: "Asia/Jakarta"
+      DISABLE_IPV6: 'true'
+      PUID: '1000'
+      PGID: '1000'
+
+    sysctls:
+      - net.ipv4.ip_unprivileged_port_start=80
+
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    cap_add:
+      - CHOWN
+      - DAC_OVERRIDE
+      - FOWNER
+      - SETGID
+      - SETUID
+      - KILL
+      - NET_BIND_SERVICE
+
+    mem_limit: 768m
+    cpus: 0.9
+    pids_limit: 256
+
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:81/api/"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+    volumes:
+      - ./data:/data
+      - ./letsencrypt:/etc/letsencrypt
+    networks:
+      - proxy
+
+networks:
+  proxy:
+    external: true
+    name: proxy

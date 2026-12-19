@@ -21,7 +21,7 @@ services:
       TZ: ${TZ}
       MINIMUM_SECONDS_TO_INCLUDE_PLAYBACK: 120
       IS_EMBY_API: false
-      JS_GEOLITE_ACCOUNT_ID: ${JS_GEOLITE_ACCOUNT_ID}
+      JS_GEOLITE_ACCOUNT_ID: 1275191
       JS_GEOLITE_LICENSE_KEY: ${JS_GEOLITE_LICENSE_KEY}
     volumes:
       - jellystat-backup-data:/app/backend/backup-data

@@ -1,12 +1,29 @@
-# Sanitized /etc/fstab template for Home Server (ubuntu-server)
-# Replace <DISK_UUID_*> with actual values from `blkid`
-# Note: `defaults,acl` enables POSIX ACL inheritance used by scripts/mkmediadir.sh
+# /etc/fstab: static file system information.
+#
+# Use 'blkid' to print the universally unique identifier for a
+# device; this may be used with UUID= as a more robust way to name devices
+# that works even if disks are added and removed. See fstab(5).
+#
+# <file system> <mount point>   <type>  <options>       <dump>  <pass>
+# / was on /dev/nvme0n1p2 during curtin installation
+/dev/disk/by-uuid/4a58cf50-db76-4a7d-b355-d265c88538cc / ext4 defaults 0 1
+# /boot/efi was on /dev/nvme0n1p1 during curtin installation
+/dev/disk/by-uuid/D601-13D5 /boot/efi vfat defaults 0 1
+/swap.img	none	swap	sw	0	0
 
-/dev/disk/by-uuid/<DISK_UUID_ROOT> /          ext4  defaults      0  1
-/dev/disk/by-uuid/<DISK_UUID_EFI>  /boot/efi  vfat  defaults      0  1
-/swap.img                          none       swap  sw            0  0
+#/dev/sda1: UUID="d6fc64fc-c6bc-4db6-a153-de7c63e24cfa" BLOCK_SIZE="4096" TYPE="ext4" PARTUUID="ce9166d2-6410-478e-9708-0a8eafa94c1a" defaults 0 2
 
-UUID=<DISK_UUID_DATA_1>            /mnt/data    ext4  defaults,acl  0  2
-UUID=<DISK_UUID_DATA_2>            /mnt/data-2  ext4  defaults,acl  0  2
-UUID=<DISK_UUID_DATA_3>            /mnt/data-3  ext4  defaults,acl  0  2
-UUID=<DISK_UUID_DATA_4>            /mnt/data-4  ext4  defaults,acl  0  2
+# WD Blue SA510 500GB SSD (SATA Internal) — Rekaman Frigate CCTV
+UUID=<DISK_UUID> /mnt/cctv    ext4  defaults,acl         0  2
+
+# WD My Book 2TB (LABEL=wd-media) — Media Jellyfin 86 & arr stack
+UUID=<DISK_UUID> /mnt/data-1  ext4  defaults,acl,nofail  0  2
+
+# Hitachi 500GB (HTS545050A7E380, CMR) — Arsip JAV lama
+UUID=<DISK_UUID> /mnt/data-2  ext4  defaults,acl,nofail  0  2
+
+# Seagate 1TB (LABEL=seagate-extra) — Koleksi JAV baru & sorting aktif
+UUID=<DISK_UUID> /mnt/data-3  ext4  defaults,acl,nofail  0  2
+
+# Toshiba 1TB (LABEL=toshiba-backup) — Backup & arsip sekunder
+UUID=<DISK_UUID> /mnt/data-4  ext4  defaults,acl,nofail  0  2

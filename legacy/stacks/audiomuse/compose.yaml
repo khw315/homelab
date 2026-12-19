@@ -1,0 +1,66 @@
+name: server-stack-audiomuse
+
+services:
+  audiomuse-ai-flask:
+    image: ghcr.io/neptunehub/audiomuse-ai:latest
+    container_name: audiomuse-ai-flask-app
+    ports:
+      - "${AUDIOMUSE_PORT:-8002}:8000"
+    environment:
+      SERVICE_TYPE: "flask"
+      TZ: "${TZ:-Asia/Jakarta}"
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+      POSTGRES_DB: "audiomusedb"
+      POSTGRES_HOST: "postgresql"
+      POSTGRES_PORT: "${POSTGRES_PORT:-5432}"
+      TEMP_DIR: "/app/temp_audio"
+    volumes:
+      - audiomuse-temp-audio-flask:/app/temp_audio
+      - audiomuse-plugins-flask:/app/plugin/installed
+    depends_on:
+      postgresql:
+        condition: service_healthy
+    logging:
+      driver: "json-file"
+      options:
+        max-file: "3"
+        max-size: "10m"
+    restart: unless-stopped
+
+  audiomuse-ai-worker:
+    image: ghcr.io/neptunehub/audiomuse-ai:latest
+    container_name: audiomuse-ai-worker-instance
+    cpus: 2.0
+    environment:
+      SERVICE_TYPE: "worker"
+      TZ: "${TZ:-Asia/Jakarta}"
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+      POSTGRES_DB: "audiomusedb"
+      POSTGRES_HOST: "postgresql"
+      POSTGRES_PORT: "${POSTGRES_PORT:-5432}"
+      TEMP_DIR: "/app/temp_audio"
+    volumes:
+      - audiomuse-temp-audio-worker:/app/temp_audio
+      - audiomuse-plugins-worker:/app/plugin/installed
+    depends_on:
+      postgresql:
+        condition: service_healthy
+    logging:
+      driver: "json-file"
+      options:
+        max-file: "3"
+        max-size: "10m"
+    restart: unless-stopped
+
+volumes:
+  audiomuse-temp-audio-flask:
+  audiomuse-temp-audio-worker:
+  audiomuse-plugins-flask:
+  audiomuse-plugins-worker:
+
+networks:
+  default:
+    name: homelab
+    external: true

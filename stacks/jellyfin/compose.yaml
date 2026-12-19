@@ -14,14 +14,11 @@ services:
       - jf_config:/config
       - jf_cache:/cache
       - type: bind
-        source: /mnt/data/Movies/JAV
-        target: /media
-      - type: bind
-        source: /srv/homelab/media/jav
-        target: /media2
+        source: /mnt/data-2/jav
+        target: /media1
       - type: bind
         source: /mnt/data-4/jav
-        target: /media3
+        target: /media2
     devices:
       - /dev/dri/renderD128:/dev/dri/renderD128
     restart: 'unless-stopped'

@@ -12,7 +12,7 @@ services:
     environment:
       - PUID=1000
       - PGID=1000
-      - RPC_SECRET=changeme
+      - RPC_SECRET=${RPC_SECRET}
       - EMBED_RPC_SECRET=true
       - ARIA2RPCPORT=5656
       - BASIC_AUTH_USERNAME=${BASIC_AUTH_USERNAME}

@@ -1,0 +1,7 @@
+[Unit]
+Description=Cloudflare Active-Active LB Healthcheck & Auto-Failover
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/cf-lb-healthcheck.py

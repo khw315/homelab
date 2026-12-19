@@ -15,7 +15,7 @@ services:
     volumes:
       - /etc/localtime:/etc/localtime:ro
       - ./config:/config
-      - /mnt/data/CCTV:/media/frigate
+      - /mnt/cctv/CCTV:/media/frigate
       - type: tmpfs
         target: /tmp/cache
         tmpfs:
@@ -31,7 +31,7 @@ services:
 
     environment:
       FRIGATE_RTSP_PASSWORD: ${FRIGATE_RTSP_PASSWORD}
-      FRIGATE_JWT_SECRET: "changeme"
+      FRIGATE_JWT_SECRET: ${FRIGATE_JWT_SECRET}
 
     logging:
       driver: "json-file"

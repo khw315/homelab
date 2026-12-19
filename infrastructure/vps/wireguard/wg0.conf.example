@@ -1,18 +1,69 @@
-# Sanitized WireGuard hub configuration (/etc/wireguard/wg0.conf)
-# Generate keys with: wg genkey | tee privatekey | wg pubkey > publickey
-
 [Interface]
+PrivateKey = <REDACTED_WG_KEY>
 Address = 10.60.0.1/24
+MTU = 1420
 ListenPort = 51820
-PrivateKey = <VPS_WIREGUARD_PRIVATE_KEY>
 
-# Home Server (ubuntu-server)
+
+# Port Forwarding for qBittorrent (TCP & UDP)
+PostUp = iptables -t nat -A PREROUTING -i eth0 -p tcp --dport 52311 -j DNAT --to-destination 10.60.0.2
+PostUp = iptables -t nat -A PREROUTING -i eth0 -p udp --dport 52311 -j DNAT --to-destination 10.60.0.2
+PostUp = iptables -A FORWARD -i eth0 -o %i -p tcp --dport 52311 -d 10.60.0.2 -j ACCEPT
+PostUp = iptables -A FORWARD -i eth0 -o %i -p udp --dport 52311 -d 10.60.0.2 -j ACCEPT
+PostUp = iptables -t nat -A PREROUTING -i eth0 -p tcp --dport 50300 -j DNAT --to-destination 10.60.0.3
+PostUp = iptables -t nat -A PREROUTING -i eth0 -p udp --dport 50300 -j DNAT --to-destination 10.60.0.3
+PostUp = iptables -A FORWARD -i eth0 -o %i -p tcp --dport 50300 -d 10.60.0.3 -j ACCEPT
+PostUp = iptables -A FORWARD -i eth0 -o %i -p udp --dport 50300 -d 10.60.0.3 -j ACCEPT
+PostDown = iptables -t nat -D PREROUTING -i eth0 -p tcp --dport 50300 -j DNAT --to-destination 10.60.0.3
+PostDown = iptables -t nat -D PREROUTING -i eth0 -p udp --dport 50300 -j DNAT --to-destination 10.60.0.3
+PostDown = iptables -D FORWARD -i eth0 -o %i -p tcp --dport 50300 -d 10.60.0.3 -j ACCEPT
+PostDown = iptables -D FORWARD -i eth0 -o %i -p udp --dport 50300 -d 10.60.0.3 -j ACCEPT
+
+PreDown = iptables -t nat -D PREROUTING -i eth0 -p tcp --dport 52311 -j DNAT --to-destination 10.60.0.2
+PreDown = iptables -t nat -D PREROUTING -i eth0 -p udp --dport 52311 -j DNAT --to-destination 10.60.0.2
+PreDown = iptables -D FORWARD -i eth0 -o %i -p tcp --dport 52311 -d 10.60.0.2 -j ACCEPT
+PreDown = iptables -D FORWARD -i eth0 -o %i -p udp --dport 52311 -d 10.60.0.2 -j ACCEPT
+
+
+### begin Server ###
 [Peer]
-PublicKey = <HOME_SERVER_PUBLIC_KEY>
-PresharedKey = <OPTIONAL_PSK>
+PublicKey = <REDACTED_WG_KEY>
+PresharedKey = <REDACTED_WG_KEY>
 AllowedIPs = 10.60.0.2/32
-
-# Roaming / Admin Client Peers
+### end Server ###
+### begin docker ###
 [Peer]
-PublicKey = <CLIENT_1_PUBLIC_KEY>
+PublicKey = <REDACTED_WG_KEY>
+PresharedKey = <REDACTED_WG_KEY>
 AllowedIPs = 10.60.0.3/32
+### end docker ###
+### begin phone ###
+[Peer]
+PublicKey = <REDACTED_WG_KEY>
+PresharedKey = <REDACTED_WG_KEY>
+AllowedIPs = 10.60.0.4/32
+### end phone ###
+### begin laptop ###
+[Peer]
+PublicKey = <REDACTED_WG_KEY>
+PresharedKey = <REDACTED_WG_KEY>
+AllowedIPs = 10.60.0.5/32
+### end laptop ###
+#[disabled] ### begin diaz ###
+#[disabled] [Peer]
+#[disabled] PublicKey = <REDACTED_WG_KEY>
+#[disabled] PresharedKey = <REDACTED_WG_KEY>
+#[disabled] AllowedIPs = 10.60.0.6/32
+#[disabled] ### end diaz ###
+### begin Mikrotik ###
+[Peer]
+PublicKey = <REDACTED_WG_KEY>
+PresharedKey = <REDACTED_WG_KEY>
+AllowedIPs = 10.60.0.8/32
+### end Mikrotik ###
+### begin vps-2 ###
+[Peer]
+PublicKey = <REDACTED_WG_KEY>
+PresharedKey = <REDACTED_WG_KEY>
+AllowedIPs = 10.60.0.7/32
+### end vps-2 ###

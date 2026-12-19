@@ -2,7 +2,7 @@ name: server-stack-calendarr
 
 services:
   calendarr:
-    image: ghcr.io/homelab/calendarr:latest
+    image: ghcr.io/khw315/calendarr:latest
     restart: unless-stopped
     container_name: calendarr
     mem_limit: 150m

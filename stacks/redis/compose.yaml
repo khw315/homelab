@@ -4,9 +4,21 @@ services:
   redis:
     image: redis:8-alpine
     container_name: redis
-    command: redis-server --appendonly yes
+    command: redis-server --appendonly yes --maxmemory 256mb --maxmemory-policy noeviction
+    mem_limit: 320m
+    mem_reservation: 64m
+    memswap_limit: 320m
+    cpus: 1.0
+    pids_limit: 128
+    environment:
+      TZ: ${TZ}
     volumes:
       - redis_data:/data
+    logging:
+      driver: "json-file"
+      options:
+        max-file: "3"
+        max-size: "10m"
     healthcheck:
       test: ["CMD", "redis-cli", "ping"]
       interval: 10s

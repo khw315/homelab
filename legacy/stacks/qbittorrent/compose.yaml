@@ -15,9 +15,9 @@ services:
       - qbittorrent-config:/config
       # Matching hardcoded paths for download subdirectories across disks
       - /mnt/data/downloads:/data/mnt-1/downloads
-      - /mnt/data-2/downloads:/data/mnt-2/downloads
-      - /mnt/data-3/downloads:/data/mnt-3/downloads
-      - /mnt/data-4/downloads:/data/mnt-4/downloads
+      - /mnt/data-1/downloads:/data/mnt-2/downloads
+      - /mnt/data-1/downloads:/data/mnt-3/downloads
+      - /mnt/data-2/downloads:/data/mnt-4/downloads
     network_mode: "service:gluetun"
     restart: unless-stopped
 

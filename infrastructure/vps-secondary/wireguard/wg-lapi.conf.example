@@ -1,0 +1,10 @@
+[Interface]
+PrivateKey = <REDACTED_WG_KEY>
+Address = 10.60.0.7/24
+
+[Peer]
+PublicKey = <REDACTED_WG_KEY>
+PresharedKey = <REDACTED_WG_KEY>
+Endpoint = wg.example.com:51820
+AllowedIPs = 10.60.0.0/24
+PersistentKeepalive = 25

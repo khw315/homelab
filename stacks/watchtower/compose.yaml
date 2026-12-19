@@ -4,10 +4,6 @@ services:
     container_name: watchtower
     restart: unless-stopped
     environment:
-      # --- Registry & Authentication ---
-      REPO_USER: homelab
-      REPO_PASS: ${REPO_PASS}
-
       # --- General Options ---
       WATCHTOWER_NO_COLOR: "false"
       NO_COLOR: "false"
@@ -69,7 +65,7 @@ services:
         {{- end -}}
 
     volumes:
-      - /srv/homelab/.docker/config.json:/config.json:ro
+      - ./secrets/watchtower-config.json:/config.json:ro
       - /var/run/docker.sock:/var/run/docker.sock
       - /etc/localtime:/etc/localtime:ro
 

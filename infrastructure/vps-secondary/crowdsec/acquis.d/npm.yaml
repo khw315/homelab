@@ -1,0 +1,7 @@
+filenames:
+  - /home/homelab/npm/data/logs/proxy-host-*_access.log
+  - /home/homelab/npm/data/logs/proxy-host-*_error.log
+  - /home/homelab/npm/data/logs/default-host_access.log
+  - /home/homelab/npm/data/logs/fallback_http_access.log
+labels:
+  type: nginx-proxy-manager

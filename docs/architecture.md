@@ -7,7 +7,7 @@ The homelab spans three physical/virtual nodes coordinated through Cloudflare Ed
 | Node | Role | OS / Firmware | Hardware | Network Addresses |
 |---|---|---|---|---|
 | **Home Router** (`home-router`) | PPPoE WAN, NAT, DHCP, DoH, BTH VPN, Firewall | MikroTik RouterOS 7.25.2 | Dual-core ARM, 512 MB RAM | LAN `192.168.10.1/24`, BTH `10.99.0.1/24`, Modem `192.168.180.2/24` |
-| **Home Server** (`ubuntu-server`) | Primary compute, media, Arr suite, smart home, dev/productivity | Ubuntu 26.04.1 LTS | Intel Core i5-7500 (4C + QuickSync), 11 GiB RAM, 1 TB NVMe + 4x SATA (~2.8 TB) | LAN `192.168.10.2/24`, WG `10.60.0.2/32`, Tailscale `100.64.0.2` |
+| **Home Server** (`ubuntu-server`) | Primary compute, media, Arr suite, smart home, dev/productivity | Ubuntu 26.04.1 LTS | Intel Core i5-7500 (4C + QuickSync), 11 GiB RAM, 1 TB NVMe + 5x SATA (~4.6 TB) | LAN `192.168.10.2/24`, WG `10.60.0.2/32`, Tailscale `100.64.0.2` |
 | **Cloud Edge VPS** (`vps-edge`) | Public HTTPS reverse proxy, WireGuard hub, CrowdSec Central LAPI, Mail stack | Ubuntu 26.04.1 LTS | 1 vCPU, 2 GiB RAM, 58 GB disk | Public `198.51.100.10`, WG `10.60.0.1/24` |
 | **Secondary VPS** (`vps-secondary`) | Independent WireGuard node + CrowdSec Agent/Bouncer via `wg-lapi` | Ubuntu 26.04.1 LTS | 4 GiB RAM, 19 GB disk | Public `198.51.100.20`, `wg-lapi` `10.60.0.7/24` |
 
@@ -65,10 +65,11 @@ flowchart TD
 | Mount | Device | Capacity | Filesystem | Purpose |
 |---|---|---|---|---|
 | `/` | NVMe SSD | 953 GB | `ext4` | OS, Docker engine, container volumes, databases, configs |
-| `/mnt/data` | SATA SSD | 465 GB | `ext4` | High-IOPS working storage / downloads |
-| `/mnt/data-2` | SATA HDD | 931 GB | `ext4` | Media library storage |
-| `/mnt/data-3` | SATA HDD | 931 GB | `ext4` | Media library storage |
-| `/mnt/data-4` | SATA HDD | 465 GB | `ext4` | Secondary media / archive storage |
+| `/mnt/data-1` | SATA HDD | 1.8 TB | `ext4` | Primary media library storage |
+| `/mnt/data-2` | SATA HDD | 466 GB | `ext4` | Media library / working storage |
+| `/mnt/data-3` | SATA HDD | 932 GB | `ext4` | Media library storage |
+| `/mnt/data-4` | SATA HDD | 932 GB | `ext4` | Secondary media / archive storage |
+| `/mnt/cctv` | SATA SSD | 466 GB | `ext4` | Dedicated Frigate CCTV recordings (WD Blue SA510) |
 
 ## Design Principles
 

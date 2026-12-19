@@ -1,0 +1,14 @@
+Status: active
+Logging: on (low)
+Default: deny (incoming), allow (outgoing), allow (routed)
+New profiles: skip
+
+To                         Action      From
+--                         ------      ----
+<SSH_PORT>/tcp                  ALLOW IN    Anywhere                   # SSH hardened port
+51820/udp                  ALLOW IN    Anywhere                   # WireGuard wg0
+Anywhere on wg0            ALLOW IN    Anywhere                   # Allow WireGuard VPN traffic
+<SSH_PORT>/tcp (v6)             ALLOW IN    Anywhere (v6)              # SSH hardened port
+51820/udp (v6)             ALLOW IN    Anywhere (v6)              # WireGuard wg0
+Anywhere (v6) on wg0       ALLOW IN    Anywhere (v6)              # Allow WireGuard VPN traffic
+

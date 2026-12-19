@@ -7,7 +7,6 @@ log_compression: true
 log_max_size: 40
 log_max_backups: 3
 log_max_age: 30
-# Use http://127.0.0.1:8085/ on vps-edge, or http://10.60.0.1:8085/ on WireGuard peers
 api_url: http://127.0.0.1:8085/
 api_key: <CROWDSEC_BOUNCER_API_KEY>
 insecure_skip_verify: false

@@ -2,7 +2,7 @@ name: server-stack-utils
 
 services:
   speedrr:
-    image: ghcr.io/homelab/speedrr:latest
+    image: ghcr.io/khw315/speedrr:latest
     container_name: speedrr
     restart: unless-stopped
     mem_limit: 128m

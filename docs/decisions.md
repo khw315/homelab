@@ -28,7 +28,7 @@ Key design decisions behind this homelab, why they were chosen, and the trade-of
 
 ## ADR-003: Bare-Metal Ubuntu 26.04 LTS + `ext4` vs. Proxmox VE + ZFS
 
-- **Decision**: Run Docker Engine directly on bare-metal Ubuntu 26.04 LTS with `ext4` mounts (`/`, `/mnt/data` through `/mnt/data-4`).
+- **Decision**: Run Docker Engine directly on bare-metal Ubuntu 26.04 LTS with `ext4` mounts (`/`, `/mnt/data-1` through `/mnt/data-4`, and `/mnt/cctv`).
 - **Rationale**:
   - Maximizes usable RAM on an 11 GiB host (ZFS ARC + hypervisor overhead would significantly squeeze 49 active containers).
   - Simplifies Intel HD Graphics 630 QuickSync (`/dev/dri`) passthrough for both Jellyfin and Frigate without GPU virtualization/SR-IOV complexity.

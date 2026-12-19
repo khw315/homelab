@@ -1,9 +1,7 @@
 #!/usr/bin/env bash
-set -euo pipefail
-
+# Hanya kirim notifikasi saat sesi SSH dibuka
 [ "${PAM_TYPE:-}" = "open_session" ] || exit 0
 [ -r /etc/ssh/telegram-notify.env ] || exit 0
-
 # shellcheck source=/dev/null
 . /etc/ssh/telegram-notify.env
 
@@ -13,13 +11,14 @@ USER_NAME="${PAM_USER:-unknown}"
 RHOST="${PAM_RHOST:-unknown}"
 SERVICE="${PAM_SERVICE:-sshd}"
 
-TEXT="SSH Login Detected
-• Host: \`${HOST}\`
-• User: \`${USER_NAME}\`
-• Source IP: \`${RHOST}\`
-• Service: \`${SERVICE}\`
-• Time: \`${DATE}\`"
+TEXT="🔐 *SSH Login Detected*
+• *Host:* \`${HOST}\`
+• *User:* \`${USER_NAME}\`
+• *Source IP:* \`${RHOST}\`
+• *Service:* \`${SERVICE}\`
+• *Time:* \`${DATE}\`"
 
+# Jalankan di background dengan timeout singkat agar tidak pernah menghambat login SSH
 (
   curl -sS --max-time 5 -X POST \
     "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \

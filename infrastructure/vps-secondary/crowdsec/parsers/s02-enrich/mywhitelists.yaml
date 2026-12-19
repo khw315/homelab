@@ -1,0 +1,12 @@
+name: local/mywhitelists
+description: "Whitelist private networks, WireGuard, and Central LAPI VPS"
+whitelist:
+  reason: "Private / WireGuard / Central LAPI"
+  cidr:
+    - "127.0.0.1/8"
+    - "::1/128"
+    - "10.0.0.0/8"
+    - "172.16.0.0/12"
+    - "192.168.10.0/16"
+    - "198.51.100.10/32"
+    - "198.51.100.20/32"

@@ -11,7 +11,7 @@ services:
     environment:
       - MEMOS_INSTANCE_URLname=memos.example.com
       - MEMOS_DRIVER=postgres
-      - MEMOS_DSN=host=postgresql port=5432 user=postgres password=${POSTGRES_PASSWORD} dbname=memos sslmode=disable
+      - MEMOS_DSN=host=postgresql port=5432 user=postgres password=postgres dbname=memos sslmode=disable
     depends_on:
       - postgresql
     restart: unless-stopped

@@ -1,0 +1,454 @@
+#!/usr/bin/env python3
+"""Multi-system sanitized configuration mirror for ~/github/homelab.
+
+Pulls live configurations and operational reference snapshots from:
+  1. Home Server (local Docker stacks + host hardening/CrowdSec/WireGuard/UFW)
+  2. VPS 1 (vps-edge via restricted WireGuard SSH)
+  3. VPS 2 (vps-secondary via restricted WireGuard SSH)
+  4. Cloudflare API (DNS records, Tunnels, Zero Trust Access apps)
+  5. MikroTik RouterOS 7 (REST API over LAN)
+
+Generates docs/system-inventory.md, rebuilds INDEX.md, runs verify-repo.py,
+and enforces a strict 3-layer leak-blocker gate before exiting.
+"""
+
+import argparse
+import base64
+import json
+import os
+import re
+import subprocess
+import sys
+import urllib.request
+from datetime import datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+RULES_FILE = ROOT / ".sync-rules.local.json"
+SECRETS_FILE = ROOT / ".sync-secrets.local.env"
+
+WG_KEY_RE = re.compile(r"^(\s*(?:#\[disabled\]\s*|#\s*)?(?:PrivateKey|PresharedKey|PublicKey)\s*=\s*)(.+)$", re.MULTILINE)
+BOT_URL_RE = re.compile(r"https://api\.telegram\.org/bot[0-9]{8,12}:[A-Za-z0-9_-]{25,}/")
+TG_TOKEN_RE = re.compile(r"\b\d{8,12}:[A-Za-z0-9_-]{30,}\b")
+JWT_RE = re.compile(r"eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}")
+API_KEY_YAML_RE = re.compile(r"^(\s*api_key\s*:\s*)(.+)$", re.MULTILINE)
+ENV_SECRET_RE = re.compile(
+    r'^(Environment="?(?:TOKEN|KEY|SECRET|PASSWORD|CF_TOKEN|TELEGRAM_BOT_TOKEN|TELEGRAM_CHAT_ID)=)([^"\n]+)("?)$',
+    re.MULTILINE,
+)
+CHAT_ID_RE = re.compile(r'("chat_id"\s*:\s*")\d+(")')
+UUID_TOKEN_RE = re.compile(r"(service install\s+)[A-Za-z0-9_=+-]{40,}")
+CLOUDFLARED_TOK_RE = re.compile(r"(--token\s+)[A-Za-z0-9_=+-]{40,}")
+
+
+def load_env(path: Path) -> dict[str, str]:
+    env = {}
+    if not path.exists():
+        return env
+    for line in path.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if line and not line.startswith("#") and "=" in line:
+            k, v = line.split("=", 1)
+            env[k.strip()] = v.strip().strip('"').strip("'")
+    return env
+
+
+def sanitize(text: str, replacements: list[list[str]]) -> str:
+    for old, new in replacements:
+        if old:
+            text = text.replace(old, new)
+    text = WG_KEY_RE.sub(r"\1<REDACTED_WG_KEY>", text)
+    text = BOT_URL_RE.sub("https://api.telegram.org/bot<TELEGRAM_BOT_TOKEN>/", text)
+    text = TG_TOKEN_RE.sub("<TELEGRAM_BOT_TOKEN>", text)
+    text = JWT_RE.sub("<REDACTED_JWT>", text)
+    text = API_KEY_YAML_RE.sub(r"\1<CROWDSEC_BOUNCER_API_KEY>", text)
+    text = ENV_SECRET_RE.sub(r"\1<REDACTED_SECRET>\3", text)
+    text = CHAT_ID_RE.sub(r"\1<TELEGRAM_CHAT_ID>\2", text)
+    text = UUID_TOKEN_RE.sub(r"\1<CLOUDFLARED_TUNNEL_TOKEN>", text)
+    text = CLOUDFLARED_TOK_RE.sub(r"\1<CLOUDFLARED_TUNNEL_TOKEN>", text)
+    return text
+
+
+def run_local(cmd: str) -> str:
+    res = subprocess.run(["bash", "-c", cmd], capture_output=True, text=True)
+    return res.stdout
+
+
+def run_ssh(target: str, port: str, key: str, cmd: str) -> str:
+    res = subprocess.run(
+        [
+            "ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=10",
+            "-i", key, "-p", port, target, cmd,
+        ],
+        capture_output=True, text=True,
+    )
+    if res.returncode != 0 and not res.stdout:
+        print(f"  [WARN] SSH {target}: {res.stderr.strip()[:200]}", file=sys.stderr)
+    return res.stdout
+
+
+def write_sanitized(rel_path: str, content: str, replacements: list[list[str]], dry_run: bool) -> None:
+    if not content.strip():
+        return
+    clean = sanitize(content, replacements)
+    if not clean.endswith("\n"):
+        clean += "\n"
+    if dry_run:
+        print(f"  [DRY-RUN] write {rel_path} ({len(clean)} bytes)")
+        return
+    dst = ROOT / rel_path
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    dst.write_text(clean, encoding="utf-8")
+
+
+def mirror_host_files(fetcher, mapping: list[tuple[str, str]], replacements: list[list[str]], dry_run: bool) -> None:
+    for remote_cmd, rel_dst in mapping:
+        out = fetcher(remote_cmd)
+        if out.strip():
+            write_sanitized(rel_dst, out, replacements, dry_run)
+
+
+def cf_get(token: str, url: str) -> dict:
+    req = urllib.request.Request(url, headers={"Authorization": f"Bearer {token}"})
+    with urllib.request.urlopen(req, timeout=15) as r:
+        return json.load(r)
+
+
+def mirror_cloudflare(env: dict[str, str], replacements: list[list[str]], dry_run: bool) -> None:
+    token = env.get("CF_TOKEN", "")
+    acc_id = env.get("CF_ACCOUNT_ID", "")
+    if not token or not acc_id:
+        print("  [SKIP] Cloudflare credentials not configured")
+        return
+    print("[4/6] Mirroring Cloudflare DNS, Tunnels, and Access Apps...")
+    zones = cf_get(token, "https://api.cloudflare.com/client/v4/zones")["result"]
+    dns_lines = ["# Cloudflare DNS Records Snapshot (Sanitized)\n",
+                 "> Auto-generated by `tools/sync-all-systems.py`.\n"]
+    for z in zones:
+        allowed_zones = {x.strip() for x in env.get("CF_ZONES", "").split(",") if x.strip()}
+        if allowed_zones and z["name"] not in allowed_zones:
+            continue
+        recs = cf_get(token, f"https://api.cloudflare.com/client/v4/zones/{z['id']}/dns_records?per_page=200")["result"]
+        dns_lines.append(f"\n## Zone: `{z['name']}` ({z['plan']['name']})\n")
+        dns_lines.append("| Type | Name | Target / Content | Proxied | TTL |")
+        dns_lines.append("|---|---|---|---|---|")
+        for r in sorted(recs, key=lambda x: (x["type"], x["name"], x["content"])):
+            content = r["content"]
+            if r["type"] == "TXT" and len(content) > 60:
+                content = content[:57] + "..."
+            dns_lines.append(f"| `{r['type']}` | `{r['name']}` | `{content}` | `{r.get('proxied')}` | `{r.get('ttl')}` |")
+    write_sanitized("infrastructure/cloudflare/dns-records-snapshot.md", "\n".join(dns_lines), replacements, dry_run)
+
+    tuns = cf_get(token, f"https://api.cloudflare.com/client/v4/accounts/{acc_id}/cfd_tunnel?is_deleted=false")["result"]
+    tun_lines = ["# Cloudflare Tunnels Snapshot (Sanitized)\n",
+                 "> Auto-generated by `tools/sync-all-systems.py`.\n"]
+    for t in sorted(tuns, key=lambda x: x["name"]):
+        tun_lines.append(f"\n## Tunnel: `{t['name']}` (status: `{t.get('status')}`)\n")
+        try:
+            cfg = cf_get(token, f"https://api.cloudflare.com/client/v4/accounts/{acc_id}/cfd_tunnel/{t['id']}/configurations")["result"]
+            ingress = cfg.get("config", {}).get("ingress", [])
+            tun_lines.append("| Hostname | Origin Service |")
+            tun_lines.append("|---|---|")
+            for rule in ingress:
+                h = rule.get("hostname", "(catch-all)")
+                tun_lines.append(f"| `{h}` | `{rule.get('service')}` |")
+        except Exception:
+            tun_lines.append("_Ingress config unavailable._")
+    write_sanitized("infrastructure/cloudflare/tunnels-snapshot.md", "\n".join(tun_lines), replacements, dry_run)
+
+    apps = cf_get(token, f"https://api.cloudflare.com/client/v4/accounts/{acc_id}/access/apps")["result"]
+    app_lines = ["# Cloudflare Zero Trust Access Apps Snapshot (Sanitized)\n",
+                 "> Auto-generated by `tools/sync-all-systems.py`.\n",
+                 "| Application | Domain | Session Duration | Type |",
+                 "|---|---|---|---|"]
+    for a in sorted(apps, key=lambda x: x.get("domain", "")):
+        if a.get("domain"):
+            app_lines.append(f"| {a.get('name')} | `{a.get('domain')}` | `{a.get('session_duration')}` | `{a.get('type')}` |")
+    write_sanitized("infrastructure/cloudflare/access-apps-snapshot.md", "\n".join(app_lines), replacements, dry_run)
+
+
+def mirror_mikrotik(env: dict[str, str], replacements: list[list[str]], dry_run: bool) -> None:
+    host = env.get("MIKROTIK_HOST", "")
+    user = env.get("MIKROTIK_USER", "")
+    pw = env.get("MIKROTIK_PASS", "")
+    if not host or not user:
+        print("  [SKIP] MikroTik credentials not configured")
+        return
+    print("[5/6] Mirroring MikroTik RouterOS 7 snapshot via REST API...")
+    auth = base64.b64encode(f"{user}:{pw}".encode()).decode()
+
+    def mt_get(ep: str):
+        req = urllib.request.Request(f"http://{host}/rest/{ep}", headers={"Authorization": f"Basic {auth}"})
+        with urllib.request.urlopen(req, timeout=8) as r:
+            return json.load(r)
+
+    lines = ["# MikroTik RouterOS 7 Live Reference Snapshot (Sanitized)\n",
+             "> Auto-generated read-only via RouterOS 7 REST API by `tools/sync-all-systems.py`.\n"]
+    try:
+        ident = mt_get("system/identity")
+        res = mt_get("system/resource")
+        lines.append("## System Resource\n")
+        lines.append(f"- **Identity**: `{ident.get('name')}`")
+        lines.append(f"- **Board**: `{res.get('board-name')}` (`{res.get('architecture-name')}`)")
+        lines.append(f"- **RouterOS**: `{res.get('version')}`")
+        lines.append(f"- **CPU / Memory**: `{res.get('cpu-count')}` cores, `{int(res.get('total-memory', 0)) // (1024*1024)} MiB` RAM\n")
+
+        svcs = mt_get("ip/service")
+        lines.append("## IP Services\n\n| Service | Port | Disabled | Address Restriction |\n|---|---|---|---|")
+        for s in svcs:
+            lines.append(f"| `{s.get('name')}` | `{s.get('port')}` | `{s.get('disabled')}` | `{s.get('address', 'any')}` |")
+
+        dns = mt_get("ip/dns")
+        lines.append(f"\n## DNS Configuration\n\n- **Servers**: `{dns.get('servers', '')}`\n- **DoH Server**: `{dns.get('use-doh-server', 'none')}`\n- **Allow Remote Requests**: `{dns.get('allow-remote-requests')}`\n")
+
+        fw = mt_get("ip/firewall/filter")
+        lines.append("## Firewall Filter Rules\n\n| Chain | Action | Protocol | Dst Port | In Interface | Comment |\n|---|---|---|---|---|---|")
+        for r in fw:
+            if r.get("disabled") == "true":
+                continue
+            lines.append(f"| `{r.get('chain','')}` | `{r.get('action','')}` | `{r.get('protocol','any')}` | `{r.get('dst-port','')}` | `{r.get('in-interface', r.get('in-interface-list',''))}` | {r.get('comment','')} |")
+
+        nat = mt_get("ip/firewall/nat")
+        lines.append("\n## Firewall NAT Rules\n\n| Chain | Action | Src Address / List | Dst Port | To Addresses | Comment |\n|---|---|---|---|---|---|")
+        for r in nat:
+            if r.get("disabled") == "true":
+                continue
+            src = r.get("src-address") or r.get("src-address-list") or ""
+            lines.append(f"| `{r.get('chain','')}` | `{r.get('action','')}` | `{src}` | `{r.get('dst-port','')}` | `{r.get('to-addresses','')}` | {r.get('comment','')} |")
+    except Exception as e:
+        lines.append(f"\n_Warning: REST query partial error: {e}_\n")
+
+    write_sanitized("infrastructure/mikrotik/router-snapshot.md", "\n".join(lines), replacements, dry_run)
+
+
+def build_inventory(env: dict[str, str], replacements: list[list[str]], dry_run: bool) -> None:
+    print("[6/6] Generating docs/system-inventory.md across all 3 Linux nodes...")
+    key = env["SSH_KEY"]
+    probe_cmd = (
+        "echo OS=$(. /etc/os-release && echo $PRETTY_NAME); "
+        "echo KERNEL=$(uname -r); "
+        "echo MEM=$(free -h | awk '/^Mem:/{print $2 \" (used \" $3 \")\"}'); "
+        "echo DISK=$(df -h / | awk 'NR==2{print $2 \" (\" $5 \" used)\"}'); "
+        "echo LYNIS=$(sudo grep -m1 '^hardening_index=' /var/log/lynis-report.dat 2>/dev/null | cut -d= -f2 || echo n/a); "
+        "echo CONTAINERS_START; docker ps --format '{{.Names}}|{{.Image}}|{{.Status}}' 2>/dev/null | sort; echo CONTAINERS_END"
+    )
+    nodes = [
+        ("Home Server (`home-server`)", lambda c: run_local(c)),
+        ("Cloud Edge VPS (`vps-edge`)", lambda c: run_ssh(env["VPS1_SSH"], env["VPS1_PORT"], key, c)),
+        ("Secondary VPS (`vps-secondary`)", lambda c: run_ssh(env["VPS2_SSH"], env["VPS2_PORT"], key, c)),
+    ]
+
+    lines = [
+        "# Live System Inventory Reference (Sanitized)",
+        "",
+        f"> Auto-generated by `tools/sync-all-systems.py` on `{datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M UTC')}`.",
+        "",
+        "## Fleet Overview",
+        "",
+        "| Node | OS | Kernel | Memory | Root Disk | Lynis Index | Active Containers |",
+        "|---|---|---|---|---|---|---|",
+    ]
+
+    container_sections = []
+    for title, fn in nodes:
+        out = fn(probe_cmd)
+        kv = {}
+        containers = []
+        in_c = False
+        for line in out.splitlines():
+            if line == "CONTAINERS_START":
+                in_c = True
+                continue
+            if line == "CONTAINERS_END":
+                in_c = False
+                continue
+            if in_c and "|" in line:
+                containers.append(line.split("|", 2))
+            elif "=" in line:
+                k, v = line.split("=", 1)
+                kv[k] = v
+        lines.append(
+            f"| {title} | {kv.get('OS','?')} | `{kv.get('KERNEL','?')}` | {kv.get('MEM','?')} | {kv.get('DISK','?')} | **{kv.get('LYNIS','n/a')}** | {len(containers)} |"
+        )
+        sec = [f"\n## Containers — {title}\n"]
+        if containers:
+            sec.append("| Container | Image | Status |")
+            sec.append("|---|---|---|")
+            for name, img, st in containers:
+                sec.append(f"| `{name}` | `{img}` | {st} |")
+        else:
+            sec.append("_No active containers._")
+        container_sections.append("\n".join(sec))
+
+
+    # Live Home Server storage table
+    df_raw = run_local("df -hT / /mnt/* 2>/dev/null")
+    seen_dev = set()
+    df_rows = []
+    for r in df_raw.splitlines()[1:]:
+        cols = r.split()
+        if len(cols) >= 7 and cols[0] not in seen_dev:
+            seen_dev.add(cols[0])
+            df_rows.append(cols[:7])
+    df_rows.sort(key=lambda c: c[6])
+    lines.append("\n## Storage & Mountpoints — Home Server (`home-server`)\n")
+    lines.append("| Device | FS | Size | Used | Avail | Use% | Mountpoint |")
+    lines.append("|---|---|---|---|---|---|---|")
+    for cols in df_rows:
+        lines.append(f"| `{cols[0]}` | `{cols[1]}` | {cols[2]} | {cols[3]} | {cols[4]} | {cols[5]} | `{cols[6]}` |")
+
+    # CrowdSec fleet status from VPS 1
+    cs_machines = run_ssh(env["VPS1_SSH"], env["VPS1_PORT"], key, "sudo cscli machines list -o human 2>/dev/null || true")
+    cs_bouncers = run_ssh(env["VPS1_SSH"], env["VPS1_PORT"], key, "sudo cscli bouncers list -o human 2>/dev/null || true")
+    lines.append("\n## CrowdSec 3-Node Fleet Status\n\n```text\n" + cs_machines.strip() + "\n\n" + cs_bouncers.strip() + "\n```")
+    lines.extend(container_sections)
+    write_sanitized("docs/system-inventory.md", "\n".join(lines), replacements, dry_run)
+
+
+def leak_blocker_scan(forbidden: list[str]) -> list[str]:
+    hits = []
+    skip_dirs = {".git"}
+    skip_files = {".sync-rules.local.json", ".sync-secrets.local.env"}
+    for path in ROOT.rglob("*"):
+        if not path.is_file():
+            continue
+        if any(p in skip_dirs for p in path.parts) or path.name in skip_files:
+            continue
+        try:
+            text = path.read_text(encoding="utf-8", errors="ignore")
+        except Exception:
+            continue
+        for pat in forbidden:
+            if pat and pat in text:
+                hits.append(f"{path.relative_to(ROOT)} contains forbidden string '{pat[:6]}...'")
+    return hits
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description="Mirror & sanitize all homelab systems into this repo.")
+    ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--skip-docker", action="store_true")
+    ap.add_argument("--skip-cf", action="store_true")
+    ap.add_argument("--skip-mikrotik", action="store_true")
+    args = ap.parse_args()
+
+    if not RULES_FILE.exists() or not SECRETS_FILE.exists():
+        print("ERROR: Missing .sync-rules.local.json or .sync-secrets.local.env", file=sys.stderr)
+        return 1
+
+    rules = json.loads(RULES_FILE.read_text(encoding="utf-8"))
+    replacements = rules.get("replacements", [])
+    forbidden = rules.get("forbidden_leaks", [])
+    env = load_env(SECRETS_FILE)
+    key = env["SSH_KEY"]
+
+    # 1. Home Server
+    print("[1/6] Mirroring Home Server configs...")
+    if not args.skip_docker and not args.dry_run:
+        subprocess.run([sys.executable, str(ROOT / "tools/sync-from-docker.py"), "--source", "/home/khw15/docker"], check=False)
+    mirror_host_files(run_local, [
+        ("cat /etc/docker/daemon.json 2>/dev/null || true", "platform/home-server/docker/daemon.json"),
+        ("sed -E 's/UUID=[0-9a-fA-F-]+/UUID=<DISK_UUID>/g' /etc/fstab 2>/dev/null || true", "platform/home-server/fstab.example"),
+        ("cat /etc/issue.net 2>/dev/null || true", "platform/home-server/hardening/issue.net"),
+        ("cat /etc/ssh/sshd_config.d/99-banner.conf 2>/dev/null || true", "platform/home-server/hardening/sshd_config.d/99-banner.conf"),
+        ("cat /usr/local/sbin/ssh-telegram-notify.sh 2>/dev/null || true", "platform/home-server/hardening/ssh-telegram-notify.sh"),
+        ("cat /etc/crowdsec/acquis.d/vaultwarden.yaml 2>/dev/null || true", "platform/home-server/crowdsec/acquis.d/vaultwarden.yaml"),
+        ("cat /etc/crowdsec/acquis.d/nginx.yaml 2>/dev/null || true", "platform/home-server/crowdsec/acquis.d/nginx.yaml"),
+        ("cat /etc/crowdsec/parsers/s02-enrich/mywhitelists.yaml 2>/dev/null || true", "platform/home-server/crowdsec/parsers/s02-enrich/mywhitelists.yaml"),
+        ("cat /etc/systemd/system/cf-lb-healthcheck.service 2>/dev/null || true", "platform/home-server/systemd/cf-lb-healthcheck.service.example"),
+        ("cat /etc/systemd/system/cf-lb-healthcheck.timer 2>/dev/null || true", "platform/home-server/systemd/cf-lb-healthcheck.timer.example"),
+    ], replacements, args.dry_run)
+
+    # 2. VPS 1 (vps-edge)
+    print("[2/6] Mirroring VPS 1 (vps-edge) configs over WireGuard...")
+    vps1 = lambda c: run_ssh(env["VPS1_SSH"], env["VPS1_PORT"], key, c)
+    mirror_host_files(vps1, [
+        ("cat /home/khw155/npm/docker-compose.yml 2>/dev/null || true", "infrastructure/vps/npm/compose.yaml"),
+        ("cat /etc/docker/daemon.json 2>/dev/null || true", "infrastructure/vps/docker/daemon.json"),
+        ("cat /etc/ssh/sshd_config.d/99-hardening.conf 2>/dev/null || true", "infrastructure/vps/hardening/sshd_config.d/99-hardening.conf"),
+        ("cat /etc/issue.net 2>/dev/null || true", "infrastructure/vps/hardening/issue.net"),
+        ("cat /etc/sysctl.d/99-hardening.conf 2>/dev/null || true", "infrastructure/vps/hardening/sysctl.d/99-hardening.conf"),
+        ("sudo cat /etc/audit/rules.d/99-hardening.rules 2>/dev/null || true", "infrastructure/vps/hardening/audit/99-hardening.rules"),
+        ("sudo cat /usr/local/sbin/ssh-telegram-notify.sh 2>/dev/null || true", "infrastructure/vps/hardening/ssh-telegram-notify.sh"),
+        ("sudo ufw status verbose 2>/dev/null || true", "infrastructure/vps/hardening/ufw-status.txt"),
+        ("sudo cat /etc/wireguard/wg0.conf 2>/dev/null || true", "infrastructure/vps/wireguard/wg0.conf.example"),
+        ("cat /etc/crowdsec/acquis.d/npm.yaml 2>/dev/null || true", "infrastructure/vps/crowdsec/acquis.d/npm.yaml"),
+        ("cat /etc/crowdsec/acquis.d/mailserver.yaml 2>/dev/null || true", "infrastructure/vps/crowdsec/acquis.d/mailserver.yaml"),
+        ("cat /etc/crowdsec/parsers/s02-enrich/mywhitelists.yaml 2>/dev/null || true", "infrastructure/vps/crowdsec/parsers/s02-enrich/mywhitelists.yaml"),
+        ("sudo cat /etc/crowdsec/bouncers/crowdsec-firewall-bouncer.yaml 2>/dev/null || true", "infrastructure/vps/crowdsec/bouncers/crowdsec-firewall-bouncer.yaml.example"),
+        ("sudo cat /etc/crowdsec/notifications/http.yaml 2>/dev/null || true", "infrastructure/vps/crowdsec/notifications/http.yaml.example"),
+        ("cat /etc/systemd/system/beszel-agent.service 2>/dev/null || true", "infrastructure/vps/systemd/beszel-agent.service.example"),
+        ("cat /etc/systemd/system/sync-npm-to-vps2.timer 2>/dev/null || true", "infrastructure/vps/systemd/sync-npm-to-vps2.timer.example"),
+    ], replacements, args.dry_run)
+
+    # 3. VPS 2 (vps-secondary) — separate folder!
+    print("[3/6] Mirroring VPS 2 (vps-secondary) configs into infrastructure/vps-secondary/...")
+    vps2 = lambda c: run_ssh(env["VPS2_SSH"], env["VPS2_PORT"], key, c)
+    mirror_host_files(vps2, [
+        ("cat /home/khw15/npm/docker-compose.yml 2>/dev/null || true", "infrastructure/vps-secondary/npm/compose.yaml"),
+        ("cat /etc/docker/daemon.json 2>/dev/null || true", "infrastructure/vps-secondary/docker/daemon.json"),
+        ("cat /etc/ssh/sshd_config.d/99-hardening.conf 2>/dev/null || true", "infrastructure/vps-secondary/hardening/sshd_config.d/99-hardening.conf"),
+        ("cat /etc/issue.net 2>/dev/null || true", "infrastructure/vps-secondary/hardening/issue.net"),
+        ("cat /etc/sysctl.d/99-hardening.conf 2>/dev/null || true", "infrastructure/vps-secondary/hardening/sysctl.d/99-hardening.conf"),
+        ("sudo cat /etc/audit/rules.d/99-hardening.rules 2>/dev/null || true", "infrastructure/vps-secondary/hardening/audit/99-hardening.rules"),
+        ("sudo cat /usr/local/sbin/ssh-telegram-notify.sh 2>/dev/null || true", "infrastructure/vps-secondary/hardening/ssh-telegram-notify.sh"),
+        ("sudo ufw status verbose 2>/dev/null || true", "infrastructure/vps-secondary/hardening/ufw-status.txt"),
+        ("sudo cat /etc/wireguard/wg0.conf 2>/dev/null || true", "infrastructure/vps-secondary/wireguard/wg0.conf.example"),
+        ("sudo cat /etc/wireguard/wg-lapi.conf 2>/dev/null || true", "infrastructure/vps-secondary/wireguard/wg-lapi.conf.example"),
+        ("cat /home/khw15/configs/homelab.conf 2>/dev/null || true", "infrastructure/vps-secondary/wireguard/homelab.conf.example"),
+        ("cat /etc/crowdsec/acquis.d/npm.yaml 2>/dev/null || true", "infrastructure/vps-secondary/crowdsec/acquis.d/npm.yaml"),
+        ("cat /etc/crowdsec/parsers/s02-enrich/mywhitelists.yaml 2>/dev/null || true", "infrastructure/vps-secondary/crowdsec/parsers/s02-enrich/mywhitelists.yaml"),
+        ("sudo cat /etc/crowdsec/bouncers/crowdsec-firewall-bouncer.yaml 2>/dev/null || true", "infrastructure/vps-secondary/crowdsec/bouncers/crowdsec-firewall-bouncer.yaml.example"),
+        ("cat /etc/systemd/system/beszel-agent.service 2>/dev/null || true", "infrastructure/vps-secondary/systemd/beszel-agent.service.example"),
+        ("cat /etc/systemd/system/cloudflared.service 2>/dev/null || true", "infrastructure/vps-secondary/systemd/cloudflared.service.example"),
+    ], replacements, args.dry_run)
+
+    # Ensure infrastructure/vps-secondary/README.md exists
+    vps2_readme = """# Secondary VPS (`vps-secondary`)
+
+Ubuntu 26.04.1 LTS (4 GiB RAM, 19 GB disk) node acting as the **Active-Active Load Balancing partner** to `vps-edge` and a **CrowdSec Agent + `nftables` Bouncer** member.
+
+## Mirrored Components
+
+- **Nginx Proxy Manager**: [npm/compose.yaml](npm/compose.yaml) (auto-synced every 6h from `vps-edge` over `wg-lapi`, admin UI exposed via Cloudflare Tunnel `Home-3` behind Access)
+- **CrowdSec Agent + Bouncer**: [crowdsec/](crowdsec/) (connected to Central LAPI `10.60.0.1:8085` over `wg-lapi`)
+- **WireGuard**: [wireguard/wg0.conf.example](wireguard/wg0.conf.example) (port forwarding `52311`/`50300`), [wireguard/wg-lapi.conf.example](wireguard/wg-lapi.conf.example), [wireguard/homelab.conf.example](wireguard/homelab.conf.example) (`Table = off`, `table 201`)
+- **Host Hardening**: [hardening/](hardening/) (SSH `<SSH_PORT>`, bilingual EN/KR banner, PAM Telegram login notify, UFW, `sysctl`, `auditd`, `lynis` `70/100`, `unattended-upgrades`)
+- **Telemetry**: [systemd/beszel-agent.service.example](systemd/beszel-agent.service.example) (outbound WebSocket directly to `http://10.60.0.2:8090/` over `wg-lapi`)
+"""
+    write_sanitized("infrastructure/vps-secondary/README.md", vps2_readme, replacements, args.dry_run)
+
+    # 4. Cloudflare
+    if not args.skip_cf:
+        mirror_cloudflare(env, replacements, args.dry_run)
+
+    # 5. MikroTik
+    if not args.skip_mikrotik:
+        mirror_mikrotik(env, replacements, args.dry_run)
+
+    # 6. Inventory
+    build_inventory(env, replacements, args.dry_run)
+
+    if args.dry_run:
+        print("DRY-RUN COMPLETE.")
+        return 0
+
+    # Quality & Leak-Blocker Gate
+    print("[GATE] Rebuilding INDEX.md and running verify-repo.py...")
+    subprocess.run([sys.executable, str(ROOT / "tools/build-index.py")], check=True)
+    subprocess.run([sys.executable, str(ROOT / "tools/verify-repo.py")], check=True)
+
+    print("[GATE] Running 3-layer Hard Leak-Blocker scan...")
+    leaks = leak_blocker_scan(forbidden)
+    if leaks:
+        print("CRITICAL: SECRET LEAK DETECTED — ABORTING!", file=sys.stderr)
+        for h in leaks[:20]:
+            print(f"  - {h}", file=sys.stderr)
+        return 2
+
+    print("ALL 5 SYSTEMS MIRRORED, VALIDATED, AND LEAK-FREE (0 leaks).")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

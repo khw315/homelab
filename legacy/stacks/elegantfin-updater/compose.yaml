@@ -2,7 +2,7 @@ name: server-stack-elegantfin-updater
 
 services:
   elegantfin-updater:
-    image: ghcr.io/homelab/elegantfin-downloader:latest
+    image: ghcr.io/khw315/elegantfin-downloader:latest
     container_name: elegantfin-updater
     volumes:
       - elegantfin-data:/data

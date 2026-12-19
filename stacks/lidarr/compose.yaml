@@ -16,9 +16,9 @@ services:
       - lidarr-config:/config
       - /srv/homelab/Music:/music
       - /srv/homelab/Downloads:/srv/homelab/Downloads
-      - /mnt/data-2/downloads:/mnt/data-2/downloads
-      - /mnt/data-2/downloads/slskd:/downloads/slskd
-      - /mnt/data-3/downloads:/mnt/data-3/downloads
+      - /mnt/data-1/downloads:/mnt/data-1/downloads
+      - /srv/homelab/Downloads/slskd:/downloads/slskd
+      - /mnt/data-1/downloads:/mnt/data-1/downloads
     mem_limit: 512m
     mem_reservation: 128m
     memswap_limit: 512m

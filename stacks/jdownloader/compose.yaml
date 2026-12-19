@@ -26,9 +26,9 @@ services:
        SECURE_CONNECTION: 0  # Set to 1 if enabling selfsigned HTTPS directly on port 5800
 
       # MyJDownloader Configuration
-       MYJDOWNLOADER_EMAIL: admin@example.org
+       MYJDOWNLOADER_EMAIL: afaisalalmunawar0315@gmail.com
        MYJDOWNLOADER_PASSWORD: ${MYJDOWNLOADER_PASSWORD}
-       MYJDOWNLOADER_DEVICE_NAME: "home-router on Docker"
+       MYJDOWNLOADER_DEVICE_NAME: "500WON on Docker"
 
     # Data volume parameters
     volumes:

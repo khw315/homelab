@@ -41,6 +41,7 @@ Map of every file in this repository. Active stacks and archived legacy stacks a
 | [docs/runbooks.md](docs/runbooks.md) | Day-2 operational runbooks: adding services, secret rotation, DR drills, repo sync |
 | [docs/security.md](docs/security.md) | Defense-in-depth controls and deliberate trade-offs |
 | [docs/smart-home.md](docs/smart-home.md) | Home Assistant, Frigate NVR, Frigate Notify, MQTT, CCTV isolation |
+| [docs/system-inventory.md](docs/system-inventory.md) |  |
 | [docs/traffic-flows.md](docs/traffic-flows.md) | End-to-end Mermaid sequence diagrams for Tier 1, Tier 2, Mail, and LAN DNS |
 
 ### Diagrams — `docs/diagrams/`
@@ -103,7 +104,7 @@ Each folder contains a sanitized `compose.yaml`, optional `.env.example` (keys o
 | [memos](stacks/memos/) | [.env.example](stacks/memos/.env.example), [compose.yaml](stacks/memos/compose.yaml) |
 | [mikrotik-telegram-bot](stacks/mikrotik-telegram-bot/) | [.env.example](stacks/mikrotik-telegram-bot/.env.example), [compose.yaml](stacks/mikrotik-telegram-bot/compose.yaml) |
 | [mqtt](stacks/mqtt/) | [compose.yaml](stacks/mqtt/compose.yaml), [config/config/mosquitto.conf](stacks/mqtt/config/config/mosquitto.conf) |
-| [navidrome](stacks/navidrome/) | [compose.yaml](stacks/navidrome/compose.yaml) |
+| [navidrome](stacks/navidrome/) | [.env.example](stacks/navidrome/.env.example), [compose.yaml](stacks/navidrome/compose.yaml) |
 | [nginx](stacks/nginx/) | [.env.example](stacks/nginx/.env.example), [compose.yaml](stacks/nginx/compose.yaml), [config/nginx.conf](stacks/nginx/config/nginx.conf) |
 | [ntfy](stacks/ntfy/) | [.env.example](stacks/ntfy/.env.example), [compose.yaml](stacks/ntfy/compose.yaml), [config/server.yml](stacks/ntfy/config/server.yml) |
 | [openproject](stacks/openproject/) | [.env.example](stacks/openproject/.env.example), [compose.yaml](stacks/openproject/compose.yaml) |
@@ -112,7 +113,7 @@ Each folder contains a sanitized `compose.yaml`, optional `.env.example` (keys o
 | [profilarr](stacks/profilarr/) | [.env.example](stacks/profilarr/.env.example), [compose.yaml](stacks/profilarr/compose.yaml) |
 | [qbt-api](stacks/qbt-api/) | [.env.example](stacks/qbt-api/.env.example), [compose.yaml](stacks/qbt-api/compose.yaml) |
 | [r18](stacks/r18/) | [.env.example](stacks/r18/.env.example), [compose.yaml](stacks/r18/compose.yaml) |
-| [redis](stacks/redis/) | [compose.yaml](stacks/redis/compose.yaml) |
+| [redis](stacks/redis/) | [.env.example](stacks/redis/.env.example), [compose.yaml](stacks/redis/compose.yaml) |
 | [seerr](stacks/seerr/) | [.env.example](stacks/seerr/.env.example), [compose.yaml](stacks/seerr/compose.yaml) |
 | [shoutrrr](stacks/shoutrrr/) | [compose.yaml](stacks/shoutrrr/compose.yaml) |
 | [slskd](stacks/slskd/) | [.env.example](stacks/slskd/.env.example), [compose.yaml](stacks/slskd/compose.yaml) |
@@ -132,8 +133,11 @@ Each folder contains a sanitized `compose.yaml`, optional `.env.example` (keys o
 | File | Area |
 |---|---|
 | [infrastructure/cloudflare/README.md](infrastructure/cloudflare/README.md) | CLOUDFLARE |
+| [infrastructure/cloudflare/access-apps-snapshot.md](infrastructure/cloudflare/access-apps-snapshot.md) | CLOUDFLARE |
+| [infrastructure/cloudflare/dns-records-snapshot.md](infrastructure/cloudflare/dns-records-snapshot.md) | CLOUDFLARE |
 | [infrastructure/cloudflare/dns-records.md](infrastructure/cloudflare/dns-records.md) | CLOUDFLARE |
 | [infrastructure/cloudflare/r2-storage.md](infrastructure/cloudflare/r2-storage.md) | CLOUDFLARE |
+| [infrastructure/cloudflare/tunnels-snapshot.md](infrastructure/cloudflare/tunnels-snapshot.md) | CLOUDFLARE |
 | [infrastructure/cloudflare/tunnels.md](infrastructure/cloudflare/tunnels.md) | CLOUDFLARE |
 | [infrastructure/cloudflare/zero-trust-access.md](infrastructure/cloudflare/zero-trust-access.md) | CLOUDFLARE |
 | [infrastructure/mail/.env.example](infrastructure/mail/.env.example) | MAIL |
@@ -149,6 +153,7 @@ Each folder contains a sanitized `compose.yaml`, optional `.env.example` (keys o
 | [infrastructure/mail/unbound/unbound.conf](infrastructure/mail/unbound/unbound.conf) | MAIL |
 | [infrastructure/mikrotik/README.md](infrastructure/mikrotik/README.md) | MIKROTIK |
 | [infrastructure/mikrotik/router-config.rsc](infrastructure/mikrotik/router-config.rsc) | MIKROTIK |
+| [infrastructure/mikrotik/router-snapshot.md](infrastructure/mikrotik/router-snapshot.md) | MIKROTIK |
 | [infrastructure/vps/README.md](infrastructure/vps/README.md) | VPS |
 | [infrastructure/vps/crowdsec/README.md](infrastructure/vps/crowdsec/README.md) | VPS |
 | [infrastructure/vps/crowdsec/acquis.d/mailserver.yaml](infrastructure/vps/crowdsec/acquis.d/mailserver.yaml) | VPS |
@@ -164,6 +169,7 @@ Each folder contains a sanitized `compose.yaml`, optional `.env.example` (keys o
 | [infrastructure/vps/hardening/sshd_config.d/99-hardening.conf](infrastructure/vps/hardening/sshd_config.d/99-hardening.conf) | VPS |
 | [infrastructure/vps/hardening/sysctl.d/99-hardening.conf](infrastructure/vps/hardening/sysctl.d/99-hardening.conf) | VPS |
 | [infrastructure/vps/hardening/telegram-notify.env.example](infrastructure/vps/hardening/telegram-notify.env.example) | VPS |
+| [infrastructure/vps/hardening/ufw-status.txt](infrastructure/vps/hardening/ufw-status.txt) | VPS |
 | [infrastructure/vps/lb/README.md](infrastructure/vps/lb/README.md) | VPS |
 | [infrastructure/vps/lb/cf-lb-healthcheck.py.example](infrastructure/vps/lb/cf-lb-healthcheck.py.example) | VPS |
 | [infrastructure/vps/lb/rollback-high-bw-lb.sh.example](infrastructure/vps/lb/rollback-high-bw-lb.sh.example) | VPS |
@@ -173,9 +179,27 @@ Each folder contains a sanitized `compose.yaml`, optional `.env.example` (keys o
 | [infrastructure/vps/portainer-edge/compose.yaml](infrastructure/vps/portainer-edge/compose.yaml) | VPS |
 | [infrastructure/vps/systemd/beszel-agent.service.example](infrastructure/vps/systemd/beszel-agent.service.example) | VPS |
 | [infrastructure/vps/systemd/cloudflared.service.example](infrastructure/vps/systemd/cloudflared.service.example) | VPS |
+| [infrastructure/vps/systemd/sync-npm-to-vps2.timer.example](infrastructure/vps/systemd/sync-npm-to-vps2.timer.example) | VPS |
 | [infrastructure/vps/wireguard/wg-lapi.conf.example](infrastructure/vps/wireguard/wg-lapi.conf.example) | VPS |
 | [infrastructure/vps/wireguard/wg-vps2.conf.example](infrastructure/vps/wireguard/wg-vps2.conf.example) | VPS |
 | [infrastructure/vps/wireguard/wg0.conf.example](infrastructure/vps/wireguard/wg0.conf.example) | VPS |
+| [infrastructure/vps-secondary/README.md](infrastructure/vps-secondary/README.md) | VPS-SECONDARY |
+| [infrastructure/vps-secondary/crowdsec/acquis.d/npm.yaml](infrastructure/vps-secondary/crowdsec/acquis.d/npm.yaml) | VPS-SECONDARY |
+| [infrastructure/vps-secondary/crowdsec/bouncers/crowdsec-firewall-bouncer.yaml.example](infrastructure/vps-secondary/crowdsec/bouncers/crowdsec-firewall-bouncer.yaml.example) | VPS-SECONDARY |
+| [infrastructure/vps-secondary/crowdsec/parsers/s02-enrich/mywhitelists.yaml](infrastructure/vps-secondary/crowdsec/parsers/s02-enrich/mywhitelists.yaml) | VPS-SECONDARY |
+| [infrastructure/vps-secondary/docker/daemon.json](infrastructure/vps-secondary/docker/daemon.json) | VPS-SECONDARY |
+| [infrastructure/vps-secondary/hardening/audit/99-hardening.rules](infrastructure/vps-secondary/hardening/audit/99-hardening.rules) | VPS-SECONDARY |
+| [infrastructure/vps-secondary/hardening/issue.net](infrastructure/vps-secondary/hardening/issue.net) | VPS-SECONDARY |
+| [infrastructure/vps-secondary/hardening/ssh-telegram-notify.sh](infrastructure/vps-secondary/hardening/ssh-telegram-notify.sh) | VPS-SECONDARY |
+| [infrastructure/vps-secondary/hardening/sshd_config.d/99-hardening.conf](infrastructure/vps-secondary/hardening/sshd_config.d/99-hardening.conf) | VPS-SECONDARY |
+| [infrastructure/vps-secondary/hardening/sysctl.d/99-hardening.conf](infrastructure/vps-secondary/hardening/sysctl.d/99-hardening.conf) | VPS-SECONDARY |
+| [infrastructure/vps-secondary/hardening/ufw-status.txt](infrastructure/vps-secondary/hardening/ufw-status.txt) | VPS-SECONDARY |
+| [infrastructure/vps-secondary/npm/compose.yaml](infrastructure/vps-secondary/npm/compose.yaml) | VPS-SECONDARY |
+| [infrastructure/vps-secondary/systemd/beszel-agent.service.example](infrastructure/vps-secondary/systemd/beszel-agent.service.example) | VPS-SECONDARY |
+| [infrastructure/vps-secondary/systemd/cloudflared.service.example](infrastructure/vps-secondary/systemd/cloudflared.service.example) | VPS-SECONDARY |
+| [infrastructure/vps-secondary/wireguard/homelab.conf.example](infrastructure/vps-secondary/wireguard/homelab.conf.example) | VPS-SECONDARY |
+| [infrastructure/vps-secondary/wireguard/wg-lapi.conf.example](infrastructure/vps-secondary/wireguard/wg-lapi.conf.example) | VPS-SECONDARY |
+| [infrastructure/vps-secondary/wireguard/wg0.conf.example](infrastructure/vps-secondary/wireguard/wg0.conf.example) | VPS-SECONDARY |
 
 ---
 
@@ -190,8 +214,11 @@ Each folder contains a sanitized `compose.yaml`, optional `.env.example` (keys o
 | [platform/home-server/backup/restore.sh](platform/home-server/backup/restore.sh) | home-server |
 | [platform/home-server/crowdsec/acquis.d/nginx.yaml](platform/home-server/crowdsec/acquis.d/nginx.yaml) | home-server |
 | [platform/home-server/crowdsec/acquis.d/vaultwarden.yaml](platform/home-server/crowdsec/acquis.d/vaultwarden.yaml) | home-server |
+| [platform/home-server/crowdsec/parsers/s02-enrich/mywhitelists.yaml](platform/home-server/crowdsec/parsers/s02-enrich/mywhitelists.yaml) | home-server |
 | [platform/home-server/docker/daemon.json](platform/home-server/docker/daemon.json) | home-server |
 | [platform/home-server/fstab.example](platform/home-server/fstab.example) | home-server |
+| [platform/home-server/hardening/issue.net](platform/home-server/hardening/issue.net) | home-server |
+| [platform/home-server/hardening/sshd_config.d/99-banner.conf](platform/home-server/hardening/sshd_config.d/99-banner.conf) | home-server |
 | [platform/home-server/samba/smb.conf.example](platform/home-server/samba/smb.conf.example) | home-server |
 | [platform/home-server/scripts/Check-HnR.sh](platform/home-server/scripts/Check-HnR.sh) | home-server |
 | [platform/home-server/scripts/Complete-Torrent.sh](platform/home-server/scripts/Complete-Torrent.sh) | home-server |
@@ -207,6 +234,8 @@ Each folder contains a sanitized `compose.yaml`, optional `.env.example` (keys o
 | [platform/home-server/scripts/vnstati-monthly.sh](platform/home-server/scripts/vnstati-monthly.sh) | home-server |
 | [platform/home-server/scripts/vnstati-weekly.sh](platform/home-server/scripts/vnstati-weekly.sh) | home-server |
 | [platform/home-server/systemd/beszel-agent.service.example](platform/home-server/systemd/beszel-agent.service.example) | home-server |
+| [platform/home-server/systemd/cf-lb-healthcheck.service.example](platform/home-server/systemd/cf-lb-healthcheck.service.example) | home-server |
+| [platform/home-server/systemd/cf-lb-healthcheck.timer.example](platform/home-server/systemd/cf-lb-healthcheck.timer.example) | home-server |
 | [platform/home-server/systemd/cloudflared.service.example](platform/home-server/systemd/cloudflared.service.example) | home-server |
 
 ---
@@ -230,7 +259,9 @@ Inactive or superseded stacks preserved for reference. See [legacy/README.md](le
 |---|---|
 | [ariang](legacy/stacks/ariang/) | [.env.example](legacy/stacks/ariang/.env.example), [compose.yaml](legacy/stacks/ariang/compose.yaml) |
 | [arr](legacy/stacks/arr/) | [compose.yaml](legacy/stacks/arr/compose.yaml) |
+| [audiomuse](legacy/stacks/audiomuse/) | [.env.example](legacy/stacks/audiomuse/.env.example), [compose.yaml](legacy/stacks/audiomuse/compose.yaml) |
 | [dockhand](legacy/stacks/dockhand/) | [.env.example](legacy/stacks/dockhand/.env.example), [compose.yaml](legacy/stacks/dockhand/compose.yaml) |
+| [documenso](legacy/stacks/documenso/) | [.env.example](legacy/stacks/documenso/.env.example), [compose.yaml](legacy/stacks/documenso/compose.yaml) |
 | [docuseal](legacy/stacks/docuseal/) | [.env.example](legacy/stacks/docuseal/.env.example), [compose.yaml](legacy/stacks/docuseal/compose.yaml) |
 | [elegantfin-updater](legacy/stacks/elegantfin-updater/) | [.env.example](legacy/stacks/elegantfin-updater/.env.example), [compose.yaml](legacy/stacks/elegantfin-updater/compose.yaml) |
 | [fladder](legacy/stacks/fladder/) | [compose.yaml](legacy/stacks/fladder/compose.yaml) |

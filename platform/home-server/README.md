@@ -9,7 +9,7 @@ The primary compute and storage node runs **Ubuntu 26.04.1 LTS** bare-metal on a
 | **CPU** | Intel Core i5-7500 (4 cores @ 3.40 GHz, Intel HD Graphics 630 QuickSync) |
 | **Memory** | 11 GiB RAM + 8 GiB Swap |
 | **OS Disk** | 1 TB NVMe (`ext4` on `/`) |
-| **Data Disks** | 4x SATA drives (`ext4`, `defaults,acl` — see [fstab.example](fstab.example)): `/mnt/data` (465 GB SSD), `/mnt/data-2` (931 GB), `/mnt/data-3` (931 GB), `/mnt/data-4` (465 GB) |
+| **Data Disks** | 5x SATA drives (`ext4`, `defaults,acl` — see [fstab.example](fstab.example)): `/mnt/data-1` (1.8 TB HDD), `/mnt/data-2` (466 GB HDD), `/mnt/data-3` (932 GB HDD), `/mnt/data-4` (932 GB HDD), `/mnt/cctv` (466 GB SSD) |
 | **LAN** | Gigabit Ethernet (`192.168.10.2/24`, SSH hardened on port `222` with key-only auth) |
 
 ## Host Services (Outside Docker)
