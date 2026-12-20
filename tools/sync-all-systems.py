@@ -297,9 +297,9 @@ def build_inventory(env: dict[str, str], replacements: list[list[str]], dry_run:
     for cols in df_rows:
         lines.append(f"| `{cols[0]}` | `{cols[1]}` | {cols[2]} | {cols[3]} | {cols[4]} | {cols[5]} | `{cols[6]}` |")
 
-    # CrowdSec fleet status from VPS 1
-    cs_machines = run_ssh(env["VPS1_SSH"], env["VPS1_PORT"], key, "sudo cscli machines list -o human 2>/dev/null || true")
-    cs_bouncers = run_ssh(env["VPS1_SSH"], env["VPS1_PORT"], key, "sudo cscli bouncers list -o human 2>/dev/null || true")
+    # CrowdSec fleet status from Homelab Central LAPI
+    cs_machines = run_local("sudo -n cscli machines list -o human 2>/dev/null || cscli machines list -o human 2>/dev/null || true")
+    cs_bouncers = run_local("sudo -n cscli bouncers list -o human 2>/dev/null || cscli bouncers list -o human 2>/dev/null || true")
     lines.append("\n## CrowdSec 3-Node Fleet Status\n\n```text\n" + cs_machines.strip() + "\n\n" + cs_bouncers.strip() + "\n```")
     lines.extend(container_sections)
     write_sanitized("docs/system-inventory.md", "\n".join(lines), replacements, dry_run)

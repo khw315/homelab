@@ -7,7 +7,7 @@ log_compression: true
 log_max_size: 40
 log_max_backups: 3
 log_max_age: 30
-api_url: http://10.60.0.1:8085/
+api_url: http://10.61.0.2:8085/
 api_key: <CROWDSEC_BOUNCER_API_KEY>
 insecure_skip_verify: false
 disable_ipv6: false
