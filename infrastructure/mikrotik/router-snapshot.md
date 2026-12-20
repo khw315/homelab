@@ -30,20 +30,25 @@
 | `api` | `8728` | `false` | `any` |
 | `api` | `8728` | `false` | `any` |
 | `api` | `8728` | `false` | `any` |
+| `api` | `8728` | `false` | `any` |
+| `api` | `8728` | `false` | `any` |
+| `api` | `8728` | `false` | `any` |
 | `api-ssl` | `8729` | `false` | `any` |
 | `wireguard-back-to-home-vpn` | `13107` | `false` | `any` |
+| `resolver` | `32994` | `false` | `any` |
+| `resolver` | `33178` | `false` | `any` |
+| `resolver` | `33194` | `false` | `any` |
+| `resolver` | `33198` | `false` | `any` |
+| `resolver` | `33202` | `false` | `any` |
 | `detnet` | `34834` | `false` | `any` |
 | `detnet` | `36947` | `false` | `any` |
 | `detnet` | `57476` | `false` | `any` |
-| `resolver` | `57738` | `false` | `any` |
-| `resolver` | `57742` | `false` | `any` |
-| `resolver` | `57746` | `false` | `any` |
-| `resolver` | `57750` | `false` | `any` |
 | `detnet` | `58798` | `false` | `any` |
 | `resolver` | `59250` | `false` | `any` |
-| `resolver` | `59466` | `false` | `any` |
-| `resolver` | `59570` | `false` | `any` |
-| `resolver` | `59578` | `false` | `any` |
+| `resolver` | `59594` | `false` | `any` |
+| `resolver` | `59598` | `false` | `any` |
+| `resolver` | `59602` | `false` | `any` |
+| `resolver` | `59606` | `false` | `any` |
 
 ## DNS Configuration
 
@@ -88,10 +93,10 @@
 | `dstnat` | `redirect` | `` | `123` | `` | Redirect all LAN NTP requests to local MikroTik NTP |
 | `dstnat` | `redirect` | `` | `53` | `` | Force-LAN-DNS-DoH-UDP |
 | `dstnat` | `redirect` | `` | `53` | `` | Force-LAN-DNS-DoH-TCP |
-| `dstnat` | `dst-nat` | `` | `56358` | `192.168.10.2` | upnp 192.168.10.2: tailscale-portmap |
 | `dstnat` | `dst-nat` | `` | `49484` | `192.168.10.2` | upnp 192.168.10.2: syncthing-49484 |
 | `dstnat` | `dst-nat` | `` | `49484` | `192.168.10.2` | upnp 192.168.10.2: syncthing-49484 |
 | `dstnat` | `dst-nat` | `` | `18692` | `192.168.10.104` | upnp 192.168.10.104: syncthing-18692 |
 | `dstnat` | `dst-nat` | `` | `18692` | `192.168.10.104` | upnp 192.168.10.104: syncthing-18692 |
 | `dstnat` | `dst-nat` | `` | `59447` | `192.168.10.105` | upnp 192.168.10.105: syncthing-59447 |
 | `dstnat` | `dst-nat` | `` | `59447` | `192.168.10.105` | upnp 192.168.10.105: syncthing-59447 |
+| `dstnat` | `dst-nat` | `` | `17059` | `192.168.10.2` | upnp 192.168.10.2: tailscale-portmap |

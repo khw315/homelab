@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.7.0] - 2026-12-20
+
+### Changed
+- **CrowdSec Central LAPI Migrated to `home-server`**:
+  - Promoted `home-server` (`homelab-central`, 11 GiB RAM + NVMe) to **CrowdSec Central LAPI** (`:8085`), enrolled in CrowdSec Console (`SECOPS` plan, `PAPI` active, ~15k Community Blocklist IPs) with Telegram `http_default` ban alerts.
+  - Converted `vps-edge` (`vps1-khw155`) to **Agent-only** (`log_processor`) connecting via `wg0` (`http://10.60.0.2:8085`), closing port `8085` on `vps-edge`.
+  - Repointed `vps-secondary` (`vps2-khw15-21451`) directly to `home-server` via `wg-vps2` (`http://10.61.0.2:8085`), removing dependency on `vps-edge`.
+  - Re-validated all 3 machines and 3 `nftables` firewall bouncers (`homelab-bouncer`, `vps1-bouncer`, `vps2-bouncer`).
+- Refreshed 5-system sanitized mirror and `docs/system-inventory.md` via `tools/sync-all-systems.py`.
+
+### Fixed
+- Added UFW rules on `home-server` allowing Docker bridge subnets (`172.16.0.0/12`, `192.168.0.0/16`) to reach host-networked services (Jellyfin `:8096`, Radarr `:7878`, Sonarr `:8989`), resolving **Tracearr** and **Seerr** connection timeouts.
+
 ## [1.6.0] - 2026-12-19
 
 ### Added
