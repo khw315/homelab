@@ -33,11 +33,10 @@
 | `api-ssl` | `8729` | `false` | `any` |
 | `wireguard-back-to-home-vpn` | `13107` | `false` | `any` |
 | `resolver` | `39190` | `false` | `any` |
-| `resolver` | `39382` | `false` | `any` |
+| `resolver` | `39386` | `false` | `any` |
 | `detnet` | `42078` | `false` | `any` |
 | `detnet` | `47099` | `false` | `any` |
 | `detnet` | `51225` | `false` | `any` |
-| `cloud` | `55249` | `false` | `any` |
 | `detnet` | `58687` | `false` | `any` |
 
 ## DNS Configuration

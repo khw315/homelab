@@ -358,6 +358,7 @@ def main() -> int:
         ("cat /etc/crowdsec/profiles.yaml 2>/dev/null || true", "platform/home-server/crowdsec/profiles.yaml"),
         ("cat /usr/local/sbin/crowdsec-bouncer-watchdog.py 2>/dev/null || true", "platform/home-server/crowdsec/crowdsec-bouncer-watchdog.py"),
         ("cat /usr/local/sbin/crowdsec-db-backup.sh 2>/dev/null || true", "platform/home-server/crowdsec/crowdsec-db-backup.sh"),
+        ("cat /usr/local/sbin/crowdsec-blocklist-sync.py 2>/dev/null || true", "platform/home-server/crowdsec/crowdsec-blocklist-sync.py"),
         ("cat /etc/systemd/system/crowdsec-bouncer-watchdog.service 2>/dev/null || true", "platform/home-server/systemd/crowdsec-bouncer-watchdog.service.example"),
         ("cat /etc/systemd/system/crowdsec-bouncer-watchdog.timer 2>/dev/null || true", "platform/home-server/systemd/crowdsec-bouncer-watchdog.timer.example"),
         ("cat /etc/systemd/system/crowdsec-bouncer-resync.service 2>/dev/null || true", "platform/home-server/systemd/crowdsec-bouncer-resync.service.example"),

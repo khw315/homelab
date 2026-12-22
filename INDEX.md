@@ -222,6 +222,7 @@ Each folder contains a sanitized `compose.yaml`, optional `.env.example` (keys o
 | [platform/home-server/backup/restore.sh](platform/home-server/backup/restore.sh) | home-server |
 | [platform/home-server/crowdsec/acquis.d/nginx.yaml](platform/home-server/crowdsec/acquis.d/nginx.yaml) | home-server |
 | [platform/home-server/crowdsec/acquis.d/vaultwarden.yaml](platform/home-server/crowdsec/acquis.d/vaultwarden.yaml) | home-server |
+| [platform/home-server/crowdsec/crowdsec-blocklist-sync.py](platform/home-server/crowdsec/crowdsec-blocklist-sync.py) | home-server |
 | [platform/home-server/crowdsec/crowdsec-bouncer-watchdog.py](platform/home-server/crowdsec/crowdsec-bouncer-watchdog.py) | home-server |
 | [platform/home-server/crowdsec/crowdsec-db-backup.sh](platform/home-server/crowdsec/crowdsec-db-backup.sh) | home-server |
 | [platform/home-server/crowdsec/parsers/s02-enrich/mywhitelists.yaml](platform/home-server/crowdsec/parsers/s02-enrich/mywhitelists.yaml) | home-server |
