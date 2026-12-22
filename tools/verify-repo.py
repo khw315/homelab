@@ -31,7 +31,12 @@ def check_yaml_and_compose(errors: list[str]) -> tuple[int, int]:
     for yf in yaml_files:
         rel = yf.relative_to(ROOT).as_posix()
         try:
-            data = yaml.load(yf.read_text(encoding="utf-8"), Loader=HomelabLoader)
+            raw_yaml = yf.read_text(encoding="utf-8")
+            if yf.name in ("compose.yaml", "compose.yml", "docker-compose.yml", "docker-compose.yaml"):
+                data = yaml.load(raw_yaml, Loader=HomelabLoader)
+            else:
+                docs = list(yaml.load_all(raw_yaml, Loader=HomelabLoader))
+                data = docs[0] if docs else None
         except Exception as exc:
             errors.append(f"YAML syntax error in {rel}: {exc}")
             continue

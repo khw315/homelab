@@ -1,9 +1,11 @@
 services:
   javinizer:
-    image: ghcr.io/javinizer/javinizer-go:v1.8.1
+    image: ghcr.io/javinizer/javinizer-go:v1.8.5
     container_name: sorter
     command: javinizer web
     network_mode: "service:gluetun"
+    depends_on:
+      - gluetun
     restart: unless-stopped
     env_file:
       - .env
@@ -18,7 +20,8 @@ services:
 
       # JAV files for sorting (read-write for organize operations)
       - /mnt/data-2/jav:/media1
-      - /mnt/data-4/jav:/media2
+      - /mnt/data-3/jav:/media2
+      - /mnt/data-4/jav:/media3
 
     # UPDATED environment variables
     environment:

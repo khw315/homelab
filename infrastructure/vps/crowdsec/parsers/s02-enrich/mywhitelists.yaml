@@ -1,7 +1,7 @@
 name: local/mywhitelists
-description: "Whitelist private networks, Docker, WireGuard, and Tailscale"
+description: "Whitelist private networks, Docker, WireGuard, Tailscale, and VPS public IP"
 whitelist:
-  reason: "Private / Docker / WireGuard / Tailscale subnets"
+  reason: "Private / Docker / WireGuard / Tailscale / Self VPS subnets"
   cidr:
     - "127.0.0.1/8"
     - "::1/128"
@@ -10,3 +10,4 @@ whitelist:
     - "192.168.10.0/16"
     - "100.64.0.0/10"
     - "198.51.100.20/32"
+    - "198.51.100.10/32"

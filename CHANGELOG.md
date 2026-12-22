@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.7.1] - 2026-12-22
+
+### Changed
+- Enabled escalating ban duration (`duration_expr`) in `home-server` CrowdSec Central LAPI `/etc/crowdsec/profiles.yaml` (`4h -> 8h -> 12h -> ... -> 168h` max) for repeat offenders across both `Ip` and `Range` scopes.
+- Extended `tools/sync-all-systems.py` to mirror `platform/home-server/crowdsec/profiles.yaml` and `infrastructure/vps/crowdsec/parsers/s01-parse/local-mail-scanners.yaml`.
+- Refreshed 5-system sanitized mirror and `docs/system-inventory.md` via `tools/sync-all-systems.py` (includes updated `vps-edge` `mywhitelists.yaml`, `home-server` `docker/daemon.json`, and `javinizer`/`jellyfin` compose stacks).
+
+### Fixed
+- **CrowdSec `local/mail-scanners` parser (`vps-edge`)**: split `SSL_accept error from` and `warning: non-SMTP command from` into separate grok nodes without `(?:...)` non-capturing groups so `%{IP:source_ip}` extracts the clean IP address and eliminates `crowdsecurity/geoip-enrich` parse errors.
+- **CrowdSec bouncer stream desync (all 3 nodes)**: restarted `crowdsec-firewall-bouncer` across `home-server`, `vps-edge`, and `vps-secondary` to force a clean `startup=true` resync after overlapping `threat_forecast`/`crowdsec` decisions caused `103.75.76.189` to be evicted from `nftables` sets.
+
 ## [1.7.0] - 2026-12-20
 
 ### Changed

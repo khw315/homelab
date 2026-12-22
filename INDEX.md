@@ -161,6 +161,7 @@ Each folder contains a sanitized `compose.yaml`, optional `.env.example` (keys o
 | [infrastructure/vps/crowdsec/bouncers/crowdsec-firewall-bouncer.yaml.example](infrastructure/vps/crowdsec/bouncers/crowdsec-firewall-bouncer.yaml.example) | VPS |
 | [infrastructure/vps/crowdsec/config.yaml.example](infrastructure/vps/crowdsec/config.yaml.example) | VPS |
 | [infrastructure/vps/crowdsec/notifications/http.yaml.example](infrastructure/vps/crowdsec/notifications/http.yaml.example) | VPS |
+| [infrastructure/vps/crowdsec/parsers/s01-parse/local-mail-scanners.yaml](infrastructure/vps/crowdsec/parsers/s01-parse/local-mail-scanners.yaml) | VPS |
 | [infrastructure/vps/crowdsec/parsers/s02-enrich/mywhitelists.yaml](infrastructure/vps/crowdsec/parsers/s02-enrich/mywhitelists.yaml) | VPS |
 | [infrastructure/vps/docker/daemon.json](infrastructure/vps/docker/daemon.json) | VPS |
 | [infrastructure/vps/hardening/audit/99-hardening.rules](infrastructure/vps/hardening/audit/99-hardening.rules) | VPS |
@@ -215,6 +216,7 @@ Each folder contains a sanitized `compose.yaml`, optional `.env.example` (keys o
 | [platform/home-server/crowdsec/acquis.d/nginx.yaml](platform/home-server/crowdsec/acquis.d/nginx.yaml) | home-server |
 | [platform/home-server/crowdsec/acquis.d/vaultwarden.yaml](platform/home-server/crowdsec/acquis.d/vaultwarden.yaml) | home-server |
 | [platform/home-server/crowdsec/parsers/s02-enrich/mywhitelists.yaml](platform/home-server/crowdsec/parsers/s02-enrich/mywhitelists.yaml) | home-server |
+| [platform/home-server/crowdsec/profiles.yaml](platform/home-server/crowdsec/profiles.yaml) | home-server |
 | [platform/home-server/docker/daemon.json](platform/home-server/docker/daemon.json) | home-server |
 | [platform/home-server/fstab.example](platform/home-server/fstab.example) | home-server |
 | [platform/home-server/hardening/issue.net](platform/home-server/hardening/issue.net) | home-server |

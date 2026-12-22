@@ -355,6 +355,7 @@ def main() -> int:
         ("cat /etc/crowdsec/acquis.d/vaultwarden.yaml 2>/dev/null || true", "platform/home-server/crowdsec/acquis.d/vaultwarden.yaml"),
         ("cat /etc/crowdsec/acquis.d/nginx.yaml 2>/dev/null || true", "platform/home-server/crowdsec/acquis.d/nginx.yaml"),
         ("cat /etc/crowdsec/parsers/s02-enrich/mywhitelists.yaml 2>/dev/null || true", "platform/home-server/crowdsec/parsers/s02-enrich/mywhitelists.yaml"),
+        ("cat /etc/crowdsec/profiles.yaml 2>/dev/null || true", "platform/home-server/crowdsec/profiles.yaml"),
         ("cat /etc/systemd/system/cf-lb-healthcheck.service 2>/dev/null || true", "platform/home-server/systemd/cf-lb-healthcheck.service.example"),
         ("cat /etc/systemd/system/cf-lb-healthcheck.timer 2>/dev/null || true", "platform/home-server/systemd/cf-lb-healthcheck.timer.example"),
     ], replacements, args.dry_run)
@@ -374,6 +375,7 @@ def main() -> int:
         ("sudo cat /etc/wireguard/wg0.conf 2>/dev/null || true", "infrastructure/vps/wireguard/wg0.conf.example"),
         ("cat /etc/crowdsec/acquis.d/npm.yaml 2>/dev/null || true", "infrastructure/vps/crowdsec/acquis.d/npm.yaml"),
         ("cat /etc/crowdsec/acquis.d/mailserver.yaml 2>/dev/null || true", "infrastructure/vps/crowdsec/acquis.d/mailserver.yaml"),
+        ("cat /etc/crowdsec/parsers/s01-parse/local-mail-scanners.yaml 2>/dev/null || true", "infrastructure/vps/crowdsec/parsers/s01-parse/local-mail-scanners.yaml"),
         ("cat /etc/crowdsec/parsers/s02-enrich/mywhitelists.yaml 2>/dev/null || true", "infrastructure/vps/crowdsec/parsers/s02-enrich/mywhitelists.yaml"),
         ("sudo cat /etc/crowdsec/bouncers/crowdsec-firewall-bouncer.yaml 2>/dev/null || true", "infrastructure/vps/crowdsec/bouncers/crowdsec-firewall-bouncer.yaml.example"),
         ("sudo cat /etc/crowdsec/notifications/http.yaml 2>/dev/null || true", "infrastructure/vps/crowdsec/notifications/http.yaml.example"),

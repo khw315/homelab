@@ -1,0 +1,37 @@
+onsuccess: next_stage
+name: local/mail-scanners
+description: "Parse Postfix postscreen PREGREET, Postfix TLS/non-SMTP scanner, and Dovecot scanner events"
+filter: "evt.Parsed.program startsWith 'postfix' || evt.Parsed.program == 'dovecot'"
+nodes:
+  - grok:
+      pattern: "^PREGREET \\d+ after [\\d\\.]+ from \\[%{IP:source_ip}\\]:\\d+:"
+      apply_on: message
+    statics:
+      - meta: log_type
+        value: postscreen_pregreet
+      - meta: source_ip
+        expression: evt.Parsed.source_ip
+  - grok:
+      pattern: "^SSL_accept error from [^\\[]+\\[%{IP:source_ip}\\]:"
+      apply_on: message
+    statics:
+      - meta: log_type
+        value: postfix_tls_scanner
+      - meta: source_ip
+        expression: evt.Parsed.source_ip
+  - grok:
+      pattern: "^warning: non-SMTP command from [^\\[]+\\[%{IP:source_ip}\\]:"
+      apply_on: message
+    statics:
+      - meta: log_type
+        value: postfix_tls_scanner
+      - meta: source_ip
+        expression: evt.Parsed.source_ip
+  - grok:
+      pattern: "^(?:imap|managesieve)-login: Login aborted: .*\\((?:tls_handshake_not_finished|no_auth_attempts)\\): .*rip=%{IP:source_ip},"
+      apply_on: message
+    statics:
+      - meta: log_type
+        value: dovecot_scanner
+      - meta: source_ip
+        expression: evt.Parsed.source_ip
