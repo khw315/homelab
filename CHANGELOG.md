@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.7.2] - 2026-12-22
+
+### Changed
+- **SSH Telegram notification WireGuard whitelist (all 3 nodes)**: added `WHITELIST_IPS` exact-match suppression for node WireGuard IPs (`10.60.125.1`, `10.60.125.2`, `10.60.125.7`, `10.179.139.1`, `10.179.139.2`) in `/usr/local/sbin/ssh-telegram-notify.sh`, with suppressed events still logged to `syslog` via `logger -t ssh-telegram-notify`.
+- Refreshed sanitized mirror (`INDEX.md`, `docs/system-inventory.md`, and `ssh-telegram-notify.sh` across `home-server`, `vps-edge`, and `vps-secondary`).
+
 ## [1.7.1] - 2026-12-22
 
 ### Changed

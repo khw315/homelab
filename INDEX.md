@@ -220,6 +220,7 @@ Each folder contains a sanitized `compose.yaml`, optional `.env.example` (keys o
 | [platform/home-server/docker/daemon.json](platform/home-server/docker/daemon.json) | home-server |
 | [platform/home-server/fstab.example](platform/home-server/fstab.example) | home-server |
 | [platform/home-server/hardening/issue.net](platform/home-server/hardening/issue.net) | home-server |
+| [platform/home-server/hardening/ssh-telegram-notify.sh](platform/home-server/hardening/ssh-telegram-notify.sh) | home-server |
 | [platform/home-server/hardening/sshd_config.d/99-banner.conf](platform/home-server/hardening/sshd_config.d/99-banner.conf) | home-server |
 | [platform/home-server/samba/smb.conf.example](platform/home-server/samba/smb.conf.example) | home-server |
 | [platform/home-server/scripts/Check-HnR.sh](platform/home-server/scripts/Check-HnR.sh) | home-server |

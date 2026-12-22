@@ -11,6 +11,14 @@ USER_NAME="${PAM_USER:-unknown}"
 RHOST="${PAM_RHOST:-unknown}"
 SERVICE="${PAM_SERVICE:-sshd}"
 
+# Skip notifikasi Telegram untuk IP WireGuard node yang di-whitelist
+for ip in ${WHITELIST_IPS:-}; do
+  if [ "${RHOST}" = "${ip}" ]; then
+    logger -t ssh-telegram-notify "Suppressed alert for whitelisted RHOST=${RHOST} user=${USER_NAME}" 2>/dev/null || true
+    exit 0
+  fi
+done
+
 TEXT="🔐 *SSH Login Detected*
 • *Host:* \`${HOST}\`
 • *User:* \`${USER_NAME}\`
