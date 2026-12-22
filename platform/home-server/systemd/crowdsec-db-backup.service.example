@@ -1,0 +1,9 @@
+[Unit]
+Description=Online backup of CrowdSec Central LAPI SQLite database
+After=crowdsec.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/crowdsec-db-backup.sh
+MemoryMax=128M
+TimeoutStartSec=120s

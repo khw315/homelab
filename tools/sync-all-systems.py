@@ -356,6 +356,14 @@ def main() -> int:
         ("cat /etc/crowdsec/acquis.d/nginx.yaml 2>/dev/null || true", "platform/home-server/crowdsec/acquis.d/nginx.yaml"),
         ("cat /etc/crowdsec/parsers/s02-enrich/mywhitelists.yaml 2>/dev/null || true", "platform/home-server/crowdsec/parsers/s02-enrich/mywhitelists.yaml"),
         ("cat /etc/crowdsec/profiles.yaml 2>/dev/null || true", "platform/home-server/crowdsec/profiles.yaml"),
+        ("cat /usr/local/sbin/crowdsec-bouncer-watchdog.py 2>/dev/null || true", "platform/home-server/crowdsec/crowdsec-bouncer-watchdog.py"),
+        ("cat /usr/local/sbin/crowdsec-db-backup.sh 2>/dev/null || true", "platform/home-server/crowdsec/crowdsec-db-backup.sh"),
+        ("cat /etc/systemd/system/crowdsec-bouncer-watchdog.service 2>/dev/null || true", "platform/home-server/systemd/crowdsec-bouncer-watchdog.service.example"),
+        ("cat /etc/systemd/system/crowdsec-bouncer-watchdog.timer 2>/dev/null || true", "platform/home-server/systemd/crowdsec-bouncer-watchdog.timer.example"),
+        ("cat /etc/systemd/system/crowdsec-bouncer-resync.service 2>/dev/null || true", "platform/home-server/systemd/crowdsec-bouncer-resync.service.example"),
+        ("cat /etc/systemd/system/crowdsec-bouncer-resync.timer 2>/dev/null || true", "platform/home-server/systemd/crowdsec-bouncer-resync.timer.example"),
+        ("cat /etc/systemd/system/crowdsec-db-backup.service 2>/dev/null || true", "platform/home-server/systemd/crowdsec-db-backup.service.example"),
+        ("cat /etc/systemd/system/crowdsec-db-backup.timer 2>/dev/null || true", "platform/home-server/systemd/crowdsec-db-backup.timer.example"),
         ("cat /etc/systemd/system/cf-lb-healthcheck.service 2>/dev/null || true", "platform/home-server/systemd/cf-lb-healthcheck.service.example"),
         ("cat /etc/systemd/system/cf-lb-healthcheck.timer 2>/dev/null || true", "platform/home-server/systemd/cf-lb-healthcheck.timer.example"),
     ], replacements, args.dry_run)
@@ -381,6 +389,11 @@ def main() -> int:
         ("sudo cat /etc/crowdsec/notifications/http.yaml 2>/dev/null || true", "infrastructure/vps/crowdsec/notifications/http.yaml.example"),
         ("cat /etc/systemd/system/beszel-agent.service 2>/dev/null || true", "infrastructure/vps/systemd/beszel-agent.service.example"),
         ("cat /etc/systemd/system/sync-npm-to-vps2.timer 2>/dev/null || true", "infrastructure/vps/systemd/sync-npm-to-vps2.timer.example"),
+        ("cat /usr/local/sbin/crowdsec-lapi-healthcheck.sh 2>/dev/null || true", "infrastructure/vps/crowdsec/crowdsec-lapi-healthcheck.sh"),
+        ("cat /etc/systemd/system/crowdsec-bouncer-resync.service 2>/dev/null || true", "infrastructure/vps/systemd/crowdsec-bouncer-resync.service.example"),
+        ("cat /etc/systemd/system/crowdsec-bouncer-resync.timer 2>/dev/null || true", "infrastructure/vps/systemd/crowdsec-bouncer-resync.timer.example"),
+        ("cat /etc/systemd/system/crowdsec-lapi-healthcheck.service 2>/dev/null || true", "infrastructure/vps/systemd/crowdsec-lapi-healthcheck.service.example"),
+        ("cat /etc/systemd/system/crowdsec-lapi-healthcheck.timer 2>/dev/null || true", "infrastructure/vps/systemd/crowdsec-lapi-healthcheck.timer.example"),
     ], replacements, args.dry_run)
 
     # 3. VPS 2 (vps-secondary) — separate folder!
@@ -401,6 +414,8 @@ def main() -> int:
         ("cat /etc/crowdsec/acquis.d/npm.yaml 2>/dev/null || true", "infrastructure/vps-secondary/crowdsec/acquis.d/npm.yaml"),
         ("cat /etc/crowdsec/parsers/s02-enrich/mywhitelists.yaml 2>/dev/null || true", "infrastructure/vps-secondary/crowdsec/parsers/s02-enrich/mywhitelists.yaml"),
         ("sudo cat /etc/crowdsec/bouncers/crowdsec-firewall-bouncer.yaml 2>/dev/null || true", "infrastructure/vps-secondary/crowdsec/bouncers/crowdsec-firewall-bouncer.yaml.example"),
+        ("cat /etc/systemd/system/crowdsec-bouncer-resync.service 2>/dev/null || true", "infrastructure/vps-secondary/systemd/crowdsec-bouncer-resync.service.example"),
+        ("cat /etc/systemd/system/crowdsec-bouncer-resync.timer 2>/dev/null || true", "infrastructure/vps-secondary/systemd/crowdsec-bouncer-resync.timer.example"),
         ("cat /etc/systemd/system/beszel-agent.service 2>/dev/null || true", "infrastructure/vps-secondary/systemd/beszel-agent.service.example"),
         ("cat /etc/systemd/system/cloudflared.service 2>/dev/null || true", "infrastructure/vps-secondary/systemd/cloudflared.service.example"),
     ], replacements, args.dry_run)

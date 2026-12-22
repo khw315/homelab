@@ -1,0 +1,9 @@
+[Unit]
+Description=CrowdSec bouncer nftables desync watchdog (auto-heal)
+After=network-online.target crowdsec.service crowdsec-firewall-bouncer.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /usr/local/sbin/crowdsec-bouncer-watchdog.py
+MemoryMax=64M
+TimeoutStartSec=90s

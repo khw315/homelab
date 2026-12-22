@@ -1,0 +1,9 @@
+[Unit]
+Description=Check CrowdSec Central LAPI /health over WireGuard
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/crowdsec-lapi-healthcheck.sh
+MemoryMax=32M
+TimeoutStartSec=30s

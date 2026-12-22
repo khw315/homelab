@@ -160,6 +160,7 @@ Each folder contains a sanitized `compose.yaml`, optional `.env.example` (keys o
 | [infrastructure/vps/crowdsec/acquis.d/npm.yaml](infrastructure/vps/crowdsec/acquis.d/npm.yaml) | VPS |
 | [infrastructure/vps/crowdsec/bouncers/crowdsec-firewall-bouncer.yaml.example](infrastructure/vps/crowdsec/bouncers/crowdsec-firewall-bouncer.yaml.example) | VPS |
 | [infrastructure/vps/crowdsec/config.yaml.example](infrastructure/vps/crowdsec/config.yaml.example) | VPS |
+| [infrastructure/vps/crowdsec/crowdsec-lapi-healthcheck.sh](infrastructure/vps/crowdsec/crowdsec-lapi-healthcheck.sh) | VPS |
 | [infrastructure/vps/crowdsec/notifications/http.yaml.example](infrastructure/vps/crowdsec/notifications/http.yaml.example) | VPS |
 | [infrastructure/vps/crowdsec/parsers/s01-parse/local-mail-scanners.yaml](infrastructure/vps/crowdsec/parsers/s01-parse/local-mail-scanners.yaml) | VPS |
 | [infrastructure/vps/crowdsec/parsers/s02-enrich/mywhitelists.yaml](infrastructure/vps/crowdsec/parsers/s02-enrich/mywhitelists.yaml) | VPS |
@@ -180,6 +181,10 @@ Each folder contains a sanitized `compose.yaml`, optional `.env.example` (keys o
 | [infrastructure/vps/portainer-edge/compose.yaml](infrastructure/vps/portainer-edge/compose.yaml) | VPS |
 | [infrastructure/vps/systemd/beszel-agent.service.example](infrastructure/vps/systemd/beszel-agent.service.example) | VPS |
 | [infrastructure/vps/systemd/cloudflared.service.example](infrastructure/vps/systemd/cloudflared.service.example) | VPS |
+| [infrastructure/vps/systemd/crowdsec-bouncer-resync.service.example](infrastructure/vps/systemd/crowdsec-bouncer-resync.service.example) | VPS |
+| [infrastructure/vps/systemd/crowdsec-bouncer-resync.timer.example](infrastructure/vps/systemd/crowdsec-bouncer-resync.timer.example) | VPS |
+| [infrastructure/vps/systemd/crowdsec-lapi-healthcheck.service.example](infrastructure/vps/systemd/crowdsec-lapi-healthcheck.service.example) | VPS |
+| [infrastructure/vps/systemd/crowdsec-lapi-healthcheck.timer.example](infrastructure/vps/systemd/crowdsec-lapi-healthcheck.timer.example) | VPS |
 | [infrastructure/vps/systemd/sync-npm-to-vps2.timer.example](infrastructure/vps/systemd/sync-npm-to-vps2.timer.example) | VPS |
 | [infrastructure/vps/wireguard/wg-lapi.conf.example](infrastructure/vps/wireguard/wg-lapi.conf.example) | VPS |
 | [infrastructure/vps/wireguard/wg-vps2.conf.example](infrastructure/vps/wireguard/wg-vps2.conf.example) | VPS |
@@ -198,6 +203,8 @@ Each folder contains a sanitized `compose.yaml`, optional `.env.example` (keys o
 | [infrastructure/vps-secondary/npm/compose.yaml](infrastructure/vps-secondary/npm/compose.yaml) | VPS-SECONDARY |
 | [infrastructure/vps-secondary/systemd/beszel-agent.service.example](infrastructure/vps-secondary/systemd/beszel-agent.service.example) | VPS-SECONDARY |
 | [infrastructure/vps-secondary/systemd/cloudflared.service.example](infrastructure/vps-secondary/systemd/cloudflared.service.example) | VPS-SECONDARY |
+| [infrastructure/vps-secondary/systemd/crowdsec-bouncer-resync.service.example](infrastructure/vps-secondary/systemd/crowdsec-bouncer-resync.service.example) | VPS-SECONDARY |
+| [infrastructure/vps-secondary/systemd/crowdsec-bouncer-resync.timer.example](infrastructure/vps-secondary/systemd/crowdsec-bouncer-resync.timer.example) | VPS-SECONDARY |
 | [infrastructure/vps-secondary/wireguard/homelab.conf.example](infrastructure/vps-secondary/wireguard/homelab.conf.example) | VPS-SECONDARY |
 | [infrastructure/vps-secondary/wireguard/wg-lapi.conf.example](infrastructure/vps-secondary/wireguard/wg-lapi.conf.example) | VPS-SECONDARY |
 | [infrastructure/vps-secondary/wireguard/wg0.conf.example](infrastructure/vps-secondary/wireguard/wg0.conf.example) | VPS-SECONDARY |
@@ -215,6 +222,8 @@ Each folder contains a sanitized `compose.yaml`, optional `.env.example` (keys o
 | [platform/home-server/backup/restore.sh](platform/home-server/backup/restore.sh) | home-server |
 | [platform/home-server/crowdsec/acquis.d/nginx.yaml](platform/home-server/crowdsec/acquis.d/nginx.yaml) | home-server |
 | [platform/home-server/crowdsec/acquis.d/vaultwarden.yaml](platform/home-server/crowdsec/acquis.d/vaultwarden.yaml) | home-server |
+| [platform/home-server/crowdsec/crowdsec-bouncer-watchdog.py](platform/home-server/crowdsec/crowdsec-bouncer-watchdog.py) | home-server |
+| [platform/home-server/crowdsec/crowdsec-db-backup.sh](platform/home-server/crowdsec/crowdsec-db-backup.sh) | home-server |
 | [platform/home-server/crowdsec/parsers/s02-enrich/mywhitelists.yaml](platform/home-server/crowdsec/parsers/s02-enrich/mywhitelists.yaml) | home-server |
 | [platform/home-server/crowdsec/profiles.yaml](platform/home-server/crowdsec/profiles.yaml) | home-server |
 | [platform/home-server/docker/daemon.json](platform/home-server/docker/daemon.json) | home-server |
@@ -240,6 +249,12 @@ Each folder contains a sanitized `compose.yaml`, optional `.env.example` (keys o
 | [platform/home-server/systemd/cf-lb-healthcheck.service.example](platform/home-server/systemd/cf-lb-healthcheck.service.example) | home-server |
 | [platform/home-server/systemd/cf-lb-healthcheck.timer.example](platform/home-server/systemd/cf-lb-healthcheck.timer.example) | home-server |
 | [platform/home-server/systemd/cloudflared.service.example](platform/home-server/systemd/cloudflared.service.example) | home-server |
+| [platform/home-server/systemd/crowdsec-bouncer-resync.service.example](platform/home-server/systemd/crowdsec-bouncer-resync.service.example) | home-server |
+| [platform/home-server/systemd/crowdsec-bouncer-resync.timer.example](platform/home-server/systemd/crowdsec-bouncer-resync.timer.example) | home-server |
+| [platform/home-server/systemd/crowdsec-bouncer-watchdog.service.example](platform/home-server/systemd/crowdsec-bouncer-watchdog.service.example) | home-server |
+| [platform/home-server/systemd/crowdsec-bouncer-watchdog.timer.example](platform/home-server/systemd/crowdsec-bouncer-watchdog.timer.example) | home-server |
+| [platform/home-server/systemd/crowdsec-db-backup.service.example](platform/home-server/systemd/crowdsec-db-backup.service.example) | home-server |
+| [platform/home-server/systemd/crowdsec-db-backup.timer.example](platform/home-server/systemd/crowdsec-db-backup.timer.example) | home-server |
 
 ---
 

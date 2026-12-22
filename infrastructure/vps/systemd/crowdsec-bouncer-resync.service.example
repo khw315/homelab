@@ -1,0 +1,7 @@
+[Unit]
+Description=Daily full resync of CrowdSec firewall bouncer (nftables)
+After=network-online.target crowdsec-firewall-bouncer.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/systemctl restart crowdsec-firewall-bouncer.service

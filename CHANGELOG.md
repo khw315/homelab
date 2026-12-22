@@ -7,10 +7,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.7.3] - 2026-12-22
+
+### Added
+- **Automated CrowdSec bouncer anti-desync (Hybrid)**:
+  - `home-server`: `crowdsec-bouncer-watchdog.py` + `crowdsec-bouncer-watchdog.timer` (every 15 min, checks repeated `>=3x/60m` active alert IPs across all 3 nodes over WireGuard, restarts only desynced bouncer with 30-min cooldown + CrowdSec Telegram alert).
+  - All 3 nodes: `crowdsec-bouncer-resync.timer` (daily `03:30 WIB` + `RandomizedDelaySec=10m` full resync).
+- **Daily LAPI SQLite backup (`home-server`)**: `crowdsec-db-backup.sh` + `crowdsec-db-backup.timer` (daily `04:00 WIB`, online `sqlite3 .backup` + `gzip -9`, 7-day retention in `/var/backups/crowdsec/`).
+- **LAPI `/health` monitor (`vps-edge`)**: `crowdsec-lapi-healthcheck.sh` + `crowdsec-lapi-healthcheck.timer` (every 5 min over WireGuard, alerts via CrowdSec Telegram bot after 2 consecutive failures and on recovery).
+
+### Changed
+- Extended `tools/sync-all-systems.py` to mirror the CrowdSec watchdog, backup, healthcheck, and resync units across all 3 nodes.
+
+### Fixed
+- Removed nonexistent RHEL log paths (`/var/log/messages`, `/var/log/secure`) from `vps-edge` CrowdSec `acquis.d/setup.linux.yaml` and `setup.sshd.yaml` to silence startup warnings.
+
 ## [1.7.2] - 2026-12-22
 
 ### Changed
-- **SSH Telegram notification WireGuard whitelist (all 3 nodes)**: added `WHITELIST_IPS` exact-match suppression for node WireGuard IPs (`10.60.125.1`, `10.60.125.2`, `10.60.125.7`, `10.179.139.1`, `10.179.139.2`) in `/usr/local/sbin/ssh-telegram-notify.sh`, with suppressed events still logged to `syslog` via `logger -t ssh-telegram-notify`.
+- **SSH Telegram notification WireGuard whitelist (all 3 nodes)**: added `WHITELIST_IPS` exact-match suppression for node WireGuard IPs (`10.60.0.1`, `10.60.0.2`, `10.60.0.7`, `10.61.0.1`, `10.61.0.2`) in `/usr/local/sbin/ssh-telegram-notify.sh`, with suppressed events still logged to `syslog` via `logger -t ssh-telegram-notify`.
 - Refreshed sanitized mirror (`INDEX.md`, `docs/system-inventory.md`, and `ssh-telegram-notify.sh` across `home-server`, `vps-edge`, and `vps-secondary`).
 
 ## [1.7.1] - 2026-12-22
