@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.8.0] - 2026-12-22
+
+### Added
+- **Remote ClamAV offload (`vps-secondary` -> `vps-edge` Mailserver)**:
+  - Deployed `clamav/clamav:1.4` on `vps-secondary` bound strictly to WireGuard (`10.60.0.7:3310`) with direct `/etc/clamav/clamd.conf` mount (`ConcurrentDatabaseReload no`, `MaxScanSize 60M`, `MaxFileSize 30M`, `StreamMaxLength 30M`, `mem_limit: 1900m`).
+  - Enabled Rspamd `antivirus` module on `vps-edge` (`action = "reject"`, `max_size = 25MB`, `timeout = 10s`), verified end-to-end with EICAR attachment test (`CLAM_VIRUS [Eicar-Test-Signature]`, ~0.5s).
+- **Expanded CrowdSec blocklist sync (`home-server`)**: expanded `crowdsec-blocklist-sync.py` to 10 curated IPv4/IPv6 feeds (`spamhaus-drop`, `spamhaus-dropv6`, `feodo-c2`, `et-compromised`, `cins-army`, `greensnow`, `ipsum-l3`, `blocklistde-ssh`, `blocklistde-bruteforce`, `blocklistde-mail`) with dynamic `self-infra` exclusion and cross-feed deduplication.
+
+### Changed
+- Extended `tools/sync-all-systems.py` to mirror `infrastructure/vps-secondary/clamav/compose.yaml`, `infrastructure/vps-secondary/clamav/clamd.conf.example`, and `infrastructure/vps/mailserver/rspamd/antivirus.conf`.
+
 ## [1.7.3] - 2026-12-22
 
 ### Added

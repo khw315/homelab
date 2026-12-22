@@ -391,6 +391,7 @@ def main() -> int:
         ("cat /etc/systemd/system/beszel-agent.service 2>/dev/null || true", "infrastructure/vps/systemd/beszel-agent.service.example"),
         ("cat /etc/systemd/system/sync-npm-to-vps2.timer 2>/dev/null || true", "infrastructure/vps/systemd/sync-npm-to-vps2.timer.example"),
         ("cat /usr/local/sbin/crowdsec-lapi-healthcheck.sh 2>/dev/null || true", "infrastructure/vps/crowdsec/crowdsec-lapi-healthcheck.sh"),
+        ("sudo cat /home/khw155/mailserver/docker-data/dms/config/rspamd/local.d/antivirus.conf 2>/dev/null || true", "infrastructure/vps/mailserver/rspamd/antivirus.conf"),
         ("cat /etc/systemd/system/crowdsec-bouncer-resync.service 2>/dev/null || true", "infrastructure/vps/systemd/crowdsec-bouncer-resync.service.example"),
         ("cat /etc/systemd/system/crowdsec-bouncer-resync.timer 2>/dev/null || true", "infrastructure/vps/systemd/crowdsec-bouncer-resync.timer.example"),
         ("cat /etc/systemd/system/crowdsec-lapi-healthcheck.service 2>/dev/null || true", "infrastructure/vps/systemd/crowdsec-lapi-healthcheck.service.example"),
@@ -417,6 +418,8 @@ def main() -> int:
         ("sudo cat /etc/crowdsec/bouncers/crowdsec-firewall-bouncer.yaml 2>/dev/null || true", "infrastructure/vps-secondary/crowdsec/bouncers/crowdsec-firewall-bouncer.yaml.example"),
         ("cat /etc/systemd/system/crowdsec-bouncer-resync.service 2>/dev/null || true", "infrastructure/vps-secondary/systemd/crowdsec-bouncer-resync.service.example"),
         ("cat /etc/systemd/system/crowdsec-bouncer-resync.timer 2>/dev/null || true", "infrastructure/vps-secondary/systemd/crowdsec-bouncer-resync.timer.example"),
+        ("cat /home/khw15/clamav/compose.yaml 2>/dev/null || true", "infrastructure/vps-secondary/clamav/compose.yaml"),
+        ("cat /home/khw15/clamav/config/clamd.conf 2>/dev/null || true", "infrastructure/vps-secondary/clamav/clamd.conf.example"),
         ("cat /etc/systemd/system/beszel-agent.service 2>/dev/null || true", "infrastructure/vps-secondary/systemd/beszel-agent.service.example"),
         ("cat /etc/systemd/system/cloudflared.service 2>/dev/null || true", "infrastructure/vps-secondary/systemd/cloudflared.service.example"),
     ], replacements, args.dry_run)

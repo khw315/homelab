@@ -176,6 +176,7 @@ Each folder contains a sanitized `compose.yaml`, optional `.env.example` (keys o
 | [infrastructure/vps/lb/cf-lb-healthcheck.py.example](infrastructure/vps/lb/cf-lb-healthcheck.py.example) | VPS |
 | [infrastructure/vps/lb/rollback-high-bw-lb.sh.example](infrastructure/vps/lb/rollback-high-bw-lb.sh.example) | VPS |
 | [infrastructure/vps/lb/sync-npm-to-vps2.sh](infrastructure/vps/lb/sync-npm-to-vps2.sh) | VPS |
+| [infrastructure/vps/mailserver/rspamd/antivirus.conf](infrastructure/vps/mailserver/rspamd/antivirus.conf) | VPS |
 | [infrastructure/vps/npm/compose.yaml](infrastructure/vps/npm/compose.yaml) | VPS |
 | [infrastructure/vps/portainer-edge/.env.example](infrastructure/vps/portainer-edge/.env.example) | VPS |
 | [infrastructure/vps/portainer-edge/compose.yaml](infrastructure/vps/portainer-edge/compose.yaml) | VPS |
@@ -190,6 +191,8 @@ Each folder contains a sanitized `compose.yaml`, optional `.env.example` (keys o
 | [infrastructure/vps/wireguard/wg-vps2.conf.example](infrastructure/vps/wireguard/wg-vps2.conf.example) | VPS |
 | [infrastructure/vps/wireguard/wg0.conf.example](infrastructure/vps/wireguard/wg0.conf.example) | VPS |
 | [infrastructure/vps-secondary/README.md](infrastructure/vps-secondary/README.md) | VPS-SECONDARY |
+| [infrastructure/vps-secondary/clamav/clamd.conf.example](infrastructure/vps-secondary/clamav/clamd.conf.example) | VPS-SECONDARY |
+| [infrastructure/vps-secondary/clamav/compose.yaml](infrastructure/vps-secondary/clamav/compose.yaml) | VPS-SECONDARY |
 | [infrastructure/vps-secondary/crowdsec/acquis.d/npm.yaml](infrastructure/vps-secondary/crowdsec/acquis.d/npm.yaml) | VPS-SECONDARY |
 | [infrastructure/vps-secondary/crowdsec/bouncers/crowdsec-firewall-bouncer.yaml.example](infrastructure/vps-secondary/crowdsec/bouncers/crowdsec-firewall-bouncer.yaml.example) | VPS-SECONDARY |
 | [infrastructure/vps-secondary/crowdsec/parsers/s02-enrich/mywhitelists.yaml](infrastructure/vps-secondary/crowdsec/parsers/s02-enrich/mywhitelists.yaml) | VPS-SECONDARY |

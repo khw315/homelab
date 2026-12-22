@@ -1,0 +1,21 @@
+services:
+  clamav:
+    image: clamav/clamav:1.4
+    container_name: clamav
+    restart: unless-stopped
+    ports:
+      - "10.60.0.7:3310:3310"
+    environment:
+      - CLAMAV_NO_FRESHCLAMD=false
+      - CLAMAV_NO_CLAMD=false
+      - CLAMAV_NO_MILTERD=true
+    volumes:
+      - ./data:/var/lib/clamav
+      - ./config/clamd.conf:/etc/clamav/clamd.conf:ro
+    mem_limit: 1900m
+    healthcheck:
+      test: ["CMD-SHELL", "echo PING | nc -w 2 127.0.0.1 3310 | grep -q PONG"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 180s

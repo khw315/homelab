@@ -32,8 +32,9 @@
 | `api` | `8728` | `false` | `any` |
 | `api-ssl` | `8729` | `false` | `any` |
 | `wireguard-back-to-home-vpn` | `13107` | `false` | `any` |
-| `resolver` | `39190` | `false` | `any` |
-| `resolver` | `39386` | `false` | `any` |
+| `resolver` | `39054` | `false` | `any` |
+| `resolver` | `39114` | `false` | `any` |
+| `resolver` | `39514` | `false` | `any` |
 | `detnet` | `42078` | `false` | `any` |
 | `detnet` | `47099` | `false` | `any` |
 | `detnet` | `51225` | `false` | `any` |
