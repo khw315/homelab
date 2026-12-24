@@ -23,8 +23,10 @@
 | `ntp` | `123` | `false` | `any` |
 | `www-ssl` | `443` | `true` | `any` |
 | `reverse-proxy` | `443` | `true` | `any` |
+| `dhcpclient` | `546` | `false` | `any` |
 | `upnp` | `1900` | `false` | `any` |
 | `upnp` | `2828` | `false` | `any` |
+| `discover` | `5678` | `false` | `any` |
 | `winbox` | `8291` | `false` | `any` |
 | `api` | `8728` | `false` | `any` |
 | `api` | `8728` | `false` | `any` |
@@ -32,10 +34,16 @@
 | `api` | `8728` | `false` | `any` |
 | `api-ssl` | `8729` | `false` | `any` |
 | `wireguard-back-to-home-vpn` | `13107` | `false` | `any` |
-| `resolver` | `39054` | `false` | `any` |
-| `resolver` | `39114` | `false` | `any` |
-| `resolver` | `39514` | `false` | `any` |
+| `resolver` | `40682` | `false` | `any` |
+| `resolver` | `42078` | `false` | `any` |
 | `detnet` | `42078` | `false` | `any` |
+| `resolver` | `42082` | `false` | `any` |
+| `resolver` | `42086` | `false` | `any` |
+| `resolver` | `42090` | `false` | `any` |
+| `resolver` | `42294` | `false` | `any` |
+| `resolver` | `42482` | `false` | `any` |
+| `resolver` | `42486` | `false` | `any` |
+| `resolver` | `42490` | `false` | `any` |
 | `detnet` | `47099` | `false` | `any` |
 | `detnet` | `51225` | `false` | `any` |
 | `detnet` | `58687` | `false` | `any` |
@@ -89,4 +97,4 @@
 | `dstnat` | `dst-nat` | `` | `19761` | `192.168.10.104` | upnp 192.168.10.104: syncthing-19761 |
 | `dstnat` | `dst-nat` | `` | `37174` | `192.168.10.105` | upnp 192.168.10.105: syncthing-37174 |
 | `dstnat` | `dst-nat` | `` | `37174` | `192.168.10.105` | upnp 192.168.10.105: syncthing-37174 |
-| `dstnat` | `dst-nat` | `` | `17059` | `192.168.10.2` | upnp 192.168.10.2: tailscale-portmap |
+| `dstnat` | `dst-nat` | `` | `39442` | `192.168.10.2` | upnp 192.168.10.2: tailscale-portmap |

@@ -31,6 +31,7 @@
 | `slskd.example.com` | `http://localhost:5030` |
 | `soularr.example.com` | `http://localhost:8265` |
 | `downloader.example.com` | `http://localhost:8083` |
+| `trailarr.example.com` | `http://localhost:7889` |
 | `(catch-all)` | `http_status:404` |
 
 ## Tunnel: `Home-2` (status: `healthy`)

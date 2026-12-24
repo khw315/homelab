@@ -1,0 +1,50 @@
+name: server-stack-trailarr
+
+services:
+  trailarr:
+    image: nandyalu/trailarr:latest
+    container_name: trailarr
+    restart: unless-stopped
+    ports:
+      - "7889:7889"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    environment:
+      - PUID=${PUID:-1000}
+      - PGID=1004
+      - TZ=${TZ}
+    volumes:
+      - trailarr-config:/config
+
+      # Disk 1 (/mnt/data-1)
+      - /mnt/data-1/Movies:/mnt/data-1/Movies
+      - /mnt/data-1/KR:/mnt/data-1/KR
+      - /mnt/data-1/CN:/mnt/data-1/CN
+
+      # Disk 3 (/mnt/data-3)
+      - /mnt/data-3/KR:/mnt/data-3/KR
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:7889/status || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+    mem_limit: 1g
+    mem_reservation: 256m
+    memswap_limit: 1g
+    cpus: 1.0
+    pids_limit: 256
+    logging:
+      driver: local
+      options:
+        max-size: 10m
+        max-file: '3'
+
+volumes:
+  trailarr-config:
+    external: true
+
+networks:
+  default:
+    name: homelab
+    external: true

@@ -85,6 +85,7 @@
 | `CNAME` | `timesheet-dev.example.com` | `<CF_TUNNEL_HOME1_ID>.cfargotunnel.com` | `True` | `1` |
 | `CNAME` | `torrent.example.com` | `<CF_TUNNEL_HOME1_ID>.cfargotunnel.com` | `True` | `1` |
 | `CNAME` | `tracearr.example.com` | `<CF_TUNNEL_HOME1_ID>.cfargotunnel.com` | `True` | `1` |
+| `CNAME` | `trailarr.example.com` | `<CF_TUNNEL_HOME1_ID>.cfargotunnel.com` | `True` | `1` |
 | `TXT` | `_dmarc.example.com` | `"v=DMARC1; p=reject; sp=reject; rua=mailto:737784e7b2724f...` | `False` | `1` |
 | `TXT` | `example.com` | `"google-site-verification=tby-QOBHVXgTiqK2Bu1ohhDoWhiXYCS...` | `False` | `3600` |
 | `TXT` | `example.com` | `"v=spf1 -all"` | `False` | `1` |

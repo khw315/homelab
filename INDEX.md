@@ -120,6 +120,7 @@ Each folder contains a sanitized `compose.yaml`, optional `.env.example` (keys o
 | [syncthing](stacks/syncthing/) | [compose.yaml](stacks/syncthing/compose.yaml) |
 | [timescale](stacks/timescale/) | [.env.example](stacks/timescale/.env.example), [compose.yaml](stacks/timescale/compose.yaml) |
 | [tracearr](stacks/tracearr/) | [.env.example](stacks/tracearr/.env.example), [compose.yaml](stacks/tracearr/compose.yaml) |
+| [trailarr](stacks/trailarr/) | [.env.example](stacks/trailarr/.env.example), [compose.yaml](stacks/trailarr/compose.yaml) |
 | [utils](stacks/utils/) | [.env.example](stacks/utils/.env.example), [compose.yaml](stacks/utils/compose.yaml), [config/config.yml](stacks/utils/config/config.yml) |
 | [vaultwarden](stacks/vaultwarden/) | [compose.yaml](stacks/vaultwarden/compose.yaml) |
 | [vuetorrent-backend](stacks/vuetorrent-backend/) | [compose.yaml](stacks/vuetorrent-backend/compose.yaml) |

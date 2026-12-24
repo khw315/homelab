@@ -19,6 +19,20 @@ for ip in ${WHITELIST_IPS:-}; do
   fi
 done
 
+# Skip notifikasi Telegram untuk subnet lokal yang di-whitelist (CIDR)
+if [ -n "${WHITELIST_CIDRS:-}" ] && command -v python3 >/dev/null 2>&1; then
+  if python3 - "${RHOST}" "${WHITELIST_CIDRS}" << "PYEOF" 2>/dev/null
+import ipaddress, sys
+addr = ipaddress.ip_address(sys.argv[1])
+nets = [ipaddress.ip_network(n, strict=False) for n in sys.argv[2].split()]
+sys.exit(0 if any(addr in net for net in nets) else 1)
+PYEOF
+  then
+    logger -t ssh-telegram-notify "Suppressed alert for whitelisted subnet RHOST=${RHOST} user=${USER_NAME}" 2>/dev/null || true
+    exit 0
+  fi
+fi
+
 TEXT="🔐 *SSH Login Detected*
 • *Host:* \`${HOST}\`
 • *User:* \`${USER_NAME}\`

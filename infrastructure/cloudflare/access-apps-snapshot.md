@@ -27,3 +27,4 @@
 | Timesheet Dev | `timesheet-dev.example.com` | `24h` | `self_hosted` |
 | Torrent | `torrent.example.com` | `24h` | `self_hosted` |
 | Tracearr | `tracearr.example.com` | `24h` | `self_hosted` |
+| Trailarr | `trailarr.example.com` | `24h` | `self_hosted` |

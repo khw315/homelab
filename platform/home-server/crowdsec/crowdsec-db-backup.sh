@@ -11,7 +11,7 @@ DEST_GZ="${TMP_DB}.gz"
 install -d -m 0700 -o root -g root "${BACKUP_DIR}"
 [ -f "${SRC_DB}" ] || { echo "ERROR: ${SRC_DB} not found" >&2; exit 1; }
 
-sqlite3 "${SRC_DB}" ".backup '${TMP_DB}'"
+sqlite3 "${SRC_DB}" "VACUUM INTO '${TMP_DB}';"
 gzip -9 "${TMP_DB}"
 chmod 0600 "${DEST_GZ}"
 find "${BACKUP_DIR}" -maxdepth 1 -name "crowdsec-*.db.gz" -type f -mtime +"${RETENTION_DAYS}" -delete

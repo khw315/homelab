@@ -1,32 +1,94 @@
 name: server-stack-nextcloud
 
 services:
-  nextcloud-aio-mastercontainer:
-    image: ghcr.io/nextcloud-releases/all-in-one:latest # This is the container image used.
-    init: true # This setting makes sure that signals from main process inside the container are correctly forwarded to children.
-    restart: always # This makes sure that the container starts always together with the host OS.
-    container_name: nextcloud-aio-mastercontainer # This line is not allowed to be changed as otherwise AIO will not work correctly
-    volumes:
-      - nextcloud_aio_mastercontainer:/mnt/docker-aio-config # This line is not allowed to be changed as otherwise the built-in backup solution will not work
-      - /var/run/docker.sock:/var/run/docker.sock:ro # Access to docker socket is needed to spawn other containers
-      - /dev/dri/renderD128:/dev/dri/renderD128:ro # Uncomment to enable hardware acceleration.
-    network_mode: bridge
+  nextcloud:
+    image: nextcloud:stable-apache
+    container_name: nextcloud
+    restart: unless-stopped
+    env_file:
+      - ./config/nextcloud.env
     ports:
-      - "80:80" # Redirects to Nextcloud (used for ACME http-challenge)
-      - "8080:8080" # Mastercontainer Interface with self-signed certificate
-      - "8443:8443" # Mastercontainer Interface with valid certificate
-    # environment:
-    #   # Configurations for running behind a reverse proxy (like Cloudflare Tunnel)
-    #   - APACHE_PORT=11000 # Needed when running behind a web server or reverse proxy
-    #   - APACHE_IP_BINDING=0.0.0.0 # Binds Apache port to all interfaces to allow access from the reverse proxy network
-    #   - APACHE_ADDITIONAL_NETWORK=cloud.example.com # Connects the Apache container to the external docker network so Cloudflare Tunnel can reach it
+      - "10.60.0.2:11001:80"
+      - "10.61.0.2:11001:80"
+      - "192.168.10.2:11001:80"
+    volumes:
+      - nextcloud_html:/var/www/html
+      - /mnt/data-1/nextcloud/data:/var/www/html/data
+      - ./config/php-hardening.ini:/usr/local/etc/php/conf.d/99-hardening.ini:ro
+      - ./config/apache-hardening.conf:/etc/apache2/conf-enabled/z-hardening.conf:ro
+    tmpfs:
+      - /tmp:noexec,nosuid,nodev,size=128m
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    cap_add:
+      - CHOWN
+      - SETUID
+      - SETGID
+      - DAC_OVERRIDE
+      - FOWNER
+      - NET_BIND_SERVICE
+    mem_limit: 768m
+    mem_reservation: 256m
+    cpus: 1.5
+    pids_limit: 256
+    logging:
+      driver: local
+      options:
+        max-size: 10m
+        max-file: "3"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS -H 'Host: cloud.example.com' http://127.0.0.1/status.php | grep -q '\"installed\":true'"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 120s
+    networks:
+      - example.org
+
+  nextcloud-cron:
+    image: nextcloud:stable-apache
+    container_name: nextcloud-cron
+    restart: unless-stopped
+    entrypoint: /cron.sh
+    depends_on:
+      nextcloud:
+        condition: service_healthy
+    env_file:
+      - ./config/nextcloud.env
+    volumes:
+      - nextcloud_html:/var/www/html
+      - /mnt/data-1/nextcloud/data:/var/www/html/data
+      - ./config/php-hardening.ini:/usr/local/etc/php/conf.d/99-hardening.ini:ro
+    tmpfs:
+      - /tmp:noexec,nosuid,nodev,size=64m
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    cap_add:
+      - CHOWN
+      - SETUID
+      - SETGID
+      - DAC_OVERRIDE
+      - FOWNER
+    mem_limit: 256m
+    mem_reservation: 64m
+    cpus: 0.5
+    pids_limit: 128
+    logging:
+      driver: local
+      options:
+        max-size: 10m
+        max-file: "3"
+    networks:
+      - example.org
 
 volumes:
-  nextcloud_aio_mastercontainer:
-    name: nextcloud_aio_mastercontainer # This line is not allowed to be changed as otherwise the built-in backup solution will not work
+  nextcloud_html:
     external: true
 
 networks:
-  default:
-    name: homelab
+  example.org:
     external: true
