@@ -24,9 +24,7 @@ services:
       - /mnt/data-1/KR:/mnt/data-1/KR
 
       # Disk 3 (/mnt/data-3)
-      - /mnt/data-1/Movies/Korean:/mnt/data-1/Movies/Korean
-      - /mnt/data-1/Movies/Western:/mnt/data-1/Movies/Western
-      - /mnt/data-1/KR:/mnt/data-1/KR
+      - /mnt/data-3/KR:/mnt/data-3/KR
     restart: unless-stopped
     mem_limit: 1g
     mem_reservation: 256m

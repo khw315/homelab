@@ -37,8 +37,8 @@
 | `wireguard-back-to-home-vpn` | `13107` | `false` | `any` |
 | `resolver` | `40682` | `false` | `any` |
 | `detnet` | `42078` | `false` | `any` |
-| `resolver` | `42598` | `false` | `any` |
-| `resolver` | `42722` | `false` | `any` |
+| `resolver` | `42570` | `false` | `any` |
+| `resolver` | `42970` | `false` | `any` |
 | `detnet` | `47099` | `false` | `any` |
 | `detnet` | `51225` | `false` | `any` |
 | `detnet` | `58687` | `false` | `any` |
