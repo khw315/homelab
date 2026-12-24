@@ -18,6 +18,7 @@
 | `telnet` | `23` | `true` | `any` |
 | `resolver` | `53` | `false` | `any` |
 | `resolver` | `53` | `false` | `any` |
+| `resolver` | `53` | `false` | `any` |
 | `www` | `80` | `false` | `any` |
 | `www` | `80` | `false` | `any` |
 | `ntp` | `123` | `false` | `any` |
@@ -35,15 +36,9 @@
 | `api-ssl` | `8729` | `false` | `any` |
 | `wireguard-back-to-home-vpn` | `13107` | `false` | `any` |
 | `resolver` | `40682` | `false` | `any` |
-| `resolver` | `42078` | `false` | `any` |
 | `detnet` | `42078` | `false` | `any` |
-| `resolver` | `42082` | `false` | `any` |
-| `resolver` | `42086` | `false` | `any` |
-| `resolver` | `42090` | `false` | `any` |
-| `resolver` | `42294` | `false` | `any` |
-| `resolver` | `42482` | `false` | `any` |
-| `resolver` | `42486` | `false` | `any` |
-| `resolver` | `42490` | `false` | `any` |
+| `resolver` | `42598` | `false` | `any` |
+| `resolver` | `42722` | `false` | `any` |
 | `detnet` | `47099` | `false` | `any` |
 | `detnet` | `51225` | `false` | `any` |
 | `detnet` | `58687` | `false` | `any` |

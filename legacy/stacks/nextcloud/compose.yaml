@@ -9,7 +9,7 @@ services:
       - ./config/nextcloud.env
     ports:
       - "10.60.0.2:11001:80"
-      - "10.61.0.2:11001:80"
+      - "10.60.126.2:11001:80"
       - "192.168.10.2:11001:80"
     volumes:
       - nextcloud_html:/var/www/html

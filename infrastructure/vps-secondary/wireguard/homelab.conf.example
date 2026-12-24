@@ -1,24 +1,24 @@
 [Interface]
 PrivateKey = <REDACTED_WG_KEY>
-Address = 10.61.0.2/32
+Address = 10.60.126.2/32
 DNS = 1.1.1.1, 1.0.0.1
 
 Table = off
 
 # 1. Add the whole WG subnet to the main routing table so peers can see each other
-PostUp = ip route add 10.61.0.0/24 dev %i table main
+PostUp = ip route add 10.60.126.0/24 dev %i table main
 
 # 2. Priority 101: Traffic heading TO other WG clients stays inside the tunnel locally
-PostUp = ip rule add to 10.61.0.0/24 table main priority 101
+PostUp = ip rule add to 10.60.126.0/24 table main priority 101
 
 # 3. Priority 201: Only traffic explicitly FROM this WG IP goes out via VPS 2
-PostUp = ip rule add from 10.61.0.2 table 201 priority 201
+PostUp = ip rule add from 10.60.126.2 table 201 priority 201
 PostUp = ip route add default dev %i table 201
 
 # Cleanup rules
-PreDown = ip route del 10.61.0.0/24 dev %i table main
-PreDown = ip rule del to 10.61.0.0/24 table main priority 101
-PreDown = ip rule del from 10.61.0.2 table 201 priority 201
+PreDown = ip route del 10.60.126.0/24 dev %i table main
+PreDown = ip rule del to 10.60.126.0/24 table main priority 101
+PreDown = ip rule del from 10.60.126.2 table 201 priority 201
 PreDown = ip route del default dev %i table 201
 
 [Peer]
