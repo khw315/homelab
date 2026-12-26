@@ -4,6 +4,8 @@ services:
   mailer-relay:
     image: ghcr.io/khw315/mailer-go:latest
     container_name: mailer-relay
+    extra_hosts:
+      - "mail.example-lab.id:10.60.0.1"
     environment:
       SERVER_LISTEN_ADDR: ":25"
       SERVER_HOSTNAME: ${RELAY_HOSTNAME:-mail.example.org}
@@ -16,6 +18,9 @@ services:
       REPLY_TO: ${REPLY_TO}
       QUEUE_ENABLED: "true"
       QUEUE_SPOOL_DIR: /var/spool/mailer-go
+      QUEUE_MAX_CONCURRENCY: ${QUEUE_MAX_CONCURRENCY:-1}
+      QUEUE_MAX_RETRIES: ${QUEUE_MAX_RETRIES:-5}
+      QUEUE_RETRY_INTERVAL: ${QUEUE_RETRY_INTERVAL:-1m}
       HTTP_ENABLED: "true"
       HTTP_LISTEN_ADDR: ":8080"
       LOG_LEVEL: ${LOG_LEVEL:-info}

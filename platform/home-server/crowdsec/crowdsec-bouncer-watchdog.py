@@ -25,7 +25,7 @@ COOLDOWN_SECONDS = 1800  # 30 minutes
 NODES = {
     "homelab": {"local": True},
     "vps1": {"local": False, "host": "10.60.0.1", "port": "<SSH_PORT>", "user": "homelab"},
-    "vps2": {"local": False, "host": "10.60.126.1", "port": "<SSH_PORT>", "user": "homelab"},
+    "vps2": {"local": False, "host": "10.61.0.1", "port": "<SSH_PORT>", "user": "homelab"},
 }
 
 

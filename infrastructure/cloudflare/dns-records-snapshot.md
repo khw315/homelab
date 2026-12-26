@@ -9,52 +9,30 @@
 |---|---|---|---|---|
 | `A` | `*.example.org` | `198.51.100.10` | `False` | `60` |
 | `A` | `*.example.org` | `198.51.100.20` | `False` | `60` |
-| `A` | `autoconfig.example.org` | `198.51.100.10` | `False` | `1` |
-| `A` | `autodiscover.example.org` | `198.51.100.10` | `False` | `1` |
 | `A` | `boo.example.org` | `198.51.100.10` | `False` | `1` |
 | `A` | `example.org` | `198.51.100.10` | `False` | `1` |
-| `A` | `mail.example.org` | `198.51.100.10` | `False` | `1` |
-| `A` | `mta-sts.example.org` | `198.51.100.10` | `False` | `1` |
 | `A` | `webmail.example.org` | `198.51.100.10` | `False` | `1` |
 | `CAA` | `example.org` | `0 iodef "mailto:admin@example.org"` | `False` | `1` |
 | `CAA` | `example.org` | `0 issue "letsencrypt.org"` | `False` | `1` |
-| `CAA` | `mail.example.org` | `0 issue "letsencrypt.org"` | `False` | `1` |
-| `CAA` | `mail.example.org` | `0 issuewild ";"` | `False` | `1` |
-| `CNAME` | `blcjgjlu7hftqy4bkeohxuaw6t43q2jx._domainkey.example.org` | `blcjgjlu7hftqy4bkeohxuaw6t43q2jx.dkim.ap-southeast-3.amazonses.com` | `False` | `1` |
-| `CNAME` | `j2nbozz5ba7tokqgyv3q4koq7iaspq73._domainkey.example.org` | `j2nbozz5ba7tokqgyv3q4koq7iaspq73.dkim.ap-southeast-3.amazonses.com` | `False` | `1` |
 | `CNAME` | `rspamd.example.org` | `<CF_TUNNEL_HOME2_ID>.cfargotunnel.com` | `True` | `1` |
-| `CNAME` | `rykigbdep6larksq36ncdummcjbffvrb._domainkey.example.org` | `rykigbdep6larksq36ncdummcjbffvrb.dkim.amazonses.com` | `False` | `1` |
-| `CNAME` | `s337miobv4667vt36y3qztwbrjaeskyw._domainkey.example.org` | `s337miobv4667vt36y3qztwbrjaeskyw.dkim.amazonses.com` | `False` | `1` |
-| `CNAME` | `sqcosnfxcbemughfjkvz46cesiiij3j2._domainkey.example.org` | `sqcosnfxcbemughfjkvz46cesiiij3j2.dkim.amazonses.com` | `False` | `1` |
-| `CNAME` | `tdecbo5ncm5jwdctr7tfgfeeix4sidhi._domainkey.example.org` | `tdecbo5ncm5jwdctr7tfgfeeix4sidhi.dkim.ap-southeast-3.amazonses.com` | `False` | `1` |
-| `MX` | `example.org` | `mail.example.org` | `False` | `1` |
-| `SRV` | `_autodiscover._tcp.example.org` | `1 443 autodiscover.example.org` | `False` | `3600` |
+| `MX` | `example.org` | `.` | `False` | `300` |
 | `SRV` | `_imap._tcp.example.org` | `0 0 .` | `False` | `3600` |
 | `SRV` | `_imaps._tcp.example.org` | `1 993 mail.example.org` | `False` | `3600` |
 | `SRV` | `_pop3._tcp.example.org` | `0 0 .` | `False` | `3600` |
 | `SRV` | `_pop3s._tcp.example.org` | `0 0 .` | `False` | `3600` |
 | `SRV` | `_submission._tcp.example.org` | `1 587 mail.example.org` | `False` | `3600` |
 | `SRV` | `_submissions._tcp.example.org` | `1 465 mail.example.org` | `False` | `3600` |
-| `TLSA` | `_25._tcp.mail.example.org` | `2 1 1 762195c225586ee6c0237456e2107dc54f1efc21f61a792ebd515913cce68332` | `False` | `3600` |
-| `TLSA` | `_25._tcp.mail.example.org` | `3 1 1 ba9518d5c626c015d77fd8f66edbdda624c70baae8ff313b9d2a3c0f88afa4db` | `False` | `3600` |
 | `TXT` | `*._domainkey.example.org` | `"v=DKIM1; p="` | `False` | `1` |
 | `TXT` | `_dmarc.example.org` | `"v=DMARC1; p=reject; sp=reject; rua=mailto:ea738b49beca4a...` | `False` | `1` |
-| `TXT` | `_mta-sts.example.org` | `"v=STSv1; id=2026112601"` | `False` | `1` |
-| `TXT` | `_smtp._tls.example.org` | `"v=TLSRPTv1; rua=mailto:admin@example.org"` | `False` | `1` |
-| `TXT` | `ed25519._domainkey.example.org` | `"v=DKIM1; k=ed25519; p=vTwUJG++iAEkYzXcuovBNw2NH8Af0I1NZa...` | `False` | `1` |
 | `TXT` | `example.org` | `"google-site-verification=HdOz-BbrAyC_9ID-Cr12xRf6jvcWyiF...` | `False` | `3600` |
-| `TXT` | `example.org` | `"v=spf1 mx -all"` | `False` | `1` |
-| `TXT` | `mail._domainkey.example.org` | `"v=DKIM1; h=sha256; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOC...` | `False` | `1` |
-| `TXT` | `mail.example.org` | `"v=spf1 ip4:198.51.100.10 -all"` | `False` | `1` |
+| `TXT` | `example.org` | `v=spf1 -all` | `False` | `300` |
 
 ## Zone: `example.com` (Free Website)
 
 | Type | Name | Target / Content | Proxied | TTL |
 |---|---|---|---|---|
-| `A` | `*.dns.example.com` | `198.51.100.10` | `False` | `1` |
 | `A` | `*.example.com` | `198.51.100.10` | `False` | `60` |
 | `A` | `*.example.com` | `198.51.100.20` | `False` | `60` |
-| `A` | `dns.example.com` | `198.51.100.10` | `False` | `1` |
 | `A` | `wg.example.com` | `198.51.100.10` | `False` | `1` |
 | `CAA` | `example.com` | `0 iodef "mailto:admin@example.org"` | `False` | `1` |
 | `CAA` | `example.com` | `0 issue "letsencrypt.org"` | `False` | `1` |
@@ -62,7 +40,6 @@
 | `CNAME` | `bazarr.example.com` | `<CF_TUNNEL_HOME1_ID>.cfargotunnel.com` | `True` | `1` |
 | `CNAME` | `cleanuparr.example.com` | `<CF_TUNNEL_HOME1_ID>.cfargotunnel.com` | `True` | `1` |
 | `CNAME` | `downloader.example.com` | `<CF_TUNNEL_HOME1_ID>.cfargotunnel.com` | `True` | `1` |
-| `CNAME` | `example.com` | `<CF_TUNNEL_HOME1_ID>.cfargotunnel.com` | `True` | `1` |
 | `CNAME` | `lidarr.example.com` | `<CF_TUNNEL_HOME1_ID>.cfargotunnel.com` | `True` | `1` |
 | `CNAME` | `linkwarden.example.com` | `<CF_TUNNEL_HOME1_ID>.cfargotunnel.com` | `True` | `1` |
 | `CNAME` | `maintainerr.example.com` | `<CF_TUNNEL_HOME1_ID>.cfargotunnel.com` | `True` | `1` |
@@ -86,6 +63,42 @@
 | `CNAME` | `torrent.example.com` | `<CF_TUNNEL_HOME1_ID>.cfargotunnel.com` | `True` | `1` |
 | `CNAME` | `tracearr.example.com` | `<CF_TUNNEL_HOME1_ID>.cfargotunnel.com` | `True` | `1` |
 | `CNAME` | `trailarr.example.com` | `<CF_TUNNEL_HOME1_ID>.cfargotunnel.com` | `True` | `1` |
+| `CNAME` | `wizard.example.com` | `<CF_TUNNEL_HOME1_ID>.cfargotunnel.com` | `True` | `1` |
 | `TXT` | `_dmarc.example.com` | `"v=DMARC1; p=reject; sp=reject; rua=mailto:737784e7b2724f...` | `False` | `1` |
 | `TXT` | `example.com` | `"google-site-verification=tby-QOBHVXgTiqK2Bu1ohhDoWhiXYCS...` | `False` | `3600` |
 | `TXT` | `example.com` | `"v=spf1 -all"` | `False` | `1` |
+
+## Zone: `example-lab.id` (Free Website)
+
+| Type | Name | Target / Content | Proxied | TTL |
+|---|---|---|---|---|
+| `A` | `*.example-lab.id` | `198.51.100.10` | `False` | `60` |
+| `A` | `*.example-lab.id` | `198.51.100.20` | `False` | `60` |
+| `A` | `autoconfig.example-lab.id` | `198.51.100.10` | `False` | `300` |
+| `A` | `autodiscover.example-lab.id` | `198.51.100.10` | `False` | `300` |
+| `A` | `mail.example-lab.id` | `198.51.100.10` | `False` | `300` |
+| `A` | `mta-sts.example-lab.id` | `198.51.100.10` | `False` | `300` |
+| `A` | `example-lab.id` | `198.51.100.10` | `False` | `60` |
+| `A` | `example-lab.id` | `198.51.100.20` | `False` | `60` |
+| `A` | `webmail.example-lab.id` | `198.51.100.10` | `False` | `300` |
+| `CAA` | `mail.example-lab.id` | `0 issue "letsencrypt.org"` | `False` | `300` |
+| `CAA` | `mail.example-lab.id` | `0 issuewild ";"` | `False` | `300` |
+| `MX` | `example-lab.id` | `mail.example-lab.id` | `False` | `300` |
+| `TLSA` | `_25._tcp.mail.example-lab.id` | `2 1 1 762195c225586ee6c0237456e2107dc54f1efc21f61a792ebd515913cce68332` | `False` | `300` |
+| `TLSA` | `_25._tcp.mail.example-lab.id` | `3 1 1 9cd147a868235d0bd3d05688bee41ff2a85846ba745ea518d2debd839a36d50f` | `False` | `300` |
+| `TXT` | `_dmarc.example-lab.id` | `"v=DMARC1; p=reject; sp=reject; rua=mailto:dmarc@example-lab.id"` | `False` | `300` |
+| `TXT` | `_mta-sts.example-lab.id` | `"v=STSv1; id=2026122501"` | `False` | `300` |
+| `TXT` | `_smtp._tls.example-lab.id` | `"v=TLSRPTv1; rua=mailto:admin@example-lab.id"` | `False` | `300` |
+| `TXT` | `ed25519._domainkey.example-lab.id` | `"v=DKIM1; k=ed25519; p=lfPKVBzfIlhewuhHX9xMl6SAAVaMEAWPiS...` | `False` | `300` |
+| `TXT` | `mail._domainkey.example-lab.id` | `"v=DKIM1; h=sha256; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOC...` | `False` | `300` |
+| `TXT` | `example-lab.id` | `"v=spf1 mx -all"` | `False` | `300` |
+
+## Zone: `example-namu.com` (Free Website)
+
+| Type | Name | Target / Content | Proxied | TTL |
+|---|---|---|---|---|
+| `A` | `*.example-namu.com` | `198.51.100.10` | `False` | `60` |
+| `A` | `*.example-namu.com` | `198.51.100.20` | `False` | `60` |
+| `A` | `example-namu.com` | `198.51.100.10` | `False` | `60` |
+| `A` | `example-namu.com` | `198.51.100.20` | `False` | `60` |
+| `A` | `wireguard.example-namu.com` | `198.51.100.10` | `False` | `1` |

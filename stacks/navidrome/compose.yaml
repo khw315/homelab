@@ -8,6 +8,7 @@ services:
     restart: unless-stopped
     environment:
       ND_BASEURL: https://music.example.com
+      ND_DEVAPIV1: "true"                      # Enables experimental Navidrome API v1 & OpenAPI spec (/api/v1/openapi.json)
 
       # --- UI & Experience Customizations ---
       ND_DEFAULTTHEME: "Dark"                  # Options include: Dark, Light, Nord, Spotify, etc.

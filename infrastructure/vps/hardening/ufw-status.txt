@@ -12,3 +12,6 @@ Anywhere on wg0            ALLOW IN    Anywhere                   # Allow WireGu
 51820/udp (v6)             ALLOW IN    Anywhere (v6)              # WireGuard wg0
 Anywhere (v6) on wg0       ALLOW IN    Anywhere (v6)              # Allow WireGuard VPN traffic
 
+25/tcp on eth0             REJECT FWD  Anywhere on wg0            (log) # Block outbound SMTP 25 from wg0
+25/tcp (v6) on eth0        REJECT FWD  Anywhere (v6) on wg0       (log) # Block outbound SMTP 25 from wg0
+

@@ -88,6 +88,7 @@ Each folder contains a sanitized `compose.yaml`, optional `.env.example` (keys o
 | [coredns](stacks/coredns/) | [compose.yaml](stacks/coredns/compose.yaml), [config/Corefile](stacks/coredns/config/Corefile) |
 | [cross-seed](stacks/cross-seed/) | [.env.example](stacks/cross-seed/.env.example), [compose.yaml](stacks/cross-seed/compose.yaml) |
 | [documenso](stacks/documenso/) | [.env.example](stacks/documenso/.env.example), [compose.yaml](stacks/documenso/compose.yaml) |
+| [flaresolverr](stacks/flaresolverr/) | [.env.example](stacks/flaresolverr/.env.example), [compose.yaml](stacks/flaresolverr/compose.yaml) |
 | [frigate](stacks/frigate/) | [.env.example](stacks/frigate/.env.example), [compose.yaml](stacks/frigate/compose.yaml), [config/config.yml](stacks/frigate/config/config.yml) |
 | [frigate-notify](stacks/frigate-notify/) | [compose.yaml](stacks/frigate-notify/compose.yaml), [config/config.yml](stacks/frigate-notify/config/config.yml) |
 | [gitea](stacks/gitea/) | [.env.example](stacks/gitea/.env.example), [compose.yaml](stacks/gitea/compose.yaml) |
@@ -107,6 +108,7 @@ Each folder contains a sanitized `compose.yaml`, optional `.env.example` (keys o
 | [navidrome](stacks/navidrome/) | [.env.example](stacks/navidrome/.env.example), [compose.yaml](stacks/navidrome/compose.yaml) |
 | [nginx](stacks/nginx/) | [.env.example](stacks/nginx/.env.example), [compose.yaml](stacks/nginx/compose.yaml), [config/nginx.conf](stacks/nginx/config/nginx.conf) |
 | [ntfy](stacks/ntfy/) | [.env.example](stacks/ntfy/.env.example), [compose.yaml](stacks/ntfy/compose.yaml), [config/server.yml](stacks/ntfy/config/server.yml) |
+| [nyaa-api](stacks/nyaa-api/) | [.env.example](stacks/nyaa-api/.env.example), [compose.yaml](stacks/nyaa-api/compose.yaml) |
 | [openproject](stacks/openproject/) | [.env.example](stacks/openproject/.env.example), [compose.yaml](stacks/openproject/compose.yaml) |
 | [portainer](stacks/portainer/) | [compose.yaml](stacks/portainer/compose.yaml) |
 | [postgresql](stacks/postgresql/) | [.env.example](stacks/postgresql/.env.example), [compose.yaml](stacks/postgresql/compose.yaml) |
@@ -117,6 +119,7 @@ Each folder contains a sanitized `compose.yaml`, optional `.env.example` (keys o
 | [seerr](stacks/seerr/) | [.env.example](stacks/seerr/.env.example), [compose.yaml](stacks/seerr/compose.yaml) |
 | [shoutrrr](stacks/shoutrrr/) | [compose.yaml](stacks/shoutrrr/compose.yaml) |
 | [slskd](stacks/slskd/) | [.env.example](stacks/slskd/.env.example), [compose.yaml](stacks/slskd/compose.yaml) |
+| [speedrr](stacks/speedrr/) | [.env.example](stacks/speedrr/.env.example), [compose.yaml](stacks/speedrr/compose.yaml) |
 | [syncthing](stacks/syncthing/) | [compose.yaml](stacks/syncthing/compose.yaml) |
 | [timescale](stacks/timescale/) | [.env.example](stacks/timescale/.env.example), [compose.yaml](stacks/timescale/compose.yaml) |
 | [tracearr](stacks/tracearr/) | [.env.example](stacks/tracearr/.env.example), [compose.yaml](stacks/tracearr/compose.yaml) |
@@ -250,6 +253,8 @@ Each folder contains a sanitized `compose.yaml`, optional `.env.example` (keys o
 | [platform/home-server/scripts/vnstati-daily.sh](platform/home-server/scripts/vnstati-daily.sh) | home-server |
 | [platform/home-server/scripts/vnstati-monthly.sh](platform/home-server/scripts/vnstati-monthly.sh) | home-server |
 | [platform/home-server/scripts/vnstati-weekly.sh](platform/home-server/scripts/vnstati-weekly.sh) | home-server |
+| [platform/home-server/sysctl/99-network-performance.conf](platform/home-server/sysctl/99-network-performance.conf) | home-server |
+| [platform/home-server/sysctl/bbr.conf](platform/home-server/sysctl/bbr.conf) | home-server |
 | [platform/home-server/systemd/beszel-agent.service.example](platform/home-server/systemd/beszel-agent.service.example) | home-server |
 | [platform/home-server/systemd/cf-lb-healthcheck.service.example](platform/home-server/systemd/cf-lb-healthcheck.service.example) | home-server |
 | [platform/home-server/systemd/cf-lb-healthcheck.timer.example](platform/home-server/systemd/cf-lb-healthcheck.timer.example) | home-server |
@@ -296,6 +301,7 @@ Inactive or superseded stacks preserved for reference. See [legacy/README.md](le
 | [nextcloud](legacy/stacks/nextcloud/) | [compose.yaml](legacy/stacks/nextcloud/compose.yaml) |
 | [qbittorrent](legacy/stacks/qbittorrent/) | [compose.yaml](legacy/stacks/qbittorrent/compose.yaml) |
 | [recyclarr](legacy/stacks/recyclarr/) | [compose.yaml](legacy/stacks/recyclarr/compose.yaml) |
+| [shoutrrr](legacy/stacks/shoutrrr/) | [compose.yaml](legacy/stacks/shoutrrr/compose.yaml) |
 | [soularr](legacy/stacks/soularr/) | [.env.example](legacy/stacks/soularr/.env.example), [compose.yaml](legacy/stacks/soularr/compose.yaml), [config/config.ini](legacy/stacks/soularr/config/config.ini) |
 | [speedtest](legacy/stacks/speedtest/) | [.env.example](legacy/stacks/speedtest/.env.example), [compose.yaml](legacy/stacks/speedtest/compose.yaml) |
 | [wud](legacy/stacks/wud/) | [.env.example](legacy/stacks/wud/.env.example), [compose.yaml](legacy/stacks/wud/compose.yaml) |

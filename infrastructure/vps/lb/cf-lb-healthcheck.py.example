@@ -1,7 +1,12 @@
 #!/usr/bin/env python3
 """Sanitized template for 60s Cloudflare wildcard dual-A healthcheck & auto-failover."""
 VPS_NODES = {"vps1": "198.51.100.10", "vps2": "198.51.100.20"}
-ZONES = {"<CF_ZONE_ID_ORG>": ["*.example.org"], "<CF_ZONE_ID_COM>": ["*.example.com"]}
-PROBE_HOST = "jellyfin.example.org"
+ZONES = {
+    "<CF_ZONE_ID_ORG>": ["*.example.org"],
+    "<CF_ZONE_ID_COM>": ["*.example.com"],
+    "<CF_ZONE_ID_NAMU>": ["example-namu.com", "*.example-namu.com"],
+    "<CF_ZONE_ID_LAB>": ["example-lab.id", "*.example-lab.id"],
+}
+PROBE_HOST = "jellyfin.example.com"
 FAIL_THRESHOLD = 2
 # Reads CF_TOKEN, TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID from /etc/cf-lb/env (0600 root:root)

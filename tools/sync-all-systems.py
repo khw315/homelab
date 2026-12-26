@@ -367,6 +367,9 @@ def main() -> int:
         ("cat /etc/systemd/system/crowdsec-db-backup.timer 2>/dev/null || true", "platform/home-server/systemd/crowdsec-db-backup.timer.example"),
         ("cat /etc/systemd/system/cf-lb-healthcheck.service 2>/dev/null || true", "platform/home-server/systemd/cf-lb-healthcheck.service.example"),
         ("cat /etc/systemd/system/cf-lb-healthcheck.timer 2>/dev/null || true", "platform/home-server/systemd/cf-lb-healthcheck.timer.example"),
+        ("cat /etc/modules-load.d/bbr.conf 2>/dev/null || true", "platform/home-server/sysctl/bbr.conf"),
+        ("cat /etc/sysctl.d/99-network-performance.conf 2>/dev/null || true", "platform/home-server/sysctl/99-network-performance.conf"),
+        ("cat /etc/systemd/journald.conf.d/99-size-limit.conf 2>/dev/null || true", "platform/home-server/journald/99-size-limit.conf"),
     ], replacements, args.dry_run)
 
     # 2. VPS 1 (vps-edge)
@@ -396,6 +399,9 @@ def main() -> int:
         ("cat /etc/systemd/system/crowdsec-bouncer-resync.timer 2>/dev/null || true", "infrastructure/vps/systemd/crowdsec-bouncer-resync.timer.example"),
         ("cat /etc/systemd/system/crowdsec-lapi-healthcheck.service 2>/dev/null || true", "infrastructure/vps/systemd/crowdsec-lapi-healthcheck.service.example"),
         ("cat /etc/systemd/system/crowdsec-lapi-healthcheck.timer 2>/dev/null || true", "infrastructure/vps/systemd/crowdsec-lapi-healthcheck.timer.example"),
+        ("cat /etc/modules-load.d/bbr.conf 2>/dev/null || true", "infrastructure/vps/hardening/sysctl.d/bbr.conf"),
+        ("cat /etc/sysctl.d/99-network-performance.conf 2>/dev/null || true", "infrastructure/vps/hardening/sysctl.d/99-network-performance.conf"),
+        ("cat /etc/systemd/journald.conf.d/99-size-limit.conf 2>/dev/null || true", "infrastructure/vps/journald/99-size-limit.conf"),
     ], replacements, args.dry_run)
 
     # 3. VPS 2 (vps-secondary) — separate folder!
@@ -422,6 +428,9 @@ def main() -> int:
         ("cat /home/khw15/clamav/config/clamd.conf 2>/dev/null || true", "infrastructure/vps-secondary/clamav/clamd.conf.example"),
         ("cat /etc/systemd/system/beszel-agent.service 2>/dev/null || true", "infrastructure/vps-secondary/systemd/beszel-agent.service.example"),
         ("cat /etc/systemd/system/cloudflared.service 2>/dev/null || true", "infrastructure/vps-secondary/systemd/cloudflared.service.example"),
+        ("cat /etc/modules-load.d/bbr.conf 2>/dev/null || true", "infrastructure/vps-secondary/hardening/sysctl.d/bbr.conf"),
+        ("cat /etc/sysctl.d/99-network-performance.conf 2>/dev/null || true", "infrastructure/vps-secondary/hardening/sysctl.d/99-network-performance.conf"),
+        ("cat /etc/systemd/journald.conf.d/99-size-limit.conf 2>/dev/null || true", "infrastructure/vps-secondary/journald/99-size-limit.conf"),
     ], replacements, args.dry_run)
 
     # Ensure infrastructure/vps-secondary/README.md exists
@@ -432,7 +441,7 @@ Ubuntu 26.04.1 LTS (4 GiB RAM, 19 GB disk) node acting as the **Active-Active Lo
 ## Mirrored Components
 
 - **Nginx Proxy Manager**: [npm/compose.yaml](npm/compose.yaml) (auto-synced every 6h from `vps-edge` over `wg-lapi`, admin UI exposed via Cloudflare Tunnel `Home-3` behind Access)
-- **CrowdSec Agent + Bouncer**: [crowdsec/](crowdsec/) (connected to Central LAPI `10.60.0.1:8085` over `wg-lapi`)
+- **CrowdSec Agent + Bouncer**: [crowdsec/](crowdsec/) (connected to Central LAPI `10.61.0.2:8085` over `wg-vps2`)
 - **WireGuard**: [wireguard/wg0.conf.example](wireguard/wg0.conf.example) (port forwarding `52311`/`50300`), [wireguard/wg-lapi.conf.example](wireguard/wg-lapi.conf.example), [wireguard/homelab.conf.example](wireguard/homelab.conf.example) (`Table = off`, `table 201`)
 - **Host Hardening**: [hardening/](hardening/) (SSH `<SSH_PORT>`, bilingual EN/KR banner, PAM Telegram login notify, UFW, `sysctl`, `auditd`, `lynis` `70/100`, `unattended-upgrades`)
 - **Telemetry**: [systemd/beszel-agent.service.example](systemd/beszel-agent.service.example) (outbound WebSocket directly to `http://10.60.0.2:8090/` over `wg-lapi`)

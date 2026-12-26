@@ -8,14 +8,20 @@ services:
     ports:
       - "8001:8000"
     environment:
-      # Ntfy config defaults applied. They can be overwritten here.
-      - NTFY_BASE_URL=http://ntfy:2586
-      # R18 API config, pointing to the container URL format provided by User
+      - NTFY_BASE_URL=${QBT_NTFY_BASE_URL:-http://ntfy:2586}
+      - NTFY_TOKEN=${QBT_NTFY_TOKEN}
+      - NTFY_TOPIC=${QBT_NTFY_TOPIC:-downloaders}
+      - NTFY_TESTING_TOPIC=${QBT_NTFY_TESTING_TOPIC:-testing}
+      - NTFY_FALLBACK_BASE_URL=${QBT_NTFY_FALLBACK_BASE_URL:-https://ntfy.sh}
+      - NTFY_FALLBACK_TOPIC=${QBT_NTFY_FALLBACK_TOPIC:-fallinginfall}
+      - NTFY_FALLBACK_TOKEN=${QBT_NTFY_FALLBACK_TOKEN}
       - R18_API_URL=${R18_API_URL:-http://r18_api:8000}
-      # Change these if you want qbt host to be external IP or internal Docker IP
       - QBT_HOST=172.17.0.1
       - QBT_PORT=8888
       - QBT_API_KEY=${QBT_API_KEY:-qbt_aB9GP5fJXhFcFeLqgWRQEW6k4jLx}
+      - DRY_RUN=${QBT_DRY_RUN:-false}
+      - UPDATE_NOTIFICATIONS=${QBT_UPDATE_NOTIFICATIONS:-true}
+      - DELETE_FILES=${QBT_DELETE_FILES:-false}
       - TZ=Asia/Jakarta
 
 networks:

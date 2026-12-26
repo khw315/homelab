@@ -18,7 +18,6 @@
 | `telnet` | `23` | `true` | `any` |
 | `resolver` | `53` | `false` | `any` |
 | `resolver` | `53` | `false` | `any` |
-| `resolver` | `53` | `false` | `any` |
 | `www` | `80` | `false` | `any` |
 | `www` | `80` | `false` | `any` |
 | `ntp` | `123` | `false` | `any` |
@@ -35,11 +34,17 @@
 | `api` | `8728` | `false` | `any` |
 | `api-ssl` | `8729` | `false` | `any` |
 | `wireguard-back-to-home-vpn` | `13107` | `false` | `any` |
-| `resolver` | `40682` | `false` | `any` |
 | `detnet` | `42078` | `false` | `any` |
-| `resolver` | `42570` | `false` | `any` |
-| `resolver` | `42970` | `false` | `any` |
+| `resolver` | `46954` | `false` | `any` |
+| `resolver` | `46958` | `false` | `any` |
+| `resolver` | `46962` | `false` | `any` |
+| `resolver` | `46966` | `false` | `any` |
+| `resolver` | `46986` | `false` | `any` |
 | `detnet` | `47099` | `false` | `any` |
+| `resolver` | `47150` | `false` | `any` |
+| `resolver` | `47358` | `false` | `any` |
+| `resolver` | `47362` | `false` | `any` |
+| `resolver` | `47366` | `false` | `any` |
 | `detnet` | `51225` | `false` | `any` |
 | `detnet` | `58687` | `false` | `any` |
 
@@ -92,4 +97,4 @@
 | `dstnat` | `dst-nat` | `` | `19761` | `192.168.10.104` | upnp 192.168.10.104: syncthing-19761 |
 | `dstnat` | `dst-nat` | `` | `37174` | `192.168.10.105` | upnp 192.168.10.105: syncthing-37174 |
 | `dstnat` | `dst-nat` | `` | `37174` | `192.168.10.105` | upnp 192.168.10.105: syncthing-37174 |
-| `dstnat` | `dst-nat` | `` | `39442` | `192.168.10.2` | upnp 192.168.10.2: tailscale-portmap |
+| `dstnat` | `dst-nat` | `` | `33463` | `192.168.10.2` | upnp 192.168.10.2: tailscale-portmap |

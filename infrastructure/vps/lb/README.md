@@ -1,6 +1,6 @@
 # Active-Active Load Balancing (`vps-edge` + `vps-secondary`)
 
-Public HTTPS traffic for homelab services is load-balanced active-active across **Cloud Edge VPS (`vps-edge`, `198.51.100.10`)** and **Secondary VPS (`vps-secondary`, `198.51.100.20`)** using Cloudflare DNS wildcard dual-`A` records (`*.example.org` & `*.example.com`, `TTL=60`, DNS-only).
+Public HTTPS traffic for homelab services is load-balanced active-active across **Cloud Edge VPS (`vps-edge`, `198.51.100.10`)** and **Secondary VPS (`vps-secondary`, `198.51.100.20`)** using Cloudflare DNS dual-`A` records (`TTL=60`, DNS-only) across 4 zones (`*.example.org`, `*.example.com`, `example-namu.com` / `*.example-namu.com`, and `example-lab.id` / `*.example-lab.id`). Mail-specific hosts (`webmail.example-lab.id`, `mta-sts`, `autoconfig`, `autodiscover`) remain pinned exclusively to `vps-edge`.
 
 ## Components
 

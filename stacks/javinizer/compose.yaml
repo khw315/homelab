@@ -1,6 +1,6 @@
 services:
   javinizer:
-    image: ghcr.io/javinizer/javinizer-go:v1.8.5
+    image: ghcr.io/javinizer/javinizer-go:v1.8.6
     container_name: sorter
     command: javinizer web
     network_mode: "service:gluetun"

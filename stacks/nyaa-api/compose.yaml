@@ -1,0 +1,26 @@
+name: server-stack-nyaa-api
+
+services:
+  nyaa-api:
+    image: ghcr.io/khw315/nyaasi-api-go:v2.3.0-rc.3
+    container_name: nyaa-api-server
+    ports:
+      - "192.168.10.2:8383:88"
+      - "127.0.0.1:8383:88"
+    environment:
+      PORT: 88
+      CACHE_TTL: ${NYAA_CACHE_TTL:-15m}
+      NYAA_BASE_URL: ${NYAA_BASE_URL:-}
+      SUKEBEI_BASE_URL: ${SUKEBEI_BASE_URL:-}
+      TZ: ${TZ:-Asia/Jakarta}
+    restart: unless-stopped
+    dns:
+      - 9.9.9.9
+      - 149.112.112.112
+      - 94.140.14.14
+      - 94.140.15.15
+
+networks:
+  default:
+    name: homelab
+    external: true

@@ -8,7 +8,7 @@
 | Hostname | Origin Service |
 |---|---|
 | `monitoring.example.com` | `http://localhost:8090` |
-| `example.com` | `http://localhost:8056` |
+| `wizard.example.com` | `http://localhost:8056` |
 | `ntfy.example.com` | `http://localhost:8015` |
 | `request.example.com` | `http://localhost:5055` |
 | `pdf.example.com` | `http://localhost:9090` |

@@ -15,6 +15,7 @@ services:
     volumes:
       - /etc/localtime:/etc/localtime:ro
       - ./config:/config
+      - ./config/certs:/etc/letsencrypt/live/frigate:ro
       - /mnt/cctv/CCTV:/media/frigate
       - type: tmpfs
         target: /tmp/cache

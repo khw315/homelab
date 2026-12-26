@@ -1,0 +1,19 @@
+name: server-stack-speedrr
+
+services:
+  speedrr:
+    image: ghcr.io/khw315/speedrr:latest
+    container_name: speedrr
+    restart: unless-stopped
+    mem_limit: 128m
+    mem_reservation: 64m
+    volumes:
+      - ./config/config.yml:/data/config.yaml
+    environment:
+      SPEEDRR_CONFIG: /data/config.yaml
+      TZ: ${TZ}
+
+networks:
+  default:
+    name: homelab
+    external: true

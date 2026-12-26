@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.9.0] - 2026-12-26
+
+### Added
+- **Multi-domain Load Balancing & SSL (`example-namu.com`, `example-lab.id`)**:
+  - Added dual-`A` Cloudflare DNS records (`TTL=60`, DNS-only) and auto-failover zone management for `example-namu.com` (`*.example-namu.com` + apex) and `example-lab.id` (`*.example-lab.id` + apex).
+  - Issued Let's Encrypt wildcard certificates via Cloudflare DNS-01 and mirrored homelab proxy hosts (`cctv`, `git`, `ha`/`home-assistant`, `jellyfin`, `jf`, `music`, `password`/`vault`) via NPM REST API, synced to `vps-secondary`.
+  - Pinned mail webmail (`webmail.example-lab.id`), `mta-sts`, and `autoconfig`/`autodiscover` exclusively to `vps-edge`.
+- **Fleet Network, Kernel & Journald Optimizations** across `home-server`, `vps-edge`, and `vps-secondary`:
+  - Mirrored `/etc/modules-load.d/bbr.conf` (`tcp_bbr`), `/etc/sysctl.d/99-network-performance.conf` (`fq`, `bbr`, 16 MB max socket buffers, `262144` default, `netdev_max_backlog=4096`, `somaxconn=4096`, `tcp_mtu_probing=1`, `tcp_fastopen=3`, `vm.swappiness=10`), and `/etc/systemd/journald.conf.d/99-size-limit.conf` (`500M` / `300M` / `200M`).
+
+### Changed
+- Updated `cf-lb-healthcheck.py` `PROBE_HOST` from `jellyfin.example.org` to `jellyfin.example.com` after per-domain NPM certificate reorganization and added `example-namu.com` and `example-lab.id` zones.
+- Extended `tools/sync-all-systems.py` to mirror `bbr.conf`, `99-network-performance.conf`, and `99-size-limit.conf` across all 3 nodes, and fixed `infrastructure/vps-secondary/README.md` Central LAPI address (`10.61.0.2:8085` over `wg-vps2`).
+- Refreshed 5-system sanitized mirror and `docs/system-inventory.md` (reflecting `homelab-core`/`vps-edge-01`/`vps-edge-02` hostnames, `10.61.0.0/24` subnet, Seerr/Bazarr fixes, and 4-zone Cloudflare DNS snapshot).
+
 ## [1.8.0] - 2026-12-22
 
 ### Added
