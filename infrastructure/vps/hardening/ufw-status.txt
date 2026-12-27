@@ -8,6 +8,8 @@ To                         Action      From
 <SSH_PORT>/tcp                  ALLOW IN    Anywhere                   # SSH hardened port
 51820/udp                  ALLOW IN    Anywhere                   # WireGuard wg0
 Anywhere on wg0            ALLOW IN    Anywhere                   # Allow WireGuard VPN traffic
+10.60.0.1 8120/tcp on wg0 ALLOW IN    Anywhere                   # Komodo Periphery over WG
+10.60.0.1 2376/tcp on wg0 ALLOW IN    10.60.0.2                # Hawser Dockhand agent (WG only)
 <SSH_PORT>/tcp (v6)             ALLOW IN    Anywhere (v6)              # SSH hardened port
 51820/udp (v6)             ALLOW IN    Anywhere (v6)              # WireGuard wg0
 Anywhere (v6) on wg0       ALLOW IN    Anywhere (v6)              # Allow WireGuard VPN traffic

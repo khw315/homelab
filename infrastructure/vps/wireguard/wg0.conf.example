@@ -49,12 +49,12 @@ PublicKey = <REDACTED_WG_KEY>
 PresharedKey = <REDACTED_WG_KEY>
 AllowedIPs = 10.60.0.5/32
 ### end laptop ###
-#[disabled] ### begin diaz ###
-#[disabled] [Peer]
-#[disabled] PublicKey = <REDACTED_WG_KEY>
-#[disabled] PresharedKey = <REDACTED_WG_KEY>
-#[disabled] AllowedIPs = 10.60.0.6/32
-#[disabled] ### end diaz ###
+### begin diaz ###
+[Peer]
+PublicKey = <REDACTED_WG_KEY>
+PresharedKey = <REDACTED_WG_KEY>
+AllowedIPs = 10.60.0.6/32
+### end diaz ###
 ### begin Mikrotik ###
 [Peer]
 PublicKey = <REDACTED_WG_KEY>

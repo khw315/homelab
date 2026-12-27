@@ -8,7 +8,7 @@ services:
       - "mail.example-lab.id:10.60.0.1"
     environment:
       SERVER_LISTEN_ADDR: ":25"
-      SERVER_HOSTNAME: ${RELAY_HOSTNAME:-mail.example.org}
+      SERVER_HOSTNAME: ${RELAY_HOSTNAME:-mail.example-lab.id}
       ALLOWED_NETWORKS: ${ALLOWED_NETWORKS:-127.0.0.0/8,10.0.0.0/8,172.16.0.0/12,192.168.10.0/16}
       RELAY_HOST: ${RELAY_HOST}
       RELAY_PORT: ${RELAY_PORT:-587}

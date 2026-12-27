@@ -1,0 +1,29 @@
+services:
+  dockhand:
+    image: fnsys/dockhand:latest
+    container_name: dockhand
+    restart: unless-stopped
+    environment:
+      DATA_DIR: /app/data
+      TZ: Asia/Jakarta
+    ports:
+      - "3000:3000"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - dockhand-data:/app/data
+      - /srv/homelab/docker:/srv/homelab/docker
+    mem_limit: 512m
+    mem_reservation: 64m
+    logging:
+      driver: local
+      options:
+        max-size: 10m
+        max-file: '3'
+
+volumes:
+  dockhand-data:
+
+networks:
+  default:
+    name: homelab
+    external: true

@@ -14,17 +14,29 @@ services:
     volumes:
       - bazarr-config:/config
 
-      # Disk 2 (/mnt/data-2)
-      - /mnt/data-1/Movies/Chinese:/mnt/data-1/Movies/Chinese
-      - /mnt/data-1/Movies/Indonesian:/mnt/data-1/Movies/Indonesian
-      - /mnt/data-1/Movies/Japanese:/mnt/data-1/Movies/Japanese
-      - /mnt/data-1/Movies/Korean:/mnt/data-1/Movies/Korean
-      - /mnt/data-1/Movies/Western:/mnt/data-1/Movies/Western
+      # Disk 1 (/mnt/data-1)
+      - /mnt/data-1/Movies:/mnt/data-1/Movies
       - /mnt/data-1/CN:/mnt/data-1/CN
       - /mnt/data-1/KR:/mnt/data-1/KR
+      - /mnt/data-1/Western:/mnt/data-1/Western
+
+      # Disk 2 (/mnt/data-2)
+      - /mnt/data-2/Movies:/mnt/data-2/Movies
+      - /mnt/data-2/CN:/mnt/data-2/CN
+      - /mnt/data-2/KR:/mnt/data-2/KR
+      - /mnt/data-2/Western:/mnt/data-2/Western
 
       # Disk 3 (/mnt/data-3)
+      - /mnt/data-3/Movies:/mnt/data-3/Movies
+      - /mnt/data-3/CN:/mnt/data-3/CN
       - /mnt/data-3/KR:/mnt/data-3/KR
+      - /mnt/data-3/Western:/mnt/data-3/Western
+
+      # Disk 4 (/mnt/data-4)
+      - /mnt/data-4/Movies:/mnt/data-4/Movies
+      - /mnt/data-4/CN:/mnt/data-4/CN
+      - /mnt/data-4/KR:/mnt/data-4/KR
+      - /mnt/data-4/Western:/mnt/data-4/Western
     restart: unless-stopped
     mem_limit: 1g
     mem_reservation: 256m

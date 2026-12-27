@@ -1,0 +1,89 @@
+services:
+  komodo-mongo:
+    image: mongo:7
+    container_name: komodo-mongo
+    restart: unless-stopped
+    command: --quiet --wiredTigerCacheSizeGB 0.25
+    env_file:
+      - .env.komodo
+    volumes:
+      - komodo-mongo-data:/data/db
+      - komodo-mongo-config:/data/configdb
+    mem_limit: 512m
+    mem_reservation: 128m
+    healthcheck:
+      test: ["CMD-SHELL", "mongosh -u \"$$MONGO_INITDB_ROOT_USERNAME\" -p \"$$MONGO_INITDB_ROOT_PASSWORD\" --authenticationDatabase admin --eval 'db.adminCommand(\"ping\")' --quiet || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+    logging:
+      driver: local
+      options:
+        max-size: 10m
+        max-file: '3'
+
+  komodo-core:
+    image: ghcr.io/moghtech/komodo-core:latest
+    container_name: komodo-core
+    restart: unless-stopped
+    depends_on:
+      komodo-mongo:
+        condition: service_healthy
+    env_file:
+      - .env.komodo
+    environment:
+      KOMODO_DATABASE_ADDRESS: komodo-mongo:27017
+      KOMODO_HOST: https://komodo.example.com
+      KOMODO_TITLE: Komodo
+      KOMODO_LOCAL_AUTH: "true"
+      KOMODO_DISABLE_USER_REGISTRATION: "true"
+      KOMODO_ENABLE_NEW_USERS: "false"
+      KOMODO_TRANSPARENT_MODE: "false"
+      KOMODO_JWT_TTL: ${KOMODO_JWT_TTL}
+      TZ: Asia/Jakarta
+    ports:
+      - "9120:9120"
+    volumes:
+      - komodo-core-backups:/backups
+    mem_limit: 512m
+    mem_reservation: 128m
+    logging:
+      driver: local
+      options:
+        max-size: 10m
+        max-file: '3'
+
+  komodo-periphery:
+    image: ghcr.io/moghtech/komodo-periphery:latest
+    container_name: komodo-periphery
+    restart: unless-stopped
+    env_file:
+      - .env.komodo
+    environment:
+      PERIPHERY_SSL_ENABLED: "true"
+      PERIPHERY_ROOT_DIRECTORY: /etc/komodo
+      TZ: Asia/Jakarta
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - /proc:/proc
+      - komodo-periphery-data:/etc/komodo
+      - /srv/homelab/docker:/srv/homelab/docker
+    mem_limit: 256m
+    mem_reservation: 64m
+    logging:
+      driver: local
+      options:
+        max-size: 10m
+        max-file: '3'
+
+volumes:
+  komodo-mongo-data:
+  komodo-mongo-config:
+  komodo-core-backups:
+  komodo-periphery-data:
+
+networks:
+  default:
+    name: homelab
+    external: true

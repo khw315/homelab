@@ -45,7 +45,7 @@ services:
       retries: 5
       start_period: 120s
     networks:
-      - example.org
+      - example-lab.id
 
   nextcloud-cron:
     image: nextcloud:stable-apache
@@ -83,12 +83,12 @@ services:
         max-size: 10m
         max-file: "3"
     networks:
-      - example.org
+      - example-lab.id
 
 volumes:
   nextcloud_html:
     external: true
 
 networks:
-  example.org:
+  example-lab.id:
     external: true

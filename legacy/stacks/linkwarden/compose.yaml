@@ -17,7 +17,7 @@ services:
       - MEILI_MASTER_KEY=${LINKWARDEN_MEILI_MASTER_KEY:-xtjmpOyY4NWEeyWKSMn-49EeJ4yXGc6jVCaszEp2gHk}
       - NEXT_PUBLIC_DISABLE_REGISTRATION=${LINKWARDEN_DISABLE_REGISTRATION:-false}
       - NEXT_PUBLIC_EMAIL_PROVIDER=true
-      - EMAIL_FROM=${LINKWARDEN_EMAIL_FROM:-noreply@example.org}
+      - EMAIL_FROM=${LINKWARDEN_EMAIL_FROM:-noreply@example-lab.id}
       - EMAIL_SERVER=smtp://mailer-relay:25
     volumes:
       - linkwarden_data:/data/data

@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.10.0] - 2026-12-27
+
+### Added
+- **Dockhand container management (`stacks/dockhand`)**:
+  - Deployed `fnsys/dockhand:latest` on `home-server` (`172.22.10.19`, port `3000`, SQLite backend, `~65 MiB` RAM vs `~141 MiB` for Komodo with MongoDB).
+  - Exposed via Cloudflare Tunnel (`Home-1`) + Cloudflare Access (`Allow Owner Email` policy) as `dockhand.<domain>`.
+  - Deployed **Hawser** Standard Mode agents on `vps-edge` (`10.60.0.1:2376`) and `vps-secondary` (`10.61.0.1:2376`) strictly over WireGuard with token auth and UFW rules.
+- **Bazarr & Trailarr Multi-Disk Mounts**:
+  - Expanded `stacks/bazarr` and `stacks/trailarr` bind mounts to cover `/mnt/data-{1..4}/{CN,KR,Movies,Western}` following media rebalancing.
+
+### Changed
+- **Decommissioned Portainer & Komodo** across all 3 Linux nodes (`home-server`, `vps-edge`, `vps-secondary`); archived their Compose manifests under `legacy/stacks/portainer` and `legacy/stacks/komodo` (source compose files kept on host, commented out).
+- Updated shared Docker network naming and static IPv4 addressing across `home-server` stacks, plus legacy `arr`/`qbittorrent` `/mnt/data` → `/mnt/data-1` paths and mail/linkwarden default relay hostnames.
+- Refreshed 5-system sanitized mirror (`docs/system-inventory.md`, Cloudflare DNS/Tunnels/Access snapshots, MikroTik snapshot, UFW status, and `INDEX.md`).
+
 ## [1.9.0] - 2026-12-26
 
 ### Added

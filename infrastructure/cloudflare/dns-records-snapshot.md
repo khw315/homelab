@@ -39,7 +39,9 @@
 | `CNAME` | `agh-admin.example.com` | `<CF_TUNNEL_HOME2_ID>.cfargotunnel.com` | `True` | `1` |
 | `CNAME` | `bazarr.example.com` | `<CF_TUNNEL_HOME1_ID>.cfargotunnel.com` | `True` | `1` |
 | `CNAME` | `cleanuparr.example.com` | `<CF_TUNNEL_HOME1_ID>.cfargotunnel.com` | `True` | `1` |
+| `CNAME` | `dockhand.example.com` | `<CF_TUNNEL_HOME1_ID>.cfargotunnel.com` | `True` | `1` |
 | `CNAME` | `downloader.example.com` | `<CF_TUNNEL_HOME1_ID>.cfargotunnel.com` | `True` | `1` |
+| `CNAME` | `komodo.example.com` | `<CF_TUNNEL_HOME1_ID>.cfargotunnel.com` | `True` | `1` |
 | `CNAME` | `lidarr.example.com` | `<CF_TUNNEL_HOME1_ID>.cfargotunnel.com` | `True` | `1` |
 | `CNAME` | `linkwarden.example.com` | `<CF_TUNNEL_HOME1_ID>.cfargotunnel.com` | `True` | `1` |
 | `CNAME` | `maintainerr.example.com` | `<CF_TUNNEL_HOME1_ID>.cfargotunnel.com` | `True` | `1` |

@@ -7,9 +7,11 @@
 | AdGuard Home Admin | `agh-admin.example.com` | `24h` | `self_hosted` |
 | Bazarr | `bazarr.example.com` | `24h` | `self_hosted` |
 | Cleanuparr | `cleanuparr.example.com` | `24h` | `self_hosted` |
+| Dockhand | `dockhand.example.com` | `24h` | `self_hosted` |
 | Downloader | `downloader.example.com` | `24h` | `self_hosted` |
 | App Launcher | `org.cloudflareaccess.com` | `24h` | `app_launcher` |
 | Warp Login App | `org.cloudflareaccess.com/warp` | `24h` | `warp` |
+| Komodo | `komodo.example.com` | `24h` | `self_hosted` |
 | Lidarr | `lidarr.example.com` | `24h` | `self_hosted` |
 | Maintainerr | `maintainerr.example.com` | `24h` | `self_hosted` |
 | Monitoring | `monitoring.example.com` | `24h` | `self_hosted` |

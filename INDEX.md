@@ -87,6 +87,7 @@ Each folder contains a sanitized `compose.yaml`, optional `.env.example` (keys o
 | [cleanuparr](stacks/cleanuparr/) | [.env.example](stacks/cleanuparr/.env.example), [compose.yaml](stacks/cleanuparr/compose.yaml) |
 | [coredns](stacks/coredns/) | [compose.yaml](stacks/coredns/compose.yaml), [config/Corefile](stacks/coredns/config/Corefile) |
 | [cross-seed](stacks/cross-seed/) | [.env.example](stacks/cross-seed/.env.example), [compose.yaml](stacks/cross-seed/compose.yaml) |
+| [dockhand](stacks/dockhand/) | [compose.yaml](stacks/dockhand/compose.yaml) |
 | [documenso](stacks/documenso/) | [.env.example](stacks/documenso/.env.example), [compose.yaml](stacks/documenso/compose.yaml) |
 | [flaresolverr](stacks/flaresolverr/) | [.env.example](stacks/flaresolverr/.env.example), [compose.yaml](stacks/flaresolverr/compose.yaml) |
 | [frigate](stacks/frigate/) | [.env.example](stacks/frigate/.env.example), [compose.yaml](stacks/frigate/compose.yaml), [config/config.yml](stacks/frigate/config/config.yml) |
@@ -295,10 +296,12 @@ Inactive or superseded stacks preserved for reference. See [legacy/README.md](le
 | [fladder](legacy/stacks/fladder/) | [compose.yaml](legacy/stacks/fladder/compose.yaml) |
 | [immich](legacy/stacks/immich/) | [.env.example](legacy/stacks/immich/.env.example), [compose.yaml](legacy/stacks/immich/compose.yaml) |
 | [jellystat](legacy/stacks/jellystat/) | [.env.example](legacy/stacks/jellystat/.env.example), [compose.yaml](legacy/stacks/jellystat/compose.yaml) |
+| [komodo](legacy/stacks/komodo/) | [.env.example](legacy/stacks/komodo/.env.example), [compose.yaml](legacy/stacks/komodo/compose.yaml) |
 | [lingarr](legacy/stacks/lingarr/) | [.env.example](legacy/stacks/lingarr/.env.example), [compose.yaml](legacy/stacks/lingarr/compose.yaml) |
 | [linkwarden](legacy/stacks/linkwarden/) | [.env.example](legacy/stacks/linkwarden/.env.example), [compose.yaml](legacy/stacks/linkwarden/compose.yaml) |
 | [monitoring](legacy/stacks/monitoring/) | [.env.example](legacy/stacks/monitoring/.env.example), [compose.yaml](legacy/stacks/monitoring/compose.yaml), [config/prometheus.yml](legacy/stacks/monitoring/config/prometheus.yml) |
 | [nextcloud](legacy/stacks/nextcloud/) | [compose.yaml](legacy/stacks/nextcloud/compose.yaml) |
+| [portainer](legacy/stacks/portainer/) | [compose.yaml](legacy/stacks/portainer/compose.yaml) |
 | [qbittorrent](legacy/stacks/qbittorrent/) | [compose.yaml](legacy/stacks/qbittorrent/compose.yaml) |
 | [recyclarr](legacy/stacks/recyclarr/) | [compose.yaml](legacy/stacks/recyclarr/compose.yaml) |
 | [shoutrrr](legacy/stacks/shoutrrr/) | [compose.yaml](legacy/stacks/shoutrrr/compose.yaml) |

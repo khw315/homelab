@@ -24,12 +24,12 @@ services:
         max-size: 10m
         max-file: '3'
     networks:
-      - example.org
+      - example-lab.id
 
 volumes:
   vw-data:
     external: true
 
 networks:
-  example.org:
+  example-lab.id:
     external: true

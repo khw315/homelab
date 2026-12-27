@@ -29,8 +29,8 @@ services:
       - sonarr-data:/config
       
       # Disk 1
-      - /mnt/data/downloads:/data/mnt-1/downloads
-      - /mnt/data/KR:/data/mnt-1/tv/KR
+      - /mnt/data-1/downloads:/data/mnt-1/downloads
+      - /mnt/data-1/KR:/data/mnt-1/tv/KR
 
       # Disk 2
       - /mnt/data-1/downloads:/data/mnt-2/downloads
@@ -59,11 +59,11 @@ services:
       - radarr-data:/config
       
       # Disk 1
-      - /mnt/data/downloads:/data/mnt-1/downloads
-      - /mnt/data/Movies/Korean:/data/mnt-1/movies/Korean
-      - /mnt/data/Movies/Indonesian:/data/mnt-1/movies/Indonesian
-      - /mnt/data/Movies/Japanese:/data/mnt-1/movies/Japanese
-      - /mnt/data/Movies/Western:/data/mnt-1/movies/Western
+      - /mnt/data-1/downloads:/data/mnt-1/downloads
+      - /mnt/data-1/Movies/Korean:/data/mnt-1/movies/Korean
+      - /mnt/data-1/Movies/Indonesian:/data/mnt-1/movies/Indonesian
+      - /mnt/data-1/Movies/Japanese:/data/mnt-1/movies/Japanese
+      - /mnt/data-1/Movies/Western:/data/mnt-1/movies/Western
 
       # Disk 2
       - /mnt/data-1/downloads:/data/mnt-2/downloads
