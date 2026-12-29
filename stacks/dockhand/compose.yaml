@@ -5,6 +5,7 @@ services:
     restart: unless-stopped
     environment:
       DATA_DIR: /app/data
+      ORIGIN: https://dockhand.example.com
       TZ: Asia/Jakarta
     ports:
       - "3000:3000"

@@ -20,7 +20,7 @@ services:
 
       # --- Notifications ---
       WATCHTOWER_NOTIFICATION_URL: >
-        ntfy://fallinginfall:xzx5gtg.ayj6UZJ1nzc@ntfy:2586/gaeul?cache=Yes&disabletls=Yes&skiptlsverify=Yes&firebase=No&markdown=Yes&priority=High
+        ntfy://fallinginfall:xzx5gtg.ayj6UZJ1nzc@ntfy:2586/gaeul?cache=Yes&disabletls=Yes&skiptlsverify=Yes&firebase=Yes&markdown=Yes&priority=High
       WATCHTOWER_NOTIFICATION_REPORT: "true"
       WATCHTOWER_NOTIFICATION_TEMPLATE: |
         {{- if .Report -}}

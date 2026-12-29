@@ -11,13 +11,12 @@
 | Downloader | `downloader.example.com` | `24h` | `self_hosted` |
 | App Launcher | `org.cloudflareaccess.com` | `24h` | `app_launcher` |
 | Warp Login App | `org.cloudflareaccess.com/warp` | `24h` | `warp` |
-| Komodo | `komodo.example.com` | `24h` | `self_hosted` |
+| JDownloader 2 | `jd.example.com` | `24h` | `self_hosted` |
 | Lidarr | `lidarr.example.com` | `24h` | `self_hosted` |
 | Maintainerr | `maintainerr.example.com` | `24h` | `self_hosted` |
 | Monitoring | `monitoring.example.com` | `24h` | `self_hosted` |
 | Nginx Proxy Manager | `npm.example.com` | `24h` | `self_hosted` |
 | NPM VPS 2 | `npm2.example.com` | `24h` | `self_hosted` |
-| Portainer | `portainer.example.com` | `24h` | `self_hosted` |
 | Profilarr | `profilarr.example.com` | `24h` | `self_hosted` |
 | Prowlarr | `prowlarr.example.com` | `24h` | `self_hosted` |
 | Radarr | `radarr.example.com` | `24h` | `self_hosted` |

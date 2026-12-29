@@ -20,7 +20,6 @@
 | `r18.example.com` | `http://localhost:3005` |
 | `sorter.example.com` | `http://localhost:8082` |
 | `memos.example.com` | `http://localhost:5230` |
-| `portainer.example.com` | `http://localhost:9000` |
 | `lidarr.example.com` | `http://localhost:8686` |
 | `bazarr.example.com` | `http://localhost:6767` |
 | `linkwarden.example.com` | `http://localhost:3006` |
@@ -32,8 +31,8 @@
 | `soularr.example.com` | `http://localhost:8265` |
 | `downloader.example.com` | `http://localhost:8083` |
 | `trailarr.example.com` | `http://localhost:7889` |
-| `komodo.example.com` | `http://localhost:9120` |
 | `dockhand.example.com` | `http://localhost:3000` |
+| `jd.example.com` | `http://localhost:5800` |
 | `(catch-all)` | `http_status:404` |
 
 ## Tunnel: `Home-2` (status: `healthy`)

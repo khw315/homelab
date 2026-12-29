@@ -41,7 +41,7 @@
 | `CNAME` | `cleanuparr.example.com` | `<CF_TUNNEL_HOME1_ID>.cfargotunnel.com` | `True` | `1` |
 | `CNAME` | `dockhand.example.com` | `<CF_TUNNEL_HOME1_ID>.cfargotunnel.com` | `True` | `1` |
 | `CNAME` | `downloader.example.com` | `<CF_TUNNEL_HOME1_ID>.cfargotunnel.com` | `True` | `1` |
-| `CNAME` | `komodo.example.com` | `<CF_TUNNEL_HOME1_ID>.cfargotunnel.com` | `True` | `1` |
+| `CNAME` | `jd.example.com` | `<CF_TUNNEL_HOME1_ID>.cfargotunnel.com` | `True` | `1` |
 | `CNAME` | `lidarr.example.com` | `<CF_TUNNEL_HOME1_ID>.cfargotunnel.com` | `True` | `1` |
 | `CNAME` | `linkwarden.example.com` | `<CF_TUNNEL_HOME1_ID>.cfargotunnel.com` | `True` | `1` |
 | `CNAME` | `maintainerr.example.com` | `<CF_TUNNEL_HOME1_ID>.cfargotunnel.com` | `True` | `1` |
@@ -51,7 +51,6 @@
 | `CNAME` | `npm2.example.com` | `<CF_TUNNEL_HOME3_ID>.cfargotunnel.com` | `True` | `1` |
 | `CNAME` | `ntfy.example.com` | `<CF_TUNNEL_HOME1_ID>.cfargotunnel.com` | `True` | `1` |
 | `CNAME` | `pdf.example.com` | `<CF_TUNNEL_HOME1_ID>.cfargotunnel.com` | `True` | `1` |
-| `CNAME` | `portainer.example.com` | `<CF_TUNNEL_HOME1_ID>.cfargotunnel.com` | `True` | `1` |
 | `CNAME` | `profilarr.example.com` | `<CF_TUNNEL_HOME1_ID>.cfargotunnel.com` | `True` | `1` |
 | `CNAME` | `prowlarr.example.com` | `<CF_TUNNEL_HOME1_ID>.cfargotunnel.com` | `True` | `1` |
 | `CNAME` | `r18.example.com` | `<CF_TUNNEL_HOME1_ID>.cfargotunnel.com` | `True` | `1` |

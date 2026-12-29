@@ -7,6 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.10.1] - 2026-12-29
+
+### Added
+- **JDownloader 2 Public Tunnel (`Home-1`) + Access**:
+  - Exposed `jdownloader2` (`:5800` noVNC over HTTP) as `jd.<domain>` behind Cloudflare Access (`Allow Owner Email`).
+- **SSH Login GeoIP Notifications** across all 3 Linux nodes (`home-server`, `vps-edge`, `vps-secondary`):
+  - Unified `/usr/local/sbin/ssh-telegram-notify.sh` with `WHITELIST_IPS`, `WHITELIST_CIDRS`, and asynchronous background GeoIP lookup (`ip-api.com` + `ipinfo.io` fallback) showing city, region, country, ISP, and ASN.
+- **Fleet Container Optimization & VPS Migration Backup**:
+  - Added `mem_limit` / `mem_reservation` across all remaining unlimited containers on `home-server` (`19` containers) and `vps-edge` (`3` containers) plus `local` log rotation (`10m × 3`) on `docker-proxy` and `pakde` stacks.
+  - Pruned `~6.66 GB` of unused images/build cache and `23` unused Docker networks across all 3 nodes.
+
+### Changed
+- Set `ORIGIN` on `stacks/dockhand` for WebAuthn/passkey support and switched `stacks/watchtower` `ntfy` flag to `firebase=Yes` for upstream FCM/APNs wake-up.
+- Removed decommissioned `portainer` and `komodo` entries from Cloudflare Tunnel, DNS, and Access.
+- Refreshed 5-system sanitized mirror (`docs/system-inventory.md` now shows `hawser` running on `vps-secondary` — `3` active containers, Cloudflare snapshots, MikroTik snapshot, and `INDEX.md`).
+
 ## [1.10.0] - 2026-12-27
 
 ### Added

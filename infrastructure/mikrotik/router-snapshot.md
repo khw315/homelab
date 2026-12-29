@@ -35,11 +35,10 @@
 | `api-ssl` | `8729` | `false` | `any` |
 | `wireguard-back-to-home-vpn` | `13107` | `false` | `any` |
 | `detnet` | `36049` | `false` | `any` |
-| `resolver` | `48548` | `false` | `any` |
 | `detnet` | `48591` | `false` | `any` |
 | `detnet` | `49999` | `false` | `any` |
-| `resolver` | `50146` | `false` | `any` |
-| `resolver` | `50862` | `false` | `any` |
+| `resolver` | `50288` | `false` | `any` |
+| `resolver` | `50348` | `false` | `any` |
 | `detnet` | `54289` | `false` | `any` |
 
 ## DNS Configuration
@@ -92,3 +91,5 @@
 | `dstnat` | `dst-nat` | `` | `49356` | `192.168.10.104` | upnp 192.168.10.104: syncthing-49356 |
 | `dstnat` | `dst-nat` | `` | `49356` | `192.168.10.104` | upnp 192.168.10.104: syncthing-49356 |
 | `dstnat` | `dst-nat` | `` | `33463` | `192.168.10.2` | upnp 192.168.10.2: tailscale-portmap |
+| `dstnat` | `dst-nat` | `` | `33094` | `192.168.10.103` | upnp 192.168.10.103: syncthing-33094 |
+| `dstnat` | `dst-nat` | `` | `33094` | `192.168.10.103` | upnp 192.168.10.103: syncthing-33094 |
