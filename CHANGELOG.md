@@ -7,6 +7,30 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- **Frigate Indoor Camera (`living_room` — Tenda CP3)**:
+  - Added `living_room` camera (`192.168.x.x`, main `h264 1920×1080 @ 15 fps`, sub `hevc 640×368 @ 15 fps` using `preset-intel-qsv-h265`).
+  - Enabled RTSP and ONVIF authentication (port `80`, PTZ + presets `1–3`), indoor motion masks (`timestamp`, `guestroom`, `bedroom_1`, `bedroom_2`), and floor zones (`bedroom1`, `bedroom2`) wired into `review.alerts.required_zones` and `frigate-notify`.
+- **Self-Hosted Edge CDN (`proxy_cache`) on `vps-edge` & `vps-secondary`**:
+  - Added `edge_cdn` cache zone (`keys_zone=edge_cdn:100m`, `max_size=1g`, `inactive=7d`, `/var/cache/nginx/edge_cdn` excluded from rsync) in NPM `http_top.conf` and enabled static-asset caching (`X-Cache-Status`) on `14` proxy hosts via the NPM REST API (`timesheet`, `jellyfin`/`jf`, `r18`, `music`, `git`) while preserving `r18` `300m` upload limit on `/`.
+- **Syncthing Private Relays**:
+  - Deployed `syncthing/relaysrv` (`-pools=""`, token auth, `22067/tcp`) on `vps-edge` and `vps-secondary`.
+- **ClamAV Migration (`vps-secondary` → `home-server`)**:
+  - Deployed `stacks/clamav` on `home-server` (`172.22.10.20`, WireGuard-only `:3310`), switched Rspamd `antivirus.conf` on `vps-edge` to scan over WireGuard, and removed `clamav` from `vps-secondary` to prepare for a lighter instance footprint.
+- **Timesheet Portal Production Stack**:
+  - Activated `timesheet-prod` on `home-server` (`:3009`), exposed via NPM REST API on `vps-edge` and `vps-secondary`, switched SMTP to internal `mailer-relay` (`172.22.10.7:25`), and fixed `timesheet_frontend` IPv4 healthcheck (`127.0.0.1:80/healthz`).
+
+### Changed
+- **Frigate 30-Day Tuning & Stack Dependencies (`server-stack`)**:
+  - Kept `ssdlite_mobilenet_v2.xml` (`~9.5–10 ms` on OpenVINO `AUTO`) after benchmarking `yolov9-s-320.onnx` on Intel HD 630 (`24.9–51.8 ms`).
+  - Tuned per-camera `person` filters (`outdoor_1`, `outdoor_2`, `living_room`) from 30 days of historical events (`8,450` events), plus `motion` and `detect.stationary` settings.
+  - Added Docker Compose `healthcheck` to `mqtt` and `ntfy`, and required `depends_on` (`condition: service_healthy`, `required: true`) across `mqtt` → `frigate` → `frigate-notify` (+ `ntfy`).
+  - Optimized `frigate-notify` (`notify_detections: false`, `startup_check: 10×10s`, fixed `gerbang` priority escalation across all `.Zones` entries).
+- **CrowdSec Graduated Ban Escalation & Blocklists**:
+  - Updated `default_ip_remediation` and `default_range_remediation` in `home-server` LAPI `profiles.yaml` to escalate `1m → 5m → 15m → 30m → 1h → 2h → 4h → 8h → ... → 168h` (7d cap).
+  - Expanded custom blocklist sync script with additional feeds and local blocklist file support.
+- **Moved `r18` from Cloudflare Tunnel to NPM** (`vps-edge` & `vps-secondary`) with `client_max_body_size 300m;` inside `location / {}`.
+
 ## [1.10.1] - 2026-12-29
 
 ### Added

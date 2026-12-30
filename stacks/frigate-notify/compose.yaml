@@ -4,6 +4,16 @@ services:
   frigate-notify:
     container_name: frigate-notify
     image: ghcr.io/0x2142/frigate-notify:latest
+    depends_on:
+      mqtt:
+        condition: service_healthy
+        required: true
+      frigate:
+        condition: service_healthy
+        required: true
+      ntfy:
+        condition: service_healthy
+        required: true
     # Uncomment below if REST API server is enabled
     ports:
       - "5002:8000"

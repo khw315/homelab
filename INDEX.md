@@ -84,6 +84,7 @@ Each folder contains a sanitized `compose.yaml`, optional `.env.example` (keys o
 | [beszel](stacks/beszel/) | [compose.yaml](stacks/beszel/compose.yaml) |
 | [biznet-suite](stacks/biznet-suite/) | [.env.example](stacks/biznet-suite/.env.example), [compose.yaml](stacks/biznet-suite/compose.yaml) |
 | [calendarr](stacks/calendarr/) | [.env.example](stacks/calendarr/.env.example), [compose.yaml](stacks/calendarr/compose.yaml) |
+| [clamav](stacks/clamav/) | [compose.yaml](stacks/clamav/compose.yaml) |
 | [cleanuparr](stacks/cleanuparr/) | [.env.example](stacks/cleanuparr/.env.example), [compose.yaml](stacks/cleanuparr/compose.yaml) |
 | [coredns](stacks/coredns/) | [compose.yaml](stacks/coredns/compose.yaml), [config/Corefile](stacks/coredns/config/Corefile) |
 | [cross-seed](stacks/cross-seed/) | [.env.example](stacks/cross-seed/.env.example), [compose.yaml](stacks/cross-seed/compose.yaml) |

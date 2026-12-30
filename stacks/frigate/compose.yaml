@@ -6,6 +6,10 @@ services:
     restart: unless-stopped
     stop_grace_period: 30s
     image: ghcr.io/blakeblackshear/frigate:stable
+    depends_on:
+      mqtt:
+        condition: service_healthy
+        required: true
 
     shm_size: "756mb" # enough for 2x 1080p
 
