@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.11.0] - 2026-12-30
+
 ### Added
 - **Frigate Indoor Camera (`living_room` — Tenda CP3)**:
   - Added `living_room` camera (`192.168.x.x`, main `h264 1920×1080 @ 15 fps`, sub `hevc 640×368 @ 15 fps` using `preset-intel-qsv-h265`).
